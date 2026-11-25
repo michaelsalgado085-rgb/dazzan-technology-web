@@ -1,5 +1,5 @@
 import { CONFIG } from '../config.js';
-import { redondearDosDecimales } from '../utils.js';
+import { formatearMoneda, redondearDosDecimales } from '../utils.js';
 
 /**
  * Reglas de la factura (RN-10 a RN-25). Funciones puras: reciben la factura
@@ -56,7 +56,8 @@ export function totalesFactura(factura) {
 
 function validarCliente(factura) {
   const nombre = factura.cliente?.nombre ?? '';
-  return nombre.trim() === '' ? ['El nombre del cliente es obligatorio (RN-11).'] : [];
+  // RN-11
+  return nombre.trim() === '' ? ['Escribe el nombre del cliente.'] : [];
 }
 
 function erroresDeLinea(linea) {
@@ -70,14 +71,16 @@ function erroresDeLinea(linea) {
   // !Number.isFinite atrapa un descuento a medio escribir (NaN), que de otro
   // modo pasaria las dos comparaciones.
   if (!Number.isFinite(descuento) || descuento < 0 || descuento > linea.precio * linea.cantidad) {
-    errores.push(`El descuento de ${linea.descripcion} va de cero hasta su importe (RN-13).`);
+    // RN-13
+    errores.push(`El descuento de ${linea.descripcion} va de cero hasta su importe.`);
   }
   return errores;
 }
 
 function validarLineas(factura) {
   if (!factura.lineas?.length) {
-    return ['La factura necesita al menos un producto (RN-19).'];
+    // RN-19
+    return ['Agrega al menos un producto.'];
   }
   return factura.lineas.flatMap(erroresDeLinea);
 }
@@ -85,7 +88,8 @@ function validarLineas(factura) {
 function validarDescuentoAdicional(factura) {
   const { subtotal, descuentoAdicional } = totalesFactura(factura);
   if (!Number.isFinite(descuentoAdicional) || descuentoAdicional < 0 || descuentoAdicional > subtotal) {
-    return ['El descuento adicional va de cero hasta el subtotal (RN-13).'];
+    // RN-13
+    return ['El descuento sobre el total va de cero hasta el subtotal.'];
   }
   return [];
 }
@@ -93,10 +97,12 @@ function validarDescuentoAdicional(factura) {
 function erroresDePago(pago) {
   const errores = [];
   if (!CONFIG.METODOS_PAGO.includes(pago.metodo)) {
-    errores.push(`"${pago.metodo}" no es un metodo de pago aceptado (RN-14).`);
+    // RN-14
+    errores.push(`"${pago.metodo}" no es un método de pago aceptado.`);
   }
   if (!(pago.monto > 0)) {
-    errores.push('Cada pago debe ser mayor que cero (RN-22).');
+    // RN-22. Dice el metodo: con dos montos vacios salen dos avisos distintos.
+    errores.push(`Escribe cuánto se pagó con ${pago.metodo}.`);
   }
   return errores;
 }
@@ -106,15 +112,19 @@ function validarPagos(factura) {
   const errores = pagos.flatMap(erroresDePago);
   const metodos = pagos.map((pago) => pago.metodo);
   if (new Set(metodos).size !== metodos.length) {
-    errores.push('Un metodo de pago no se repite en la misma factura (RN-23).');
+    // RN-23
+    errores.push('Un método de pago no se repite en la misma factura.');
   }
   const pagado = redondearDosDecimales(pagos.reduce((suma, pago) => suma + pago.monto, 0));
   const { total } = totalesFactura(factura);
-  // Sin ningun pago, decir "suman 0" confunde: se pide elegir como pago.
+  // RN-21. Sin ningun pago, decir "suman 0" confunde: se pide elegir como
+  // pago. Si falta un monto o el total no se puede calcular, ya se aviso por
+  // otro lado: la suma no se puede decir.
+  const sePuedeComparar = errores.length === 0 && Number.isFinite(total) && Number.isFinite(pagado);
   if (pagos.length === 0 && total > 0) {
-    errores.push('Elige cómo pagó el cliente (RN-21).');
-  } else if (pagado !== total) {
-    errores.push(`Los pagos suman ${pagado} y el total es ${total} (RN-21).`);
+    errores.push('Elige cómo pagó el cliente.');
+  } else if (sePuedeComparar && pagado !== total) {
+    errores.push(`Los pagos suman ${formatearMoneda(pagado)} y el total es ${formatearMoneda(total)}.`);
   }
   return errores;
 }

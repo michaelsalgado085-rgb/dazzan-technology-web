@@ -56,7 +56,7 @@ describe('erroresDeFotos', () => {
   it('hasta 6 no hay error; 7 si', () => {
     expect(erroresDeFotos(['1', '2', '3', '4', '5', '6'])).toEqual([]);
     expect(erroresDeFotos(['1', '2', '3', '4', '5', '6', '7'])).toEqual([
-      'Un producto lleva hasta 6 fotos (RN-33).'
+      'Un producto lleva hasta 6 fotos.'
     ]);
   });
 });

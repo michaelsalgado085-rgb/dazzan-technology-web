@@ -39,7 +39,7 @@ export function portada(fotos = []) {
 }
 
 export function erroresDeFotos(fotos = [], maximo = CONFIG.FOTOS.MAXIMO) {
-  return fotos.length > maximo ? [`Un producto lleva hasta ${maximo} fotos (RN-33).`] : [];
+  return fotos.length > maximo ? [`Un producto lleva hasta ${maximo} fotos.`] : [];
 }
 
 /**

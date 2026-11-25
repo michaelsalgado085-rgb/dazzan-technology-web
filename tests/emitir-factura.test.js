@@ -45,7 +45,7 @@ describe('emitirFactura: cuando algo falla', () => {
     const resultado = await emitirFactura({ ...VALIDA, cliente: { nombre: '' } }, repositorio);
     expect(resultado).toEqual({
       emitida: false,
-      errores: ['El nombre del cliente es obligatorio (RN-11).']
+      errores: ['Escribe el nombre del cliente.']
     });
     expect(repositorio.guardadas).toHaveLength(0);
   });

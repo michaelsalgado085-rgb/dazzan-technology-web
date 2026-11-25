@@ -85,14 +85,14 @@ function erroresDeTexto(producto) {
 function erroresDeNumeros(producto) {
   const errores = [];
   if (!Number.isFinite(producto.precio) || producto.precio < 0) {
-    errores.push('El precio debe ser un número, cero o más (regla 3).');
+    errores.push('El precio debe ser un número, cero o más.');
   }
   const anterior = producto.precioAnterior;
   if (anterior !== null && anterior !== undefined && !(anterior > producto.precio)) {
-    errores.push('El precio anterior debe ser mayor que el precio (regla 4).');
+    errores.push('El precio anterior debe ser mayor que el precio.');
   }
   if (!Number.isInteger(producto.stock) || producto.stock < 0) {
-    errores.push('Las existencias deben ser un número entero, cero o más (regla 5).');
+    errores.push('Las existencias deben ser un número entero, cero o más.');
   }
   return errores;
 }

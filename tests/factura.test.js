@@ -7,6 +7,9 @@ import {
   totalesFactura
 } from '../assets/js/dominio/factura.js';
 
+// Intl separa con un espacio especial segun el entorno: se compara sin el.
+const sinEspacios = (texto) => texto.replace(/\s/g, '');
+
 // Reglas confirmadas por el cliente y por Michael (REQUISITOS.md, RN-10 a RN-25).
 
 const LAPTOP = { descripcion: 'ThinkPad T480s', precio: 13900, cantidad: 1, existencias: 2 };
@@ -109,13 +112,13 @@ const unError = (cambios) => erroresDeFactura(factura(cambios));
 describe('erroresDeFactura: cliente y productos', () => {
   it('RN-11: sin nombre del cliente', () => {
     expect(unError({ cliente: { nombre: '   ' } })).toEqual([
-      'El nombre del cliente es obligatorio (RN-11).'
+      'Escribe el nombre del cliente.'
     ]);
   });
 
   it('RN-19: sin productos', () => {
     expect(unError({ lineas: [], pagos: [] })).toEqual([
-      'La factura necesita al menos un producto (RN-19).'
+      'Agrega al menos un producto.'
     ]);
   });
 
@@ -133,14 +136,14 @@ describe('erroresDeFactura: cliente y productos', () => {
 
 describe('erroresDeFactura: descuentos', () => {
   it('RN-13: un descuento de linea mayor que su importe', () => {
-    expect(unError({ lineas: [{ ...LAPTOP, descuento: 13900.01 }], pagos: [] })[0]).toContain(
-      'RN-13'
+    expect(unError({ lineas: [{ ...LAPTOP, descuento: 13900.01 }], pagos: [] })[0]).toBe(
+      'El descuento de ThinkPad T480s va de cero hasta su importe.'
     );
   });
 
   it('RN-13: un descuento adicional mayor que el subtotal', () => {
     expect(unError({ descuentoAdicional: 13900.01, pagos: [] })).toContain(
-      'El descuento adicional va de cero hasta el subtotal (RN-13).'
+      'El descuento sobre el total va de cero hasta el subtotal.'
     );
   });
 });
@@ -148,13 +151,13 @@ describe('erroresDeFactura: descuentos', () => {
 describe('erroresDeFactura: descuentos a medio escribir', () => {
   it('un descuento de linea que no es numero se rechaza', () => {
     expect(erroresDeFactura(factura({ lineas: [{ ...LAPTOP, descuento: Number.NaN }] })).join(' ')).toContain(
-      'El descuento de ThinkPad T480s va de cero hasta su importe (RN-13).'
+      'El descuento de ThinkPad T480s va de cero hasta su importe.'
     );
   });
 
   it('un descuento adicional que no es numero se rechaza', () => {
     expect(erroresDeFactura(factura({ descuentoAdicional: Number.NaN }))).toContain(
-      'El descuento adicional va de cero hasta el subtotal (RN-13).'
+      'El descuento sobre el total va de cero hasta el subtotal.'
     );
   });
 });
@@ -162,7 +165,7 @@ describe('erroresDeFactura: descuentos a medio escribir', () => {
 describe('erroresDeFactura: metodos de pago', () => {
   it('RN-14: un metodo que el negocio no acepta', () => {
     expect(unError({ pagos: [{ metodo: 'cheque', monto: 13900 }] })).toEqual([
-      '"cheque" no es un metodo de pago aceptado (RN-14).'
+      '"cheque" no es un método de pago aceptado.'
     ]);
   });
 
@@ -171,7 +174,7 @@ describe('erroresDeFactura: metodos de pago', () => {
       { metodo: 'efectivo', monto: 13900 },
       { metodo: 'tarjeta', monto: 0 }
     ];
-    expect(unError({ pagos })).toEqual(['Cada pago debe ser mayor que cero (RN-22).']);
+    expect(unError({ pagos })).toEqual(['Escribe cuánto se pagó con tarjeta.']);
   });
 
   it('RN-23: el mismo metodo dos veces', () => {
@@ -180,24 +183,34 @@ describe('erroresDeFactura: metodos de pago', () => {
       { metodo: 'efectivo', monto: 7000 }
     ];
     expect(unError({ pagos })).toEqual([
-      'Un metodo de pago no se repite en la misma factura (RN-23).'
+      'Un método de pago no se repite en la misma factura.'
     ]);
   });
 });
 
 describe('erroresDeFactura: la suma de los pagos', () => {
   it('RN-21: pagos que no suman el total, aunque sea por un centavo', () => {
-    expect(unError({ pagos: [{ metodo: 'efectivo', monto: 13899.99 }] })).toEqual([
-      'Los pagos suman 13899.99 y el total es 13900 (RN-21).'
-    ]);
+    const errores = unError({ pagos: [{ metodo: 'efectivo', monto: 13899.99 }] });
+    expect(errores.map(sinEspacios)).toEqual(['LospagossumanL13,899.99yeltotalesL13,900.00.']);
   });
 
   it('RN-21: no se anota vuelto', () => {
-    expect(unError({ pagos: [{ metodo: 'efectivo', monto: 15000 }] })[0]).toContain('RN-21');
+    expect(unError({ pagos: [{ metodo: 'efectivo', monto: 15000 }] })[0]).toContain('Los pagos suman');
+  });
+
+  it('un monto vacio se avisa una vez por metodo, sin sumar', () => {
+    const pagos = [
+      { metodo: 'efectivo', monto: Number.NaN },
+      { metodo: 'tarjeta', monto: Number.NaN }
+    ];
+    expect(unError({ pagos })).toEqual([
+      'Escribe cuánto se pagó con efectivo.',
+      'Escribe cuánto se pagó con tarjeta.'
+    ]);
   });
 
   it('sin ningun pago pide elegir como pago', () => {
-    expect(unError({ pagos: [] })).toEqual(['Elige cómo pagó el cliente (RN-21).']);
+    expect(unError({ pagos: [] })).toEqual(['Elige cómo pagó el cliente.']);
   });
 
   it('junta todos los errores, no solo el primero', () => {
