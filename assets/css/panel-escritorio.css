@@ -29,7 +29,9 @@
     padding-top: 1.75rem;
   }
 
-  .panel__portada {
+  /* Solo la portada del inventario lleva el resumen al lado; la de la
+     factura es un titulo y sigue en una columna. */
+  .panel__portada:has(.resumen) {
     display: grid;
     grid-template-columns: 1fr minmax(0, 30rem);
     align-items: end;

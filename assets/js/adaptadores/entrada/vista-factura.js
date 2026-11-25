@@ -105,7 +105,7 @@ function montoVisible(monto) {
 
 export function resumenTotales({ subtotal, descuentoAdicional, total }) {
   return `<div><dt>Subtotal</dt><dd>${montoVisible(subtotal)}</dd></div>
-    <div><dt>Descuento adicional</dt><dd>${montoVisible(descuentoAdicional)}</dd></div>
+    <div><dt>Descuento sobre el total</dt><dd>${montoVisible(descuentoAdicional)}</dd></div>
     <div class="factura__total"><dt>Total</dt><dd>${montoVisible(total)}</dd></div>`;
 }
 
@@ -125,7 +125,7 @@ export function textoSaldo(saldo) {
  */
 export function mensajeSaldo(total, elegidos) {
   if (total === 0) {
-    return 'Total cero: no lleva pagos (RN-22).';
+    return 'Total cero: no lleva pagos.';
   }
   if (!Number.isFinite(total) || elegidos.length === 0) {
     return '';
@@ -149,4 +149,18 @@ export function mensajeDeError(error) {
   return ['regla', 'sesion'].includes(error.codigo)
     ? error.message
     : 'No se pudo emitir. Revisa tu internet e intenta de nuevo.';
+}
+
+/**
+ * Lo que impide emitir, como aviso: cada cosa una sola vez, en una lista.
+ * Dos reglas pueden decir lo mismo de dos maneras; un aviso repetido no
+ * ayuda.
+ */
+export function avisosFactura(errores) {
+  const unicos = [...new Set(errores)];
+  if (unicos.length === 0) {
+    return '';
+  }
+  const items = unicos.map((error) => `<li>${escaparHtml(error)}</li>`).join('');
+  return `<p class="factura__avisos-titulo">Revisa antes de emitir</p><ul>${items}</ul>`;
 }
