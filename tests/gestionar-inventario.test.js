@@ -142,7 +142,7 @@ describe('guardarProducto: fotos', () => {
       { ...PRODUCTO, fotos },
       { repositorio: repositorioFalso(), inventario: [], almacenFotos }
     );
-    expect(resultado.errores).toEqual(['Un producto lleva hasta 6 fotos (RN-33).']);
+    expect(resultado.errores).toEqual(['Un producto lleva hasta 6 fotos.']);
     expect(almacenFotos.registro.subidas).toEqual([]);
   });
 

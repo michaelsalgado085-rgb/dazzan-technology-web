@@ -691,15 +691,56 @@ a.panel__salir {
   color: var(--texto-inverso);
 }
 
-/* "Nueva factura" y "Facturar este producto" son enlaces con forma de boton. */
+/* Botones de accion del inventario con el degradado de la portada (azul de
+   marca a un verde azulado), con texto blanco: contraste mayor que 4.5:1 en
+   todo el degradado. El "+" en verde de marca, que sobre oscuro si se lee. */
+.panel__agregar,
+.panel__facturar {
+  min-height: 3.25rem;
+  border: 0;
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 100% 0%, rgb(144 254 105 / 28%), transparent 60%),
+    linear-gradient(135deg, var(--azul) 0%, #1d5f5a 100%);
+  color: var(--texto-inverso);
+  box-shadow: 0 6px 20px rgb(0 39 91 / 28%);
+  transition: transform var(--dur-corta) var(--curva), box-shadow var(--dur-corta), filter var(--dur-corta);
+}
+
+.panel__agregar:hover:not(:disabled),
+.panel__facturar:hover {
+  background:
+    radial-gradient(circle at 100% 0%, rgb(144 254 105 / 28%), transparent 60%),
+    linear-gradient(135deg, var(--azul) 0%, #1d5f5a 100%);
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgb(0 39 91 / 34%);
+}
+
+.panel__agregar {
+  padding: 0 1.25rem;
+  white-space: nowrap;
+}
+
+.panel__agregar span {
+  color: var(--verde);
+}
+
+/* "Nueva factura" va mas sobrio: del carbon al azul, con el texto en verde. */
 .panel__facturar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0 1.1rem;
+  padding: 0 1.25rem;
+  background: linear-gradient(135deg, var(--carbon) 0%, var(--azul) 100%);
+  color: var(--verde);
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
+}
+
+.panel__facturar:hover {
+  background: linear-gradient(135deg, var(--carbon) 0%, var(--azul) 100%);
 }
 
 .panel__facturar[hidden] {

@@ -208,3 +208,30 @@
     max-width: 48rem;
   }
 }
+
+.factura__guia {
+  margin-top: 0.35rem;
+  color: rgb(255 255 255 / 78%);
+}
+
+/* Avisos antes de emitir: ambar y no rojo, porque es algo que corregir, no
+   una falla. */
+.factura__avisos {
+  padding: 0.85rem var(--espacio);
+  border-left: 4px solid var(--alerta);
+  border-radius: var(--radio);
+  background: #fdf4e7;
+  color: var(--texto);
+}
+
+.factura__avisos-titulo {
+  margin-bottom: 0.35rem;
+  color: var(--alerta);
+  font-weight: 800;
+}
+
+.factura__avisos ul {
+  display: grid;
+  gap: 0.25rem;
+  padding-left: 1.2rem;
+}

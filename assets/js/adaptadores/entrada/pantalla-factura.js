@@ -12,6 +12,7 @@ import { aNumero } from './formulario-producto.js';
 import { elementosDelPanel } from './arranque-panel.js';
 import { crearPagosFactura } from './pagos-factura.js';
 import {
+  avisosFactura,
   importeVisible,
   lineasFactura,
   mensajeDeError,
@@ -52,6 +53,11 @@ function facturaActual() {
 function mostrar(elemento, texto) {
   elemento.textContent = texto;
   elemento.hidden = texto === '';
+}
+
+function avisar(errores) {
+  el['errores-factura'].innerHTML = avisosFactura(errores);
+  el['errores-factura'].hidden = errores.length === 0;
 }
 
 function pintarTotales() {
@@ -119,7 +125,7 @@ function quitarLinea(evento) {
 function pedirConfirmacion(evento) {
   evento.preventDefault();
   const errores = erroresDeFactura(facturaActual());
-  mostrar(el['errores-factura'], errores.join(' '));
+  avisar(errores);
   if (errores.length === 0) {
     const { total } = totales();
     el['texto-confirmar-factura'].textContent =
@@ -136,7 +142,7 @@ async function emitir(obtenerServicios) {
     const servicios = await obtenerServicios();
     const resultado = await emitirFactura(facturaActual(), servicios.facturas);
     if (!resultado.emitida) {
-      mostrar(el['errores-factura'], resultado.errores.join(' '));
+      avisar(resultado.errores);
       return;
     }
     el['texto-emitida'].textContent = textoEmitida(resultado.factura);
@@ -144,7 +150,7 @@ async function emitir(obtenerServicios) {
     el['factura-emitida'].hidden = false;
     estado.inventario = await verInventario(servicios.repositorio);
   } catch (error) {
-    mostrar(el['errores-factura'], mensajeDeError(error));
+    avisar([mensajeDeError(error)]);
   } finally {
     el['emitir-factura'].disabled = false;
     el['emitir-factura'].textContent = 'Emitir factura';
@@ -155,7 +161,7 @@ function nuevaFactura() {
   estado.lineas = [];
   el['formulario-factura'].reset();
   pagos.limpiar();
-  mostrar(el['errores-factura'], '');
+  avisar([]);
   mostrar(el['aviso-lineas'], '');
   el['factura-emitida'].hidden = true;
   el['formulario-factura'].hidden = false;
@@ -172,7 +178,7 @@ function conectar(obtenerServicios) {
   el['pagos-factura'].addEventListener('input', pintarTotales);
   el['pagos-factura'].addEventListener('change', pintarTotales);
   // Lo que se avisa al intentar emitir se va al corregir.
-  el['formulario-factura'].addEventListener('input', () => mostrar(el['errores-factura'], ''));
+  el['formulario-factura'].addEventListener('input', () => avisar([]));
   el['formulario-factura'].addEventListener('submit', pedirConfirmacion);
   el['no-emitir'].addEventListener('click', () => {
     el['confirmar-factura'].hidden = true;

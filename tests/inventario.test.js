@@ -76,8 +76,8 @@ describe('erroresDeProducto: lo que se escribe, regla 1', () => {
 
 describe('erroresDeProducto: precios y existencias, reglas 3 a 5', () => {
   it('un precio vacio o negativo', () => {
-    expect(erroresDeProducto({ ...VALIDO, precio: NaN })[0]).toContain('regla 3');
-    expect(erroresDeProducto({ ...VALIDO, precio: -1 })[0]).toContain('regla 3');
+    expect(erroresDeProducto({ ...VALIDO, precio: NaN })[0]).toBe('El precio debe ser un número, cero o más.');
+    expect(erroresDeProducto({ ...VALIDO, precio: -1 })[0]).toBe('El precio debe ser un número, cero o más.');
   });
 
   it('precio cero si se acepta', () => {
@@ -86,12 +86,12 @@ describe('erroresDeProducto: precios y existencias, reglas 3 a 5', () => {
 
   it('el precio anterior debe ser mayor que el precio', () => {
     expect(erroresDeProducto({ ...VALIDO, precioAnterior: 15500 })).toEqual([]);
-    expect(erroresDeProducto({ ...VALIDO, precioAnterior: 13900 })[0]).toContain('regla 4');
+    expect(erroresDeProducto({ ...VALIDO, precioAnterior: 13900 })[0]).toBe('El precio anterior debe ser mayor que el precio.');
   });
 
   it('existencias con decimales o negativas', () => {
-    expect(erroresDeProducto({ ...VALIDO, stock: 1.5 })[0]).toContain('regla 5');
-    expect(erroresDeProducto({ ...VALIDO, stock: -1 })[0]).toContain('regla 5');
+    expect(erroresDeProducto({ ...VALIDO, stock: 1.5 })[0]).toBe('Las existencias deben ser un número entero, cero o más.');
+    expect(erroresDeProducto({ ...VALIDO, stock: -1 })[0]).toBe('Las existencias deben ser un número entero, cero o más.');
   });
 
   it('existencias en cero si se aceptan: el producto queda agotado', () => {

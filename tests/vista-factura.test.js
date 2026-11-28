@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
+  avisosFactura,
   lineaFactura,
   lineasFactura,
   mensajeDeError,
@@ -92,7 +93,7 @@ describe('mensajeSaldo', () => {
   });
 
   it('con total cero avisa que no lleva pagos, y sin metodos no dice nada', () => {
-    expect(mensajeSaldo(0, [])).toContain('RN-22');
+    expect(mensajeSaldo(0, [])).toBe('Total cero: no lleva pagos.');
     expect(mensajeSaldo(500, [])).toBe('');
     expect(mensajeSaldo(Number.NaN, [{ metodo: 'efectivo' }])).toBe('');
   });
@@ -108,5 +109,21 @@ describe('mensajes al emitir', () => {
     expect(mensajeDeError({ codigo: 'regla', message: 'No hay existencias' })).toBe('No hay existencias');
     expect(mensajeDeError({ codigo: 'sesion', message: 'Sin permiso' })).toBe('Sin permiso');
     expect(mensajeDeError(new Error('fetch failed'))).toContain('Revisa tu internet');
+  });
+});
+
+describe('avisosFactura', () => {
+  it('cada aviso sale una sola vez, en una lista', () => {
+    const html = avisosFactura(['Escribe el nombre del cliente.', 'Escribe el nombre del cliente.', 'Agrega al menos un producto.']);
+    expect(html.match(/<li>/g)).toHaveLength(2);
+    expect(html).toContain('Revisa antes de emitir');
+  });
+
+  it('sin errores no muestra nada', () => {
+    expect(avisosFactura([])).toBe('');
+  });
+
+  it('escapa el texto, que puede traer el nombre de un producto', () => {
+    expect(avisosFactura(['Solo hay 1 de <b>X</b> en existencia.'])).toContain('&lt;b&gt;');
   });
 });
