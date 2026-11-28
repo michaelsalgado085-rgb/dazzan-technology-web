@@ -2,7 +2,8 @@ import { describe, it, expect } from 'vitest';
 import {
   crearFacturasSupabase,
   facturaADatos,
-  filaAFactura
+  filaAFactura,
+  filaAFacturaCompleta
 } from '../assets/js/adaptadores/salida/facturas-supabase.js';
 
 const CONEXION = { URL: 'https://ejemplo.supabase.co', CLAVE_PUBLICA: 'clave' };
@@ -106,5 +107,56 @@ describe('repositorio de facturas en Supabase: errores', () => {
   it('cualquier otra falla es de red, aunque la respuesta no sea JSON', async () => {
     const obtener = obtenerFalso({ ok: false, status: 502, json: async () => JSON.parse('<html>') }).obtener;
     await expect(crearFacturasSupabase('t', obtener, CONEXION).emitir(FACTURA)).rejects.toMatchObject({ codigo: 'red' });
+  });
+});
+
+const FILA_COMPLETA = {
+  ...FILA,
+  factura_lineas: [
+    {
+      cantidad: 1,
+      descripcion: 'Latitude 7420',
+      marca: 'Dell',
+      precio_unitario: '10500.00',
+      descuento: '500.00',
+      numero_serie: null,
+      importe: '10000.00'
+    }
+  ],
+  factura_pagos: [{ metodo: 'efectivo', monto: '10000.00' }]
+};
+
+describe('filaAFacturaCompleta: la factura guardada con lineas y pagos', () => {
+  it('convierte montos y deja la serie vacia como texto', () => {
+    const factura = filaAFacturaCompleta(FILA_COMPLETA);
+    expect(factura.lineas).toEqual([
+      { cantidad: 1, descripcion: 'Latitude 7420', marca: 'Dell', precio: 10500, descuento: 500, numeroSerie: '', importe: 10000 }
+    ]);
+    expect(factura.pagos).toEqual([{ metodo: 'efectivo', monto: 10000 }]);
+    expect(factura.numero).toBe(769);
+  });
+
+  it('sin lineas ni pagos embebidos quedan listas vacias', () => {
+    expect(filaAFacturaCompleta(FILA)).toMatchObject({ lineas: [], pagos: [] });
+  });
+});
+
+describe('repositorio de facturas en Supabase: obtener', () => {
+  it('pide la factura con sus lineas y pagos', async () => {
+    const { pedidas, obtener } = obtenerFalso({ ok: true, json: async () => [FILA_COMPLETA] });
+    const factura = await crearFacturasSupabase('token', obtener, CONEXION).obtener('f1');
+    expect(factura.lineas).toHaveLength(1);
+    expect(pedidas[0].url).toContain('/rest/v1/facturas?id=eq.f1&select=*,factura_lineas(*),factura_pagos(*)');
+    expect(pedidas[0].opciones.headers.Authorization).toBe('Bearer token');
+  });
+
+  it('una factura que no existe es un error claro', async () => {
+    const { obtener } = obtenerFalso({ ok: true, json: async () => [] });
+    await expect(crearFacturasSupabase('t', obtener, CONEXION).obtener('f9')).rejects.toMatchObject({ codigo: 'no-existe' });
+  });
+
+  it('sin permiso para leer es error de sesion', async () => {
+    const { obtener } = obtenerFalso({ ok: false, status: 401, json: async () => ({}) });
+    await expect(crearFacturasSupabase('t', obtener, CONEXION).obtener('f1')).rejects.toMatchObject({ codigo: 'sesion' });
   });
 });

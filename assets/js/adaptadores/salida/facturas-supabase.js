@@ -43,6 +43,30 @@ export function filaAFactura(fila) {
   };
 }
 
+function lineaDeFila(fila) {
+  return {
+    cantidad: fila.cantidad,
+    descripcion: fila.descripcion,
+    marca: fila.marca,
+    precio: Number(fila.precio_unitario),
+    descuento: Number(fila.descuento),
+    numeroSerie: fila.numero_serie ?? '',
+    importe: Number(fila.importe)
+  };
+}
+
+/**
+ * La factura con sus lineas y pagos, como quedo guardada: para imprimirla o
+ * reimprimirla se usa lo que cobro la base, no lo que se escribio en pantalla.
+ */
+export function filaAFacturaCompleta(fila) {
+  return {
+    ...filaAFactura(fila),
+    lineas: (fila.factura_lineas ?? []).map(lineaDeFila),
+    pagos: (fila.factura_pagos ?? []).map((pago) => ({ metodo: pago.metodo, monto: Number(pago.monto) }))
+  };
+}
+
 async function leerError(respuesta) {
   try {
     return await respuesta.json();
@@ -66,26 +90,46 @@ function errorDeFactura(status, cuerpo) {
   return Object.assign(new Error(`Supabase respondio ${status}`), { codigo: 'red' });
 }
 
+async function pedirFactura(id, { obtener, conexion, encabezados }) {
+  // Las lineas salen ordenadas por descripcion: la tabla no guarda el orden en
+  // que se agregaron, y asi una reimpresion sale siempre igual.
+  const consulta = `id=eq.${encodeURIComponent(id)}&select=*,factura_lineas(*),factura_pagos(*)&factura_lineas.order=descripcion`;
+  const respuesta = await obtener(`${conexion.URL}/rest/v1/facturas?${consulta}`, { headers: encabezados });
+  if (!respuesta.ok) {
+    throw errorDeFactura(respuesta.status, await leerError(respuesta));
+  }
+  const [fila] = await respuesta.json();
+  if (!fila) {
+    throw Object.assign(new Error('No se encontró la factura.'), { codigo: 'no-existe' });
+  }
+  return filaAFacturaCompleta(fila);
+}
+
+async function enviarFactura(factura, { obtener, conexion, encabezados }) {
+  const respuesta = await obtener(`${conexion.URL}/rest/v1/rpc/emitir_factura`, {
+    method: 'POST',
+    headers: encabezados,
+    body: JSON.stringify({ datos: facturaADatos(factura) })
+  });
+  if (!respuesta.ok) {
+    throw errorDeFactura(respuesta.status, await leerError(respuesta));
+  }
+  return filaAFactura(await respuesta.json());
+}
+
 export function crearFacturasSupabase(
   token,
   obtener = (url, opciones) => fetch(url, opciones),
   conexion = CONFIG.SUPABASE
 ) {
+  const encabezados = {
+    apikey: conexion.CLAVE_PUBLICA,
+    Authorization: `Bearer ${token}`,
+    'Content-Type': 'application/json'
+  };
+  const contexto = { obtener, conexion, encabezados };
   return {
-    async emitir(factura) {
-      const respuesta = await obtener(`${conexion.URL}/rest/v1/rpc/emitir_factura`, {
-        method: 'POST',
-        headers: {
-          apikey: conexion.CLAVE_PUBLICA,
-          Authorization: `Bearer ${token}`,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ datos: facturaADatos(factura) })
-      });
-      if (!respuesta.ok) {
-        throw errorDeFactura(respuesta.status, await leerError(respuesta));
-      }
-      return filaAFactura(await respuesta.json());
-    }
+    obtener: (id) => pedirFactura(id, contexto),
+    emitir: (factura) => enviarFactura(factura, contexto)
   };
 }
