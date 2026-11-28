@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="/assets/css/panel.css">
   <link rel="stylesheet" href="/assets/css/panel-escritorio.css">
   <link rel="stylesheet" href="/assets/css/factura.css">
+  <link rel="stylesheet" href="/assets/css/impresion.css">
 </head>
 <body class="panel">
   <header class="panel__barra">
@@ -97,13 +98,21 @@
       <div class="factura__emitida" id="factura-emitida" role="status" hidden>
         <p class="factura__emitida-titulo">Factura emitida</p>
         <p id="texto-emitida"></p>
+        <div class="factura__imprimir">
+          <button class="acceso__boton" id="imprimir-factura" type="button">Imprimir factura</button>
+          <button class="panel__secundario" id="imprimir-garantia" type="button">Imprimir garantía (reverso)</button>
+        </div>
+        <p class="campo__ayuda">Imprime la factura, voltea la hoja en la impresora y luego imprime la garantía.</p>
+        <p class="formulario__error" id="aviso-impresion" role="alert" hidden></p>
         <div class="formulario__acciones">
-          <button class="acceso__boton" id="nueva-factura" type="button">Nueva factura</button>
+          <button class="panel__secundario" id="nueva-factura" type="button">Nueva factura</button>
           <a class="panel__secundario" href="/admin">Volver al inventario</a>
         </div>
       </div>
     </section>
   </main>
+
+  <div class="hoja-impresion" id="hoja-impresion" aria-hidden="true"></div>
 
   <script type="module" src="/assets/js/adaptadores/entrada/facturar.js"></script>
 </body>

@@ -137,6 +137,10 @@ export function mensajeSaldo(total, elegidos) {
   return `Paga ${formatearMoneda(total)} en ${nombre.toLowerCase()}.`;
 }
 
+export function textoConfirmar(cliente, total) {
+  return `¿Emitir la factura a nombre de ${cliente.trim()} por ${formatearMoneda(total)}? Descuenta las existencias y no se puede deshacer, solo anular.`;
+}
+
 export function textoEmitida(factura) {
   return `Factura ${formatearNumeroFactura(factura.numero)} emitida a nombre de ${factura.cliente.nombre}, por ${formatearMoneda(factura.total)}.`;
 }

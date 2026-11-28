@@ -53,6 +53,7 @@ const ARCHIVOS_BASE = [
   '/assets/js/adaptadores/entrada/dependencias-sesion.js',
   '/assets/js/adaptadores/entrada/editor-fotos.js',
   '/assets/js/adaptadores/entrada/facturar.js',
+  '/assets/js/adaptadores/entrada/impresion-factura.js',
   '/assets/js/adaptadores/entrada/formulario-producto.js',
   '/assets/js/adaptadores/entrada/login.js',
   '/assets/js/adaptadores/entrada/main.js',
