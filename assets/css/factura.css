@@ -195,6 +195,12 @@
   font-weight: 800;
 }
 
+.factura__imprimir {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.6rem;
+}
+
 .factura__emitida .panel__secundario {
   display: inline-flex;
   align-items: center;

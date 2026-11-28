@@ -8,6 +8,7 @@ import {
   opcionesPago,
   resultadosFactura,
   resumenTotales,
+  textoConfirmar,
   textoEmitida
 } from '../assets/js/adaptadores/entrada/vista-factura.js';
 import { lineaDesdeProducto } from '../assets/js/dominio/armar-factura.js';
@@ -100,6 +101,10 @@ describe('mensajeSaldo', () => {
 });
 
 describe('mensajes al emitir', () => {
+  it('la confirmacion dice cliente y total, sin espacios de mas', () => {
+    expect(sinEspacios(textoConfirmar('  Ana Pérez ', 12000))).toContain('anombredeAnaPérezporL12,000.00?');
+  });
+
   it('la factura emitida dice su numero con cinco digitos', () => {
     const texto = textoEmitida({ numero: 769, cliente: { nombre: 'Ana Pérez' }, total: 12000 });
     expect(sinEspacios(texto)).toBe('Factura00769emitidaanombredeAnaPérez,porL12,000.00.');

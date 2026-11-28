@@ -1,7 +1,9 @@
 import { crearInventarioSupabase } from '../salida/inventario-supabase.js';
 import { crearFacturasSupabase } from '../salida/facturas-supabase.js';
+import { crearConfiguracionSupabase } from '../salida/configuracion-supabase.js';
 import { arrancarPaginaPrivada, tokenVigente } from './arranque-panel.js';
 import { iniciarFactura } from './pantalla-factura.js';
+import { conectarImpresion } from './impresion-factura.js';
 
 /**
  * Punto de entrada de la pagina de factura (raiz de composicion): aqui se
@@ -12,8 +14,16 @@ async function serviciosConSesionVigente() {
   const token = await tokenVigente();
   return {
     repositorio: crearInventarioSupabase(token),
-    facturas: crearFacturasSupabase(token)
+    facturas: crearFacturasSupabase(token),
+    configuracion: crearConfiguracionSupabase(token)
   };
 }
 
-arrancarPaginaPrivada(() => iniciarFactura(serviciosConSesionVigente));
+arrancarPaginaPrivada(async () => {
+  conectarImpresion({
+    hoja: document.querySelector('#hoja-impresion'),
+    zona: document.querySelector('#factura-emitida'),
+    obtenerServicios: serviciosConSesionVigente
+  });
+  await iniciarFactura(serviciosConSesionVigente, new URLSearchParams(window.location.search).get('producto'));
+});

@@ -1,0 +1,215 @@
+/* Hojas para imprimir (RF-26, RN-15): factura al frente, garantia al reverso,
+   en papel carta. En pantalla no se ven; al imprimir se ve solo la hoja. */
+
+.hoja-impresion {
+  display: none;
+}
+
+@page {
+  size: letter;
+  margin: 12mm;
+}
+
+@media print {
+  body > :not(.hoja-impresion) {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .hoja-impresion {
+    display: block;
+    color: #000;
+    font-size: 10pt;
+    line-height: 1.35;
+  }
+}
+
+/* La impresora del local es en blanco y negro: todo se marca con lineas y
+   negrita, no con fondos de color, que ademas el navegador no imprime. */
+.hoja {
+  position: relative;
+  display: grid;
+  gap: 5mm;
+}
+
+.hoja p {
+  margin: 0;
+}
+
+.hoja__encabezado {
+  display: grid;
+  grid-template-columns: 22mm 1fr auto;
+  align-items: start;
+  gap: 4mm;
+  padding-bottom: 3mm;
+  border-bottom: 2px solid #000;
+}
+
+.hoja__logo {
+  width: 22mm;
+  height: 22mm;
+}
+
+.hoja__logo--chico {
+  width: 12mm;
+  height: 12mm;
+}
+
+.hoja__comercial {
+  font-size: 14pt;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.hoja__numero {
+  text-align: right;
+}
+
+.hoja__tipo {
+  font-size: 16pt;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.hoja__cliente {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm 10mm;
+}
+
+.hoja__tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.hoja__tabla th,
+.hoja__tabla td {
+  padding: 1.5mm 2mm;
+  border: 1px solid #000;
+  text-align: left;
+  vertical-align: top;
+}
+
+.hoja__tabla th {
+  font-size: 8.5pt;
+  text-transform: uppercase;
+}
+
+.hoja__num {
+  text-align: right !important;
+  white-space: nowrap;
+}
+
+.hoja__resumen {
+  display: grid;
+  grid-template-columns: 1fr 70mm;
+  gap: 6mm;
+}
+
+.hoja__totales div {
+  display: flex;
+  justify-content: space-between;
+  gap: 4mm;
+  padding: 1mm 0;
+}
+
+.hoja__total {
+  border-top: 2px solid #000;
+  font-size: 12pt;
+  font-weight: 800;
+}
+
+.hoja__isv {
+  font-size: 8.5pt;
+  text-align: right;
+}
+
+.hoja__garantia,
+.hoja__fiscal {
+  padding: 2.5mm 3mm;
+  border: 1px solid #000;
+}
+
+.hoja__fiscal {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 2mm;
+  font-size: 9pt;
+}
+
+.hoja__blanco {
+  display: inline-block;
+  width: 30mm;
+  border-bottom: 1px solid #000;
+}
+
+.hoja__pie {
+  font-size: 9pt;
+  text-align: center;
+}
+
+.hoja__anulada {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  padding: 2mm 8mm;
+  border: 3px solid #000;
+  font-size: 40pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  opacity: 0.35;
+  transform: translate(-50%, -50%) rotate(-20deg);
+}
+
+.hoja--garantia {
+  font-size: 8.6pt;
+  line-height: 1.3;
+}
+
+.hoja__titulo-garantia {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  padding-bottom: 2mm;
+  border-bottom: 2px solid #000;
+  font-size: 12pt;
+  font-weight: 800;
+}
+
+.hoja__columnas {
+  columns: 2;
+  column-gap: 7mm;
+}
+
+.hoja__columnas section {
+  margin-bottom: 3mm;
+}
+
+.hoja__columnas h2 {
+  margin: 0 0 1.5mm;
+  font-size: 9.5pt;
+  text-transform: uppercase;
+  break-after: avoid;
+}
+
+.hoja__columnas ol,
+.hoja__columnas ul {
+  display: grid;
+  gap: 1mm;
+  margin: 1.5mm 0 0;
+  padding-left: 5mm;
+}
+
+.hoja__columnas li {
+  break-inside: avoid;
+}
+
+.hoja__importante {
+  margin-top: 2mm !important;
+  padding: 2mm;
+  border: 1px solid #000;
+}

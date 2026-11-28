@@ -7,7 +7,6 @@ import {
   quitarDeLaFactura
 } from '../../dominio/armar-factura.js';
 import { erroresDeFactura, totalesFactura } from '../../dominio/factura.js';
-import { formatearMoneda } from '../../utils.js';
 import { aNumero } from './formulario-producto.js';
 import { elementosDelPanel } from './arranque-panel.js';
 import { crearPagosFactura } from './pagos-factura.js';
@@ -18,6 +17,7 @@ import {
   mensajeDeError,
   resultadosFactura,
   resumenTotales,
+  textoConfirmar,
   textoEmitida
 } from './vista-factura.js';
 
@@ -127,9 +127,7 @@ function pedirConfirmacion(evento) {
   const errores = erroresDeFactura(facturaActual());
   avisar(errores);
   if (errores.length === 0) {
-    const { total } = totales();
-    el['texto-confirmar-factura'].textContent =
-      `¿Emitir la factura a nombre de ${el['cliente-nombre'].value.trim()} por ${formatearMoneda(total)}? Descuenta las existencias y no se puede deshacer, solo anular.`;
+    el['texto-confirmar-factura'].textContent = textoConfirmar(el['cliente-nombre'].value, totales().total);
     el['confirmar-factura'].hidden = false;
   }
 }
@@ -146,6 +144,7 @@ async function emitir(obtenerServicios) {
       return;
     }
     el['texto-emitida'].textContent = textoEmitida(resultado.factura);
+    el['factura-emitida'].dispatchEvent(new CustomEvent('factura-emitida', { detail: resultado.factura }));
     el['formulario-factura'].hidden = true;
     el['factura-emitida'].hidden = false;
     estado.inventario = await verInventario(servicios.repositorio);
@@ -189,22 +188,17 @@ function conectar(obtenerServicios) {
 
 /**
  * RF-24: desde el inventario se puede abrir la factura con un producto ya
- * cargado (?producto=id).
+ * cargado; facturar.js lee cual de la direccion (?producto=id).
  */
-function cargarDesdeEnlace() {
-  const id = new URLSearchParams(window.location.search).get('producto');
-  const producto = productosFacturables(estado.inventario).find((item) => String(item.id) === id);
-  if (producto) {
-    agregar(producto);
-  }
-}
-
-export async function iniciarFactura(obtenerServicios) {
+export async function iniciarFactura(obtenerServicios, idProducto = null) {
   el = elementosDelPanel();
   pagos = crearPagosFactura(el['pagos-factura'], el['saldo-pago']);
   conectar(obtenerServicios);
   const { repositorio } = await obtenerServicios();
   estado.inventario = await verInventario(repositorio);
   pintarLineas();
-  cargarDesdeEnlace();
+  const producto = productosFacturables(estado.inventario).find((item) => String(item.id) === idProducto);
+  if (producto) {
+    agregar(producto);
+  }
 }
