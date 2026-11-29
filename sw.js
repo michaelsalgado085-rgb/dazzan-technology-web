@@ -81,6 +81,7 @@ const ARCHIVOS_BASE = [
   '/assets/js/adaptadores/salida/perfiles-supabase.js',
   '/assets/js/adaptadores/salida/repositorio-productos-json.js',
   '/assets/js/adaptadores/salida/repositorio-productos-supabase.js',
+  '/assets/js/adaptadores/salida/traductor-facturas-supabase.js',
   '/assets/js/adaptadores/salida/traductor-productos-supabase.js',
   '/assets/js/adaptadores/salida/whatsapp.js',
   '/assets/js/casos-de-uso/borrador-producto.js',
