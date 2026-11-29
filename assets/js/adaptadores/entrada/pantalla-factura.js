@@ -36,8 +36,9 @@ function montoOpcional(texto) {
   return texto.trim() === '' ? 0 : aNumero(texto);
 }
 
+// RN-13: el negocio solo rebaja por producto; no hay descuento sobre el total.
 function totales() {
-  return totalesFactura({ lineas: estado.lineas, descuentoAdicional: montoOpcional(el['descuento-adicional'].value) });
+  return totalesFactura({ lineas: estado.lineas, descuentoAdicional: 0 });
 }
 
 function facturaActual() {
@@ -173,7 +174,6 @@ function conectar(obtenerServicios) {
   el['resultados-factura'].addEventListener('click', elegirResultado);
   el['lineas-factura'].addEventListener('input', editarLinea);
   el['lineas-factura'].addEventListener('click', quitarLinea);
-  el['descuento-adicional'].addEventListener('input', pintarTotales);
   el['pagos-factura'].addEventListener('input', pintarTotales);
   el['pagos-factura'].addEventListener('change', pintarTotales);
   // Lo que se avisa al intentar emitir se va al corregir.

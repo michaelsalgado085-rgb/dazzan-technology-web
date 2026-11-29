@@ -71,6 +71,14 @@ describe('hojaFactura (RF-26): como la plantilla del negocio', () => {
 });
 
 describe('hojaFactura: totales', () => {
+  it('sin descuento sobre el total no imprime esa linea (RN-13)', () => {
+    expect(hojaFactura(documento({ descuentoAdicional: 0 }))).not.toContain('DESCUENTO ADICIONAL');
+  });
+
+  it('una factura vieja con descuento sobre el total lo sigue mostrando', () => {
+    expect(sinEspacios(hojaFactura(documento()))).toContain('DESCUENTOADICIONAL:</dt><dd>L500.00');
+  });
+
   it('totales y la leyenda del ISV (RN-08)', () => {
     const html = sinEspacios(hojaFactura(documento()));
     expect(html).toContain('SUBTOTAL:</dt><dd>L11,900.00');

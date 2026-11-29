@@ -106,10 +106,16 @@ function metodosDePago(pagos) {
     </div>`;
 }
 
+// RN-13: ya no se da descuento sobre el total. Una factura vieja que lo
+// tuvo lo sigue mostrando al reimprimirse: la reimpresion dice lo que se cobro.
+function descuentoAdicional(monto) {
+  return monto > 0 ? `<div><dt>DESCUENTO ADICIONAL:</dt><dd>${formatearMoneda(monto)}</dd></div>` : '';
+}
+
 function totales(documento) {
   return `<dl class="hoja__totales">
       <div><dt>SUBTOTAL:</dt><dd>${formatearMoneda(documento.subtotal)}</dd></div>
-      <div><dt>DESCUENTO ADICIONAL:</dt><dd>${formatearMoneda(documento.descuentoAdicional)}</dd></div>
+      ${descuentoAdicional(documento.descuentoAdicional)}
       <div><dt>TOTAL:</dt><dd>${formatearMoneda(documento.total)}</dd></div>
       <p class="hoja__isv">Precios con ISV incluido</p>
     </dl>`;

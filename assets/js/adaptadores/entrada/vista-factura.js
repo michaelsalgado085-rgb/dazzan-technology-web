@@ -103,9 +103,9 @@ function montoVisible(monto) {
   return Number.isFinite(monto) ? formatearMoneda(monto) : '—';
 }
 
-export function resumenTotales({ subtotal, descuentoAdicional, total }) {
+// RN-13: solo hay descuento por producto, ya restado en cada importe.
+export function resumenTotales({ subtotal, total }) {
   return `<div><dt>Subtotal</dt><dd>${montoVisible(subtotal)}</dd></div>
-    <div><dt>Descuento sobre el total</dt><dd>${montoVisible(descuentoAdicional)}</dd></div>
     <div class="factura__total"><dt>Total</dt><dd>${montoVisible(total)}</dd></div>`;
 }
 
