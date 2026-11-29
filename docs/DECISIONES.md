@@ -247,3 +247,10 @@ lo que se vendió, aunque después se corrija la ficha del producto.
 RN-15 lo confirmó el cliente. Las facturas emitidas antes de la migración 007
 no tienen especificaciones y muestran el nombre del producto. El ejemplo de la
 plantilla no se sube al repositorio: tiene el nombre de un cliente real.
+
+**Actualización 2026-11-29:** a pedido del cliente se quitaron los datos
+fiscales, se agregaron los datos del emisor (razón social y RTN) junto a los
+del cliente y el pie lleva el correo del negocio en vez del Instagram
+(RN-16, migración 008). El correo va en la migración 008 con el visto bueno
+de Michael: aunque es el mismo con el que se entra al panel, entrar pide
+contraseña. También se quitó el descuento sobre el total (RN-13).

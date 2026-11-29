@@ -70,10 +70,10 @@ principal del proyecto.
 | RN-10 | La factura lleva un número correlativo. Avanza de uno en uno y no se reutiliza: si una factura se anula, la siguiente lleva el número que sigue. |
 | RN-11 | Toda factura lleva el nombre del cliente. El RTN o número de identidad es opcional. No se registra teléfono. |
 | RN-12 | El número de serie del equipo es opcional en la factura. |
-| RN-13 | Los descuentos no tienen regla fija: son lo que se acuerde con el cliente. Hay descuento por línea y un descuento adicional sobre el total. Un descuento puede llegar al 100% (el negocio a veces regala un artículo), así que el total puede ser L 0; nunca es negativo. |
+| RN-13 | Los descuentos no tienen regla fija: son lo que se acuerde con el cliente. Solo hay descuento por línea: el cliente maneja números enteros y no rebaja sobre el total (aclarado el 29 de noviembre de 2026; la base conserva la columna en cero para las facturas anteriores). Un descuento puede llegar al 100% (el negocio a veces regala un artículo), así que el total puede ser L 0; nunca es negativo. |
 | RN-14 | Métodos de pago: efectivo, tarjeta, transferencia o financiamiento. La tarjeta no lleva recargo y el financiamiento solo se marca, sin datos de la financiera. Aclarado por el cliente el 19 de noviembre de 2026. |
 | RN-15 | La factura se imprime en papel carta. La garantía va en el reverso de la misma hoja; la impresora del local imprime una cara por vez y el cliente prefiere voltear la hoja antes que usar dos. |
-| RN-16 | Los datos fiscales de la factura (CAI, rango autorizado, fecha límite) van vacíos, igual que en la plantilla actual del negocio. |
+| RN-16 | La factura no imprime datos fiscales (CAI, rango autorizado, fecha límite). Al lado de los datos del cliente van los datos del emisor: razón social y RTN del negocio. El RTN y la identidad se imprimen con guiones (4-4-6 y 4-4-5). Al pie va el correo del negocio. Pedido del cliente el 29 de noviembre de 2026; antes los datos fiscales se imprimían vacíos. |
 | RN-17 | Cuando se vende la última unidad de un producto, deja de mostrarse al público. Sigue visible en el panel, como historial, solo para quien administra. |
 | RN-18 | Anular una factura no devuelve el equipo al inventario: el cliente prefiere volver a ponerlo disponible él mismo. |
 | RN-19 | Una factura necesita al menos un producto. Confirmado por el cliente el 12 de noviembre de 2026. |

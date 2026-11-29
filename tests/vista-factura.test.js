@@ -64,8 +64,8 @@ describe('lineaFactura', () => {
 
 describe('totales y pagos', () => {
   it('resume subtotal, descuento y total', () => {
-    const html = sinEspacios(resumenTotales({ subtotal: 12390, descuentoAdicional: 390, total: 12000 }));
-    expect(html).toContain('L12,390.00');
+    const html = sinEspacios(resumenTotales({ subtotal: 12000, descuentoAdicional: 0, total: 12000 }));
+    expect(html).not.toContain('Descuento');
     expect(html).toContain('L12,000.00');
   });
 

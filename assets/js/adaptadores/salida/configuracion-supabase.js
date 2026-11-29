@@ -13,10 +13,8 @@ export function filaANegocio(fila) {
     direccion: fila.direccion,
     telefono: fila.telefono,
     instagram: fila.instagram ?? '',
-    // RN-16: van vacios mientras el contador no indique otra cosa.
-    cai: fila.cai ?? '',
-    rangoAutorizado: fila.rango_autorizado ?? '',
-    fechaLimiteEmision: fila.fecha_limite_emision ?? ''
+    // Migracion 008: va al pie de la factura.
+    correo: fila.correo ?? ''
   };
 }
 

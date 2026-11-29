@@ -10,6 +10,7 @@ const FILA = {
   direccion: 'Barrio Guadalupe, San Pedro Sula',
   telefono: '+504 3180-7243',
   instagram: 'dazzantech',
+  correo: 'contacto@ejemplo.com',
   proxima_factura: 770,
   cai: null,
   rango_autorizado: null,
@@ -18,7 +19,7 @@ const FILA = {
 const responder = (respuesta) => async () => respuesta;
 
 describe('filaANegocio', () => {
-  it('traduce los nombres y deja vacios los datos fiscales (RN-16)', () => {
+  it('traduce los nombres de las columnas', () => {
     expect(filaANegocio(FILA)).toEqual({
       razonSocial: 'DAZZAN S. de R.L.',
       nombreComercial: 'Dazzan Technology',
@@ -26,10 +27,13 @@ describe('filaANegocio', () => {
       direccion: 'Barrio Guadalupe, San Pedro Sula',
       telefono: '+504 3180-7243',
       instagram: 'dazzantech',
-      cai: '',
-      rangoAutorizado: '',
-      fechaLimiteEmision: ''
+      correo: 'contacto@ejemplo.com'
     });
+  });
+
+  it('sin correo ni RTN quedan vacios, no undefined', () => {
+    const negocio = filaANegocio({ ...FILA, correo: null, rtn: null });
+    expect([negocio.correo, negocio.rtn]).toEqual(['', '']);
   });
 
   it('no deja pasar el numero de la proxima factura: no se imprime', () => {

@@ -62,9 +62,11 @@
   gap: 4mm;
 }
 
+/* minmax(0, 1fr): sin el, una direccion larga empuja su columna y se monta
+   sobre el numero de factura con algunas fuentes de Windows. */
 .hoja__encabezado {
   display: grid;
-  grid-template-columns: 48mm 1fr 40mm;
+  grid-template-columns: 48mm minmax(0, 1fr) auto;
   align-items: start;
   gap: 4mm;
 }
@@ -82,13 +84,30 @@
 }
 
 .hoja__lema {
+  overflow-wrap: anywhere;
   text-align: center;
 }
 
-.hoja__cliente {
+.hoja__numero {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.hoja__partes {
   display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8mm;
+}
+
+.hoja__datos {
+  display: grid;
+  align-content: start;
   gap: 1mm;
   font-weight: 700;
+}
+
+.hoja__datos--emisor {
+  text-align: right;
 }
 
 /* El detalle crece y deja el espacio libre en medio de la hoja, como la
@@ -211,34 +230,8 @@
   text-align: center;
 }
 
-.hoja__garantia h2,
-.hoja__fiscal h2 {
+.hoja__garantia h2 {
   margin-bottom: 1.5mm;
-}
-
-.hoja__fiscal {
-  text-align: center;
-}
-
-.hoja__lineas {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6mm;
-  padding: 0 6mm;
-  font-size: 8.5pt;
-}
-
-.hoja__lineas div {
-  display: grid;
-  gap: 1mm;
-}
-
-.hoja__linea {
-  min-height: 8mm;
-  display: flex;
-  align-items: end;
-  justify-content: center;
-  border-bottom: 1px solid #141823;
 }
 
 .hoja__blanco {
