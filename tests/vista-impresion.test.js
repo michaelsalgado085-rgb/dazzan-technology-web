@@ -109,14 +109,14 @@ describe('hojaFactura: datos del emisor', () => {
     const html = hojaFactura(documento());
     expect(html).toContain('Datos del emisor');
     expect(html).toContain('<p>DAZZAN S. de R.L.</p>');
-    expect(html).toContain('<p>RTN: 05019024076200</p>');
+    expect(html).toContain('<p>RTN/ID: 05019024076200</p>');
     expect(html).not.toContain('Datos fiscales');
     expect(html).not.toContain('CAI');
   });
 
   it('sin RTN del negocio no imprime una linea vacia', () => {
     const html = hojaFactura(documento({ negocio: { ...NEGOCIO, rtn: '' } }));
-    expect(html).not.toContain('RTN:');
+    expect(html.match(/RTN\/ID:/g)).toHaveLength(1);
   });
 });
 

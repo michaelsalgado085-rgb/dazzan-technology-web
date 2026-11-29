@@ -56,7 +56,7 @@ function datosCliente(cliente) {
 // Pedido del cliente el 29 de noviembre de 2026: quien emite la factura va a
 // la derecha de los datos del cliente, con su razon social y su RTN.
 function datosEmisor(negocio) {
-  const rtn = negocio.rtn ? `<p>RTN: ${escaparHtml(negocio.rtn)}</p>` : '';
+  const rtn = negocio.rtn ? `<p>RTN/ID: ${escaparHtml(negocio.rtn)}</p>` : '';
   return `<div class="hoja__datos hoja__datos--emisor">
     <h2>Datos del emisor</h2>
     <p>${escaparHtml(negocio.razonSocial)}</p>
