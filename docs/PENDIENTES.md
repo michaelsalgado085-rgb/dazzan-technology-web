@@ -141,7 +141,8 @@ la inversión. Verificar el arreglo en el teléfono, no solo en la computadora.
 | Borrador del formulario, saludo por hora y panel en computadora (RF-34 a RF-36) | Publicado el 23 de noviembre |
 | Búsqueda por especificaciones, nuevos órdenes, descripción por condición y portada cuadrada | Publicado el 25 de noviembre |
 | Emitir factura desde el panel (RF-24, RF-25, RF-27) | Publicado el 25 de noviembre |
-| Imprimir factura y garantía (RF-26) | En la rama `feat/factura-imprimir`. Siguen: historial y anular (RF-28, RF-29), datos del negocio (RF-30) |
+| Imprimir factura y garantía (RF-26) | Publicado el 28 de noviembre; plantilla del negocio en la rama `fix/factura-plantilla` |
+| Migración `007` (detalle de especificaciones en la línea de factura) | Aplicar en el SQL Editor de Supabase. Es idempotente |
 | Migración `006` (columna `fotos`, bucket `productos` y sus políticas) | Aplicada el 23 de noviembre |
 | Catálogo público leyendo Supabase | Hecho el 23 de noviembre. El service worker guarda la lectura pública para que la tienda funcione sin internet |
 | Tarea programada que consulta `/api/health` para vigilar el sitio y evitar la pausa por inactividad | Pendiente |
