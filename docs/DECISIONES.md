@@ -251,5 +251,6 @@ plantilla no se sube al repositorio: tiene el nombre de un cliente real.
 **Actualización 2026-11-29:** a pedido del cliente se quitaron los datos
 fiscales, se agregaron los datos del emisor (razón social y RTN) junto a los
 del cliente y el pie lleva el correo del negocio en vez del Instagram
-(RN-16, migración 008). El correo se pone a mano en Supabase y no va en el
-repositorio: es el mismo con el que se entra al panel.
+(RN-16, migración 008). El correo va en la migración 008 con el visto bueno
+de Michael: aunque es el mismo con el que se entra al panel, entrar pide
+contraseña. También se quitó el descuento sobre el total (RN-13).
