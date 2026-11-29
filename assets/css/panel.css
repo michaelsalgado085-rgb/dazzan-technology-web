@@ -747,6 +747,21 @@ a.panel__salir {
   display: none;
 }
 
+/* Enlace dentro de la portada oscura: verde de marca, que sobre carbon y
+   azul si tiene contraste. */
+.panel__enlace-portada {
+  display: inline-block;
+  margin-top: 0.5rem;
+  color: var(--verde);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.panel__enlace-portada:hover,
+.panel__enlace-portada:focus-visible {
+  text-decoration: underline;
+}
+
 .formulario__confirmar {
   display: grid;
   gap: 0.6rem;
