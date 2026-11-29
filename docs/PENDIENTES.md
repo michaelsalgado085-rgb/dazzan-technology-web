@@ -15,26 +15,10 @@ sumado al total y la garantía de 6 meses) se corrigió ese mismo día. Queda lo
 nuevo.
 
 ### RC-07 — Factura con garantía desde el panel
-**Prioridad:** alta. Es la funcionalidad principal del proyecto.
-**Reglas:** RN-09 a RN-16. **Requisitos:** RF-23 a RF-30.
-**Qué lleva la factura,** según la plantilla del cliente:
-- Encabezado con logo, datos del negocio (razón social y RTN, desde
-  configuración), número de factura y fecha.
-- Cliente: nombre y, opcional, RTN o identidad.
-- Detalle por línea: cantidad, descripción, marca y modelo, número de serie
-  (opcional), precio unitario, descuento y total.
-- Método de pago: efectivo, tarjeta, transferencia o financiamiento.
-- Subtotal, descuento adicional y total. Sin línea de ISV; debajo del total,
-  la leyenda "Precios con ISV incluido", igual que en el catálogo.
-- Texto de garantía y condiciones, y el plazo con su fecha.
-- Datos fiscales (RTN, CAI, rango autorizado, fecha límite) vacíos.
-- Pie con Instagram y teléfono.
-
-**Reverso:** recomendaciones de uso, términos y condiciones, y procedimiento
-para solicitar garantía. Texto fijo, entregado por el cliente.
-**Impresión:** dos acciones separadas, frente y reverso (DT-11).
-**No subir al repositorio** la factura de ejemplo: trae el nombre de un cliente
-real.
+**Hecho.** RF-23 a RF-29 se publicaron entre el 22 y el 29 de noviembre. La
+factura impresa sigue la plantilla del cliente con los cambios que él mismo
+pidió después: datos del emisor en lugar de datos fiscales (RN-16), sin
+descuento sobre el total (RN-13) y el correo al pie (DT-18). Falta RF-30.
 
 ### RC-04 — Restricción de diseño: el panel se usa sin capacitación
 Hoy solo Julio usa el sistema; ha dicho que le gustaría contratar a alguien.
@@ -131,33 +115,32 @@ la inversión. Verificar el arreglo en el teléfono, no solo en la computadora.
 | Crear el proyecto en Supabase | Hecho el 17 de noviembre (`dazzan-technology`, East US) |
 | Esquema: `categorias`, `productos`, `configuracion`, `perfiles`, `facturas`, `factura_lineas`, `factura_pagos` | Aplicado en Supabase el 20 de noviembre. Todo cambio nuevo va en una migración `005` en adelante |
 | Registro público de usuarios desactivado en Supabase | Hecho el 22 de noviembre |
-| Repositorio de productos en Supabase y su fábrica | En la rama `feat/repositorio-supabase`; el catálogo sigue leyendo el JSON hasta que el cliente cargue su inventario |
+| Repositorio de productos en Supabase y su fábrica | Hecho; el catálogo lee Supabase desde el 23 de noviembre |
 | Políticas RLS y sus pruebas | En `supabase/`; CI las corre contra Postgres |
 | Usuarios administradores (Julio y Michael) con su perfil | Hecho el 22 de noviembre, a mano en Supabase: el correo no va en el repositorio |
 | Login y protección de `/admin` | Publicado el 22 de noviembre (DT-16) |
 | Carga del inventario desde el panel (RF-23) | Publicado el 22 de noviembre |
-| Migración `005` (eliminar productos nunca vendidos) | Aplicar a mano en el SQL Editor de Supabase |
+| Migración `005` (eliminar productos nunca vendidos) | Aplicada el 22 de noviembre |
 | Fotos con portada y carrusel (RF-33) | Publicado el 23 de noviembre |
 | Borrador del formulario, saludo por hora y panel en computadora (RF-34 a RF-36) | Publicado el 23 de noviembre |
 | Búsqueda por especificaciones, nuevos órdenes, descripción por condición y portada cuadrada | Publicado el 25 de noviembre |
 | Emitir factura desde el panel (RF-24, RF-25, RF-27) | Publicado el 25 de noviembre |
-| Imprimir factura y garantía (RF-26) | Publicado el 28 de noviembre; plantilla del negocio en la rama `fix/factura-plantilla` |
+| Imprimir factura y garantía (RF-26) | Publicado el 28 de noviembre; plantilla del negocio el 28 y 29 de noviembre |
 | Migración `007` (detalle de especificaciones en la línea de factura) | Aplicada el 28 de noviembre |
-| Migración `008` (correo y razón social del negocio) | Aplicar en el SQL Editor de Supabase. Es idempotente |
+| Migración `008` (correo y razón social del negocio) | Aplicada el 29 de noviembre |
 | Historial, reimprimir y anular facturas (RF-28, RF-29) | Publicado el 28 de noviembre. Sigue: datos del negocio y próximo número (RF-30) |
 | Migración `006` (columna `fotos`, bucket `productos` y sus políticas) | Aplicada el 23 de noviembre |
 | Catálogo público leyendo Supabase | Hecho el 23 de noviembre. El service worker guarda la lectura pública para que la tienda funcione sin internet |
 | Tarea programada que consulta `/api/health` para vigilar el sitio y evitar la pausa por inactividad | Pendiente |
 | Respaldo y `docs/db-export.json` generados por script | Pendiente |
-| Manifest y service worker | En la rama `feat/pwa` |
+| Manifest y service worker | Hecho; caché `dazzan-v2` |
 | SonarCloud | Pendiente |
 
 ## 5. Decisiones sin tomar
 
 ### DP-3 — Autorización fiscal
-El cliente debe consultar con su contador si una factura emitida por sistema
-necesita CAI u otro trámite. Mientras tanto el sistema imprime esos campos
-vacíos, como la plantilla actual (RN-16).
+**Resuelta el 29 de noviembre:** el cliente pidió quitar los datos fiscales de
+la factura (RN-16).
 
 ## 6. Herramientas
 
