@@ -89,6 +89,7 @@ const ARCHIVOS_BASE = [
   '/assets/js/casos-de-uso/emitir-factura.js',
   '/assets/js/casos-de-uso/gestionar-inventario.js',
   '/assets/js/casos-de-uso/gestionar-sesion.js',
+  '/assets/js/casos-de-uso/historial-facturas.js',
   '/assets/js/casos-de-uso/imprimir-factura.js',
   '/assets/img/favicon.ico',
   '/assets/img/favicon-32.png',
