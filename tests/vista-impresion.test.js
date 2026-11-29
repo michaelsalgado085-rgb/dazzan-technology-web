@@ -9,9 +9,7 @@ const NEGOCIO = {
   direccion: 'Barrio Guadalupe, San Pedro Sula',
   telefono: '+504 3180-7243',
   instagram: 'dazzantech',
-  cai: '',
-  rangoAutorizado: '',
-  fechaLimiteEmision: ''
+  correo: ''
 };
 
 function documento(cambios = {}) {
@@ -104,10 +102,21 @@ describe('hojaFactura: pago, garantia y datos fiscales', () => {
     expect(html).toContain('Conserve este invoice como comprobante de compra.');
   });
 
-  it('datos fiscales: el RTN configurado sobre su linea, lo demas en blanco (RN-16)', () => {
+});
+
+describe('hojaFactura: datos del emisor', () => {
+  it('datos del emisor con razon social y RTN, y sin datos fiscales (RN-16)', () => {
     const html = hojaFactura(documento());
-    expect(html).toContain('<span class="hoja__linea">05019024076200</span>RTN');
-    expect(html).toContain('<span class="hoja__linea"></span>CAI');
+    expect(html).toContain('Datos del emisor');
+    expect(html).toContain('<p>DAZZAN S. de R.L.</p>');
+    expect(html).toContain('<p>RTN: 05019024076200</p>');
+    expect(html).not.toContain('Datos fiscales');
+    expect(html).not.toContain('CAI');
+  });
+
+  it('sin RTN del negocio no imprime una linea vacia', () => {
+    const html = hojaFactura(documento({ negocio: { ...NEGOCIO, rtn: '' } }));
+    expect(html).not.toContain('RTN:');
   });
 });
 
@@ -117,11 +126,16 @@ describe('hojaFactura: casos especiales', () => {
     expect(html).toContain('RTN/ID: <span class="hoja__blanco">');
   });
 
-  it('pie con instagram, agradecimiento y telefono', () => {
-    const html = hojaFactura(documento());
-    expect(html).toContain('IG: dazzantech');
+  it('pie con el correo del negocio, agradecimiento y telefono', () => {
+    const html = hojaFactura(documento({ negocio: { ...NEGOCIO, correo: 'contacto@ejemplo.com' } }));
+    expect(html).toContain('<span>contacto@ejemplo.com</span>');
+    expect(html).not.toContain('IG:');
     expect(html).toContain('¡Gracias por su compra!');
     expect(html).toContain('TEL: +504 3180-7243');
+  });
+
+  it('sin correo configurado, el pie muestra el Instagram', () => {
+    expect(hojaFactura(documento())).toContain('IG: dazzantech');
   });
 
   it('una anulada lleva la marca de anulada', () => {

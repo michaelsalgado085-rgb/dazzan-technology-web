@@ -17,8 +17,9 @@ import {
  *
  * El frente sigue la plantilla que el negocio usaba antes del sistema (la
  * entrego Julio el 28 de noviembre de 2026): encabezado, datos del cliente,
- * detalle con espacio libre en medio, pago y totales, garantia, datos
- * fiscales y la franja de agradecimiento al pie.
+ * detalle con espacio libre en medio, pago y totales, garantia y la franja
+ * de agradecimiento al pie. Los datos fiscales se quitaron a pedido del
+ * cliente (29 de noviembre de 2026).
  */
 
 const LEMA = 'Laptops - Tecnología - Servicio';
@@ -45,11 +46,22 @@ function encabezado(documento) {
 }
 
 function datosCliente(cliente) {
-  return `<section class="hoja__cliente">
+  return `<div class="hoja__datos">
     <h2>Datos del cliente</h2>
     <p>CLIENTE: ${escaparHtml(cliente.nombre)}</p>
     <p>RTN/ID: ${escaparHtml(cliente.identificacion) || '<span class="hoja__blanco"></span>'}</p>
-  </section>`;
+  </div>`;
+}
+
+// Pedido del cliente el 29 de noviembre de 2026: quien emite la factura va a
+// la derecha de los datos del cliente, con su razon social y su RTN.
+function datosEmisor(negocio) {
+  const rtn = negocio.rtn ? `<p>RTN: ${escaparHtml(negocio.rtn)}</p>` : '';
+  return `<div class="hoja__datos hoja__datos--emisor">
+    <h2>Datos del emisor</h2>
+    <p>${escaparHtml(negocio.razonSocial)}</p>
+    ${rtn}
+  </div>`;
 }
 
 // RF-26 / migracion 007: "Descripción" lleva las especificaciones copiadas al
@@ -111,27 +123,15 @@ function garantia({ meses, vence }) {
   </section>`;
 }
 
-// RN-16: los datos fiscales se completan a mano si aplica; si estan en la
-// configuracion, se imprimen sobre la linea.
-function datosFiscales(negocio) {
-  const campos = [
-    ['RTN', negocio.rtn],
-    ['CAI', negocio.cai],
-    ['RANGO AUTORIZADO', negocio.rangoAutorizado],
-    ['FECHA LÍMITE', negocio.fechaLimiteEmision]
-  ];
-  const lineas = campos
-    .map(([etiqueta, valor]) => `<div><span class="hoja__linea">${escaparHtml(valor)}</span>${etiqueta}</div>`)
-    .join('');
-  return `<section class="hoja__fiscal">
-    <h2>Datos fiscales (completar si aplica)</h2>
-    <div class="hoja__lineas">${lineas}</div>
-  </section>`;
+// Al pie va el correo del negocio (migracion 008). Mientras no este puesto
+// en la configuracion, el Instagram, para que el pie no quede cojo.
+function contactoDelPie(negocio) {
+  return negocio.correo ? escaparHtml(negocio.correo) : `IG: ${escaparHtml(negocio.instagram)}`;
 }
 
 function pie(negocio) {
   return `<footer class="hoja__pie">
-    <span>IG: ${escaparHtml(negocio.instagram)}</span>
+    <span>${contactoDelPie(negocio)}</span>
     <strong>¡Gracias por su compra!</strong>
     <span>TEL: ${escaparHtml(negocio.telefono)}</span>
   </footer>`;
@@ -142,14 +142,16 @@ export function hojaFactura(documento) {
   return `<article class="hoja hoja--factura">
     ${anulada}
     ${encabezado(documento)}
-    ${datosCliente(documento.cliente)}
+    <section class="hoja__partes">
+      ${datosCliente(documento.cliente)}
+      ${datosEmisor(documento.negocio)}
+    </section>
     ${detalle(documento.lineas)}
     <section class="hoja__cierre">
       ${metodosDePago(documento.pagos)}
       ${totales(documento)}
     </section>
     ${garantia(documento.garantia)}
-    ${datosFiscales(documento.negocio)}
     ${pie(documento.negocio)}
   </article>`;
 }
