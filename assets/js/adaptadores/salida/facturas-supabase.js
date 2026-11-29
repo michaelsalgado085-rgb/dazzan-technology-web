@@ -1,4 +1,5 @@
 import { CONFIG } from '../../config.js';
+import { facturaADatos, filaAFactura, filaAFacturaCompleta } from './traductor-facturas-supabase.js';
 
 /**
  * Adaptador de salida que cumple el puerto RepositorioFacturas (ver
@@ -6,68 +7,6 @@ import { CONFIG } from '../../config.js';
  * La base hace todo en una transaccion: numero, lineas, existencias y pagos,
  * o nada (migracion 003).
  */
-
-/**
- * Del dominio al formato que espera emitir_factura. Solo viaja lo que la
- * base no sabe: que producto, cuantos, descuentos y pagos. El precio no se
- * manda: la base usa el suyo.
- */
-export function facturaADatos(factura) {
-  return {
-    cliente_nombre: factura.cliente.nombre.trim(),
-    cliente_identificacion: (factura.cliente.identificacion ?? '').trim(),
-    descuento_adicional: factura.descuentoAdicional ?? 0,
-    lineas: factura.lineas.map((linea) => ({
-      producto_id: linea.productoId,
-      cantidad: linea.cantidad,
-      descuento: linea.descuento ?? 0,
-      numero_serie: (linea.numeroSerie ?? '').trim()
-    })),
-    pagos: (factura.pagos ?? []).map(({ metodo, monto }) => ({ metodo, monto }))
-  };
-}
-
-/**
- * De la fila de la base al dominio. numeric llega como texto: se convierte.
- */
-export function filaAFactura(fila) {
-  return {
-    id: fila.id,
-    numero: fila.numero,
-    emitidaEn: fila.emitida_en,
-    cliente: { nombre: fila.cliente_nombre, identificacion: fila.cliente_identificacion ?? '' },
-    subtotal: Number(fila.subtotal),
-    descuentoAdicional: Number(fila.descuento_adicional),
-    total: Number(fila.total),
-    anulada: fila.anulada
-  };
-}
-
-function lineaDeFila(fila) {
-  return {
-    cantidad: fila.cantidad,
-    descripcion: fila.descripcion,
-    marca: fila.marca,
-    // Migracion 007. Una factura anterior no lo tiene: queda vacio.
-    detalle: fila.detalle ?? '',
-    precio: Number(fila.precio_unitario),
-    descuento: Number(fila.descuento),
-    numeroSerie: fila.numero_serie ?? '',
-    importe: Number(fila.importe)
-  };
-}
-
-/**
- * La factura con sus lineas y pagos, como quedo guardada: para imprimirla o
- * reimprimirla se usa lo que cobro la base, no lo que se escribio en pantalla.
- */
-export function filaAFacturaCompleta(fila) {
-  return {
-    ...filaAFactura(fila),
-    lineas: (fila.factura_lineas ?? []).map(lineaDeFila),
-    pagos: (fila.factura_pagos ?? []).map((pago) => ({ metodo: pago.metodo, monto: Number(pago.monto) }))
-  };
-}
 
 async function leerError(respuesta) {
   try {
@@ -78,18 +17,63 @@ async function leerError(respuesta) {
 }
 
 /**
- * 23514 son las reglas de la base (sin existencias, pagos que no cuadran):
- * su mensaje ya esta escrito para quien factura. 42501 o 401: la sesion no
- * puede facturar.
+ * 23514 son las reglas de la base (sin existencias, pagos que no cuadran) y
+ * P0002 la factura que no existe o ya estaba anulada: su mensaje ya esta
+ * escrito para quien factura. 42501 o 401: la sesion no puede facturar.
  */
 function errorDeFactura(status, cuerpo) {
-  if (cuerpo.code === '23514') {
+  if (cuerpo.code === '23514' || cuerpo.code === 'P0002') {
     return Object.assign(new Error(cuerpo.message), { codigo: 'regla' });
   }
   if (cuerpo.code === '42501' || status === 401) {
     return Object.assign(new Error('Tu sesión no tiene permiso para facturar.'), { codigo: 'sesion' });
   }
   return Object.assign(new Error(`Supabase respondio ${status}`), { codigo: 'red' });
+}
+
+const COLUMNAS_HISTORIAL = 'id,numero,emitida_en,cliente_nombre,cliente_identificacion,subtotal,descuento_adicional,total,anulada';
+
+/**
+ * RF-28: la consulta del historial, de la mas nueva a la mas vieja. Si lo
+ * buscado son solo numeros, busca ese numero de factura; si no, por el nombre
+ * del cliente. Los caracteres que PostgREST usa como sintaxis se quitan.
+ */
+export function consultaDeHistorial({ termino = '', desde = 0 } = {}, porPagina = CONFIG.FACTURAS_POR_PAGINA) {
+  const parametros = new URLSearchParams({
+    select: COLUMNAS_HISTORIAL,
+    order: 'numero.desc',
+    limit: String(porPagina),
+    offset: String(desde)
+  });
+  const limpio = termino.trim();
+  if (/^\d+$/.test(limpio)) {
+    parametros.set('numero', `eq.${Number(limpio)}`);
+  } else if (limpio !== '') {
+    parametros.set('cliente_nombre', `ilike.*${limpio.replace(/[*,()]/g, ' ')}*`);
+  }
+  return parametros.toString();
+}
+
+async function pedir(url, opciones, obtener) {
+  const respuesta = await obtener(url, opciones);
+  if (!respuesta.ok) {
+    throw errorDeFactura(respuesta.status, await leerError(respuesta));
+  }
+  return respuesta.json();
+}
+
+async function listarFacturas(filtro, { obtener, conexion, encabezados }) {
+  const filas = await pedir(`${conexion.URL}/rest/v1/facturas?${consultaDeHistorial(filtro)}`, { headers: encabezados }, obtener);
+  return filas.map(filaAFactura);
+}
+
+async function anularFactura(id, { obtener, conexion, encabezados }) {
+  const fila = await pedir(
+    `${conexion.URL}/rest/v1/rpc/anular_factura`,
+    { method: 'POST', headers: encabezados, body: JSON.stringify({ factura_id: id }) },
+    obtener
+  );
+  return filaAFactura(fila);
 }
 
 async function pedirFactura(id, { obtener, conexion, encabezados }) {
@@ -132,6 +116,8 @@ export function crearFacturasSupabase(
   const contexto = { obtener, conexion, encabezados };
   return {
     obtener: (id) => pedirFactura(id, contexto),
-    emitir: (factura) => enviarFactura(factura, contexto)
+    emitir: (factura) => enviarFactura(factura, contexto),
+    listar: (filtro) => listarFacturas(filtro, contexto),
+    anular: (id) => anularFactura(id, contexto)
   };
 }

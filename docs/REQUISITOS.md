@@ -130,8 +130,8 @@ principal del proyecto.
 | RF-25 | Emitir la factura con correlativo, cliente, líneas, descuentos, pagos y totales (RN-08, RN-10 a RN-14, RN-20 a RN-24). | Alta | 3 | Construido |
 | RF-26 | Imprimir la factura y, como acción separada, la hoja de garantía para el reverso (RN-15). El texto del reverso lo entregó el negocio el 28 de noviembre de 2026; solo se corrigió su numeración. El frente sigue la plantilla del negocio entregada el mismo día (DT-18). | Alta | 3 | Construido |
 | RF-27 | Al emitir la factura, descontar las existencias. Un producto sin existencias deja de ofrecerse. | Alta | 3 | Construido |
-| RF-28 | Consultar las facturas emitidas y reimprimirlas. | Media | 3 | Pendiente |
-| RF-29 | Anular una factura conservando su número (RN-10). | Media | 3 | Pendiente |
+| RF-28 | Consultar las facturas emitidas y reimprimirlas. | Media | 3 | Construido |
+| RF-29 | Anular una factura conservando su número (RN-10). | Media | 3 | Construido |
 | RF-30 | Configurar los datos del negocio que salen en la factura y el número de la próxima factura. | Alta | 3 | Pendiente |
 | RF-31 | Cuenta de prueba para que el profesor use el panel sin tocar las facturas ni el inventario reales. Aceptado por el cliente el 19 de noviembre de 2026. | Alta | 3 | Pendiente |
 | RF-32 | Desde la tienda, un botón "Panel" visible solo con la sesión iniciada; desde el panel, un botón "Tienda". Un enlace "Acceso del personal" en el pie lleva al login. Pedido del cliente el 22 de noviembre de 2026. | Media | 3 | Construido |

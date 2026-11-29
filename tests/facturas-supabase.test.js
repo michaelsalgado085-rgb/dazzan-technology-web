@@ -1,10 +1,10 @@
 import { describe, it, expect } from 'vitest';
+import { crearFacturasSupabase } from '../assets/js/adaptadores/salida/facturas-supabase.js';
 import {
-  crearFacturasSupabase,
   facturaADatos,
   filaAFactura,
   filaAFacturaCompleta
-} from '../assets/js/adaptadores/salida/facturas-supabase.js';
+} from '../assets/js/adaptadores/salida/traductor-facturas-supabase.js';
 
 const CONEXION = { URL: 'https://ejemplo.supabase.co', CLAVE_PUBLICA: 'clave' };
 const FACTURA = {

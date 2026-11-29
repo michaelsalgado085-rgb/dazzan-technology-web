@@ -24,9 +24,11 @@ export const CONFIG = Object.freeze({
   FACTURA_DIGITOS: 5,
   // RF-24: cuantos productos se ofrecen a la vez al buscar en la factura.
   FACTURA_RESULTADOS_MAXIMOS: 8,
+  // RF-28: cuantas facturas trae el historial por vez.
+  FACTURAS_POR_PAGINA: 30,
   // RN-14
   METODOS_PAGO: Object.freeze(['efectivo', 'tarjeta', 'transferencia', 'financiamiento']),
-  RUTAS: Object.freeze({ LOGIN: '/login', PANEL: '/admin', FACTURAR: '/admin/facturar' }),
+  RUTAS: Object.freeze({ LOGIN: '/login', PANEL: '/admin', FACTURAR: '/admin/facturar', FACTURAS: '/admin/facturas' }),
   SESION: Object.freeze({
     CLAVE_ALMACEN: 'dazzan.sesion',
     // Solo una marca de que hay sesion, sin el token: vercel.json la usa para
