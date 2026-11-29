@@ -117,6 +117,7 @@ const FILA_COMPLETA = {
       cantidad: 1,
       descripcion: 'Latitude 7420',
       marca: 'Dell',
+      detalle: 'Intel Core i7 · 16 GB',
       precio_unitario: '10500.00',
       descuento: '500.00',
       numero_serie: null,
@@ -130,10 +131,24 @@ describe('filaAFacturaCompleta: la factura guardada con lineas y pagos', () => {
   it('convierte montos y deja la serie vacia como texto', () => {
     const factura = filaAFacturaCompleta(FILA_COMPLETA);
     expect(factura.lineas).toEqual([
-      { cantidad: 1, descripcion: 'Latitude 7420', marca: 'Dell', precio: 10500, descuento: 500, numeroSerie: '', importe: 10000 }
+      {
+        cantidad: 1,
+        descripcion: 'Latitude 7420',
+        marca: 'Dell',
+        detalle: 'Intel Core i7 · 16 GB',
+        precio: 10500,
+        descuento: 500,
+        numeroSerie: '',
+        importe: 10000
+      }
     ]);
     expect(factura.pagos).toEqual([{ metodo: 'efectivo', monto: 10000 }]);
     expect(factura.numero).toBe(769);
+  });
+
+  it('una linea de antes de la migracion 007 queda sin detalle', () => {
+    const vieja = { ...FILA, factura_lineas: [{ ...FILA_COMPLETA.factura_lineas[0], detalle: undefined }] };
+    expect(filaAFacturaCompleta(vieja).lineas[0].detalle).toBe('');
   });
 
   it('sin lineas ni pagos embebidos quedan listas vacias', () => {

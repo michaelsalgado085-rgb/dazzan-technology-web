@@ -14,88 +14,127 @@ import {
  * Las dos hojas que se imprimen (RF-26, RN-15): la factura al frente y la
  * garantia al reverso. Reciben datos y devuelven HTML para probarlas sin
  * navegador; la hoja carta y los margenes los pone impresion.css.
+ *
+ * El frente sigue la plantilla que el negocio usaba antes del sistema (la
+ * entrego Julio el 28 de noviembre de 2026): encabezado, datos del cliente,
+ * detalle con espacio libre en medio, pago y totales, garantia, datos
+ * fiscales y la franja de agradecimiento al pie.
  */
+
+const LEMA = 'Laptops - Tecnología - Servicio';
+const GARANTIA_PLANTILLA =
+  'Garantía por escrito según las condiciones entregadas con el equipo. La garantía cubre únicamente los aspectos especificados en el documento de garantía. No cubre daños físicos, líquidos, golpes, manipulación no autorizada o daños ocasionados por accesorios/electricidad.';
 
 const fechaCorta = (fecha) =>
   new Intl.DateTimeFormat(CONFIG.MONEDA_LOCALE, { day: '2-digit', month: '2-digit', year: 'numeric' }).format(fecha);
 const fechaLarga = (fecha) =>
   new Intl.DateTimeFormat(CONFIG.MONEDA_LOCALE, { day: 'numeric', month: 'long', year: 'numeric' }).format(fecha);
 
-// Un dato fiscal vacio se imprime como raya para llenar a mano (RN-16).
-const enBlanco = (valor) => escaparHtml(valor) || '<span class="hoja__blanco"></span>';
-
 function encabezado(documento) {
-  const { negocio } = documento;
   return `<header class="hoja__encabezado">
-    <img class="hoja__logo" src="/assets/img/logo.png" alt="" width="512" height="512">
-    <div class="hoja__negocio">
-      <p class="hoja__comercial">${escaparHtml(negocio.nombreComercial)}</p>
-      <p>${escaparHtml(negocio.razonSocial)}</p>
-      <p>RTN ${escaparHtml(negocio.rtn)}</p>
-      <p>${escaparHtml(negocio.direccion)}</p>
-      <p>Tel. ${escaparHtml(negocio.telefono)}</p>
+    <img class="hoja__logo" src="/assets/img/logo-factura.png" alt="Dazzan Technology" width="563" height="176">
+    <div class="hoja__lema">
+      <p>${LEMA}</p>
+      <p>${escaparHtml(documento.negocio.direccion)}</p>
     </div>
     <div class="hoja__numero">
-      <p class="hoja__tipo">Factura</p>
-      <p>N.º <strong>${escaparHtml(documento.numero)}</strong></p>
-      <p>Fecha: ${fechaCorta(documento.fecha)}</p>
+      <p>INVOICE # ${escaparHtml(documento.numero)}</p>
+      <p>FECHA ${fechaCorta(documento.fecha)}</p>
     </div>
   </header>`;
 }
 
-function filaLinea(linea) {
-  return `<tr>
-      <td class="hoja__num">${linea.cantidad}</td>
-      <td>${escaparHtml(linea.descripcion)}</td>
-      <td>${escaparHtml(linea.marca)}</td>
-      <td>${escaparHtml(linea.numeroSerie)}</td>
-      <td class="hoja__num">${formatearMoneda(linea.precio)}</td>
-      <td class="hoja__num">${linea.descuento > 0 ? formatearMoneda(linea.descuento) : ''}</td>
-      <td class="hoja__num">${formatearMoneda(linea.importe)}</td>
-    </tr>`;
-}
-
-function tablaLineas(lineas) {
-  return `<table class="hoja__tabla">
-    <thead><tr>
-      <th class="hoja__num">Cant.</th><th>Descripción</th><th>Marca</th><th>N.º de serie</th>
-      <th class="hoja__num">Precio unitario</th><th class="hoja__num">Descuento</th><th class="hoja__num">Total</th>
-    </tr></thead>
-    <tbody>${lineas.map(filaLinea).join('')}</tbody>
-  </table>`;
-}
-
-function textoPagos(pagos) {
-  if (pagos.length === 0) {
-    return 'Sin pago (total cero).';
-  }
-  return pagos.map((pago) => `${NOMBRE_METODO[pago.metodo] ?? escaparHtml(pago.metodo)} ${formatearMoneda(pago.monto)}`).join(' · ');
-}
-
-function resumen(documento) {
-  return `<section class="hoja__resumen">
-    <p class="hoja__pago"><strong>Forma de pago:</strong> ${textoPagos(documento.pagos)}</p>
-    <dl class="hoja__totales">
-      <div><dt>Subtotal</dt><dd>${formatearMoneda(documento.subtotal)}</dd></div>
-      <div><dt>Descuento sobre el total</dt><dd>${formatearMoneda(documento.descuentoAdicional)}</dd></div>
-      <div class="hoja__total"><dt>Total</dt><dd>${formatearMoneda(documento.total)}</dd></div>
-      <p class="hoja__isv">Precios con ISV incluido</p>
-    </dl>
+function datosCliente(cliente) {
+  return `<section class="hoja__cliente">
+    <h2>Datos del cliente</h2>
+    <p>CLIENTE: ${escaparHtml(cliente.nombre)}</p>
+    <p>RTN/ID: ${escaparHtml(cliente.identificacion) || '<span class="hoja__blanco"></span>'}</p>
   </section>`;
 }
 
-function pie(documento) {
-  const { negocio, garantia } = documento;
+// RF-26 / migracion 007: "Descripción" lleva las especificaciones copiadas al
+// vender; una factura anterior sin ellas muestra el nombre del producto.
+function filaLinea(linea) {
+  return `<tr>
+      <td>${linea.cantidad}</td>
+      <td>${escaparHtml(linea.detalle || linea.descripcion)}</td>
+      <td>${escaparHtml(`${linea.marca} ${linea.descripcion}`)}</td>
+      <td>${escaparHtml(linea.numeroSerie) || '-'}</td>
+      <td>${formatearMoneda(linea.precio)}</td>
+      <td>${formatearMoneda(linea.descuento)}</td>
+      <td>${formatearMoneda(linea.importe)}</td>
+    </tr>`;
+}
+
+function detalle(lineas) {
+  return `<section class="hoja__detalle">
+    <h2>Detalle de productos/servicio</h2>
+    <table class="hoja__tabla">
+      <thead><tr>
+        <th>CANT</th><th>Descripción</th><th>Marca/Modelo</th><th>No. de serie</th>
+        <th>Precio Unit.</th><th>Descuento</th><th>Total</th>
+      </tr></thead>
+      <tbody>${lineas.map(filaLinea).join('')}</tbody>
+    </table>
+  </section>`;
+}
+
+// Las cuatro casillas de la plantilla; se marcan las que se usaron. Con mas
+// de un metodo se anota cuanto se pago con cada uno.
+function metodosDePago(pagos) {
+  const varios = pagos.length > 1;
+  const casillas = CONFIG.METODOS_PAGO.map((metodo) => {
+    const pago = pagos.find((item) => item.metodo === metodo);
+    const monto = pago && varios ? ` <span class="hoja__monto">${formatearMoneda(pago.monto)}</span>` : '';
+    return `<span class="hoja__casilla${pago ? ' hoja__casilla--marcada' : ''}">${NOMBRE_METODO[metodo]}${monto}</span>`;
+  }).join('');
+  return `<div class="hoja__pago">
+      <h2>Método de pago</h2>
+      <div class="hoja__casillas">${casillas}</div>
+    </div>`;
+}
+
+function totales(documento) {
+  return `<dl class="hoja__totales">
+      <div><dt>SUBTOTAL:</dt><dd>${formatearMoneda(documento.subtotal)}</dd></div>
+      <div><dt>DESCUENTO ADICIONAL:</dt><dd>${formatearMoneda(documento.descuentoAdicional)}</dd></div>
+      <div><dt>TOTAL:</dt><dd>${formatearMoneda(documento.total)}</dd></div>
+      <p class="hoja__isv">Precios con ISV incluido</p>
+    </dl>`;
+}
+
+function garantia({ meses, vence }) {
   return `<section class="hoja__garantia">
-      <strong>${textoGarantia(garantia.meses)}.</strong> Válida hasta el ${fechaLarga(garantia.vence)}.
-      Consulte los términos y condiciones al reverso de esta hoja.
-    </section>
-    <section class="hoja__fiscal">
-      <p>CAI: ${enBlanco(negocio.cai)}</p>
-      <p>Rango autorizado: ${enBlanco(negocio.rangoAutorizado)}</p>
-      <p>Fecha límite de emisión: ${enBlanco(negocio.fechaLimiteEmision)}</p>
-    </section>
-    <footer class="hoja__pie">Instagram @${escaparHtml(negocio.instagram)} · WhatsApp ${escaparHtml(negocio.telefono)}</footer>`;
+    <h2>Garantía y condiciones</h2>
+    <p>${GARANTIA_PLANTILLA} ${textoGarantia(meses)}, válida hasta el ${fechaLarga(vence)}; términos al reverso.
+      <strong>Conserve este invoice como comprobante de compra.</strong></p>
+  </section>`;
+}
+
+// RN-16: los datos fiscales se completan a mano si aplica; si estan en la
+// configuracion, se imprimen sobre la linea.
+function datosFiscales(negocio) {
+  const campos = [
+    ['RTN', negocio.rtn],
+    ['CAI', negocio.cai],
+    ['RANGO AUTORIZADO', negocio.rangoAutorizado],
+    ['FECHA LÍMITE', negocio.fechaLimiteEmision]
+  ];
+  const lineas = campos
+    .map(([etiqueta, valor]) => `<div><span class="hoja__linea">${escaparHtml(valor)}</span>${etiqueta}</div>`)
+    .join('');
+  return `<section class="hoja__fiscal">
+    <h2>Datos fiscales (completar si aplica)</h2>
+    <div class="hoja__lineas">${lineas}</div>
+  </section>`;
+}
+
+function pie(negocio) {
+  return `<footer class="hoja__pie">
+    <span>IG: ${escaparHtml(negocio.instagram)}</span>
+    <strong>¡Gracias por su compra!</strong>
+    <span>TEL: ${escaparHtml(negocio.telefono)}</span>
+  </footer>`;
 }
 
 export function hojaFactura(documento) {
@@ -103,13 +142,15 @@ export function hojaFactura(documento) {
   return `<article class="hoja hoja--factura">
     ${anulada}
     ${encabezado(documento)}
-    <section class="hoja__cliente">
-      <p><strong>Cliente:</strong> ${escaparHtml(documento.cliente.nombre)}</p>
-      <p><strong>RTN o identidad:</strong> ${enBlanco(documento.cliente.identificacion)}</p>
+    ${datosCliente(documento.cliente)}
+    ${detalle(documento.lineas)}
+    <section class="hoja__cierre">
+      ${metodosDePago(documento.pagos)}
+      ${totales(documento)}
     </section>
-    ${tablaLineas(documento.lineas)}
-    ${resumen(documento)}
-    ${pie(documento)}
+    ${garantia(documento.garantia)}
+    ${datosFiscales(documento.negocio)}
+    ${pie(documento.negocio)}
   </article>`;
 }
 
@@ -119,8 +160,8 @@ export function hojaGarantia() {
   const recomendaciones = RECOMENDACIONES.map(([titulo, texto]) => `<strong>${titulo}:</strong> ${texto}`);
   return `<article class="hoja hoja--garantia">
     <header class="hoja__titulo-garantia">
-      <img class="hoja__logo hoja__logo--chico" src="/assets/img/logo.png" alt="" width="512" height="512">
-      <p>Dazzan Technology · Garantía</p>
+      <img class="hoja__logo hoja__logo--chico" src="/assets/img/logo-factura.png" alt="" width="563" height="176">
+      <p>Garantía y condiciones</p>
     </header>
     <div class="hoja__columnas">
       <section>

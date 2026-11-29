@@ -228,3 +228,22 @@ nueva.
 pero la base cobra sus propios precios y rechaza la factura si los pagos no
 cuadran con su total (migración 003): un precio cambiado en otro teléfono
 mientras se factura no se cuela.
+
+## DT-18 — La factura impresa sigue la plantilla del negocio
+
+**Fecha:** 2026-11-28
+**Decisión:** El frente de la factura copia la estructura de la plantilla que
+el negocio usaba antes del sistema: encabezado con logo, lema y número
+("INVOICE #"), datos del cliente, detalle con espacio libre en medio, método
+de pago con casillas, totales, garantía y condiciones, datos fiscales para
+completar y la franja de agradecimiento. Cada línea guarda una copia de las
+especificaciones del producto (migración 007) para la columna "Descripción".
+La página se imprime con margen cero para que el navegador no agregue su
+encabezado y pie (dirección de la página, fecha y número de página).
+**Motivo:** El cliente ya entrega esa factura y la reconoce. La copia de las
+especificaciones sigue la misma regla que el precio: la factura reimpresa dice
+lo que se vendió, aunque después se corrija la ficha del producto.
+**Consecuencia:** La plantilla original era A4; se mantiene papel carta porque
+RN-15 lo confirmó el cliente. Las facturas emitidas antes de la migración 007
+no tienen especificaciones y muestran el nombre del producto. El ejemplo de la
+plantilla no se sube al repositorio: tiene el nombre de un cliente real.
