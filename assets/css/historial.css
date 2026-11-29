@@ -1,0 +1,126 @@
+/* Historial de facturas (RF-28, RF-29). Reusa la portada, los botones y la
+   seccion de factura emitida; aqui solo la busqueda, la lista y el detalle. */
+
+.historial {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+}
+
+.historial__buscar {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.historial__buscar .panel__secundario,
+.historial__buscar .panel__facturar {
+  min-height: 3.25rem;
+}
+
+.historial__lista {
+  display: grid;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.historial__fila {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--fondo);
+  color: var(--texto);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.historial__fila:hover,
+.historial__fila:focus-visible {
+  border-color: var(--verde-oscuro);
+}
+
+.historial__fila--anulada {
+  background: var(--fondo-alt);
+  color: var(--texto-suave);
+}
+
+.historial__numero {
+  padding: 0.35rem 0.6rem;
+  border-radius: 8px;
+  background: var(--carbon);
+  color: var(--verde);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.historial__cliente {
+  display: grid;
+  font-size: 0.9rem;
+}
+
+.historial__cliente span {
+  color: var(--texto-suave);
+}
+
+.historial__total {
+  display: grid;
+  justify-items: end;
+  gap: 0.2rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.historial__anulada {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: #fdecea;
+  color: var(--error);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.historial__vacio {
+  padding: 1.25rem;
+  border: 1px dashed var(--borde);
+  border-radius: var(--radio);
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+.historial__mas {
+  justify-self: center;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+}
+
+.historial__detalle .historial__volver {
+  justify-self: start;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+}
+
+.historial__titulo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.historial__monto {
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+@media (min-width: 40rem) {
+  .historial__buscar {
+    grid-template-columns: 1fr auto auto;
+  }
+}
