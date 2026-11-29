@@ -73,7 +73,7 @@ principal del proyecto.
 | RN-13 | Los descuentos no tienen regla fija: son lo que se acuerde con el cliente. Hay descuento por línea y un descuento adicional sobre el total. Un descuento puede llegar al 100% (el negocio a veces regala un artículo), así que el total puede ser L 0; nunca es negativo. |
 | RN-14 | Métodos de pago: efectivo, tarjeta, transferencia o financiamiento. La tarjeta no lleva recargo y el financiamiento solo se marca, sin datos de la financiera. Aclarado por el cliente el 19 de noviembre de 2026. |
 | RN-15 | La factura se imprime en papel carta. La garantía va en el reverso de la misma hoja; la impresora del local imprime una cara por vez y el cliente prefiere voltear la hoja antes que usar dos. |
-| RN-16 | Los datos fiscales de la factura (CAI, rango autorizado, fecha límite) van vacíos, igual que en la plantilla actual del negocio. |
+| RN-16 | La factura no imprime datos fiscales (CAI, rango autorizado, fecha límite). Al lado de los datos del cliente van los datos del emisor: razón social y RTN del negocio. Al pie va el correo del negocio. Pedido del cliente el 29 de noviembre de 2026; antes los datos fiscales se imprimían vacíos. |
 | RN-17 | Cuando se vende la última unidad de un producto, deja de mostrarse al público. Sigue visible en el panel, como historial, solo para quien administra. |
 | RN-18 | Anular una factura no devuelve el equipo al inventario: el cliente prefiere volver a ponerlo disponible él mismo. |
 | RN-19 | Una factura necesita al menos un producto. Confirmado por el cliente el 12 de noviembre de 2026. |

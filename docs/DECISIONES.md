@@ -247,3 +247,9 @@ lo que se vendió, aunque después se corrija la ficha del producto.
 RN-15 lo confirmó el cliente. Las facturas emitidas antes de la migración 007
 no tienen especificaciones y muestran el nombre del producto. El ejemplo de la
 plantilla no se sube al repositorio: tiene el nombre de un cliente real.
+
+**Actualización 2026-11-29:** a pedido del cliente se quitaron los datos
+fiscales, se agregaron los datos del emisor (razón social y RTN) junto a los
+del cliente y el pie lleva el correo del negocio en vez del Instagram
+(RN-16, migración 008). El correo se pone a mano en Supabase y no va en el
+repositorio: es el mismo con el que se entra al panel.
