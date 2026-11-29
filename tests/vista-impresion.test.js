@@ -22,8 +22,17 @@ function documento(cambios = {}) {
     negocio: NEGOCIO,
     cliente: { nombre: 'Ana Pérez', identificacion: '0501-1990-01234' },
     lineas: [
-      { cantidad: 1, descripcion: 'Latitude 7420', marca: 'Dell', precio: 10500, descuento: 500, numeroSerie: 'SN-1', importe: 10000 },
-      { cantidad: 2, descripcion: 'Cobra Pro', marca: 'Redragon', precio: 950, descuento: 0, numeroSerie: '', importe: 1900 }
+      {
+        cantidad: 1,
+        descripcion: 'Latitude 7420',
+        marca: 'Dell',
+        detalle: 'Intel Core i7 · 16 GB',
+        precio: 10500,
+        descuento: 500,
+        numeroSerie: 'SN-1',
+        importe: 10000
+      },
+      { cantidad: 2, descripcion: 'Cobra Pro', marca: 'Redragon', detalle: '', precio: 950, descuento: 0, numeroSerie: '', importe: 1900 }
     ],
     pagos: [{ metodo: 'efectivo', monto: 2000 }, { metodo: 'tarjeta', monto: 9400 }],
     subtotal: 11900,
@@ -35,46 +44,84 @@ function documento(cambios = {}) {
 }
 const sinEspacios = (texto) => texto.replace(/\s/g, '');
 
-describe('hojaFactura (RF-26)', () => {
-  it('lleva negocio, numero, fecha y cliente', () => {
+describe('hojaFactura (RF-26): como la plantilla del negocio', () => {
+  it('encabezado con lema, direccion, numero y fecha', () => {
     const html = hojaFactura(documento());
-    for (const texto of ['DAZZAN S. de R.L.', 'RTN 05019024076200', '00769', '25/11/2026', 'Ana Pérez', '0501-1990-01234']) {
+    for (const texto of ['Laptops - Tecnología - Servicio', 'Barrio Guadalupe', 'INVOICE # 00769', 'FECHA 25/11/2026']) {
       expect(html).toContain(texto);
     }
   });
 
-  it('una fila por producto, con cantidad, serie, descuento e importe', () => {
-    const html = sinEspacios(hojaFactura(documento()));
-    expect(html.match(/<tr>/g)).toHaveLength(3);
-    expect(html).toContain('SN-1');
-    expect(html).toContain('L500.00');
-    expect(html).toContain('L10,000.00');
+  it('datos del cliente con su RTN o identidad', () => {
+    const html = hojaFactura(documento());
+    expect(html).toContain('CLIENTE: Ana Pérez');
+    expect(html).toContain('RTN/ID: 0501-1990-01234');
   });
 
-  it('pagos, totales y la leyenda del ISV (RN-08)', () => {
+  it('descripcion con el detalle y marca/modelo juntos', () => {
+    const html = hojaFactura(documento());
+    expect(html).toContain('<td>Intel Core i7 · 16 GB</td>');
+    expect(html).toContain('<td>Dell Latitude 7420</td>');
+  });
+
+  it('una linea sin detalle (factura anterior) muestra el nombre; sin serie, una raya', () => {
+    const html = hojaFactura(documento());
+    expect(html).toContain('<td>Cobra Pro</td>');
+    expect(html).toContain('<td>-</td>');
+  });
+
+});
+
+describe('hojaFactura: totales', () => {
+  it('totales y la leyenda del ISV (RN-08)', () => {
     const html = sinEspacios(hojaFactura(documento()));
-    expect(html).toContain('EfectivoL2,000.00·TarjetaL9,400.00');
-    expect(html).toContain('L11,400.00');
+    expect(html).toContain('SUBTOTAL:</dt><dd>L11,900.00');
+    expect(html).toContain('TOTAL:</dt><dd>L11,400.00');
     expect(html).toContain('PreciosconISVincluido');
+  });
+});
+
+describe('hojaFactura: pago, garantia y datos fiscales', () => {
+  it('marca los metodos usados y, con varios, anota el monto de cada uno', () => {
+    const html = sinEspacios(hojaFactura(documento()));
+    expect(html.match(/hoja__casilla--marcada/g)).toHaveLength(2);
+    expect(html).toContain('Efectivo<spanclass="hoja__monto">L2,000.00');
+  });
+
+  it('con un solo metodo no repite el monto', () => {
+    const html = hojaFactura(documento({ pagos: [{ metodo: 'efectivo', monto: 11400 }] }));
+    expect(html).not.toContain('hoja__monto');
+    expect(html.match(/hoja__casilla--marcada/g)).toHaveLength(1);
+  });
+
+  it('total cero: ninguna casilla marcada (RN-22)', () => {
+    expect(hojaFactura(documento({ pagos: [] }))).not.toContain('hoja__casilla--marcada');
   });
 
   it('dice el plazo y la fecha exacta de vencimiento (RN-25)', () => {
-    expect(hojaFactura(documento())).toContain('Garantía de 3 meses de la tienda.</strong> Válida hasta el 25 de febrero de 2027');
+    const html = hojaFactura(documento());
+    expect(html).toContain('Garantía de 3 meses de la tienda, válida hasta el 25 de febrero de 2027');
+    expect(html).toContain('Conserve este invoice como comprobante de compra.');
+  });
+
+  it('datos fiscales: el RTN configurado sobre su linea, lo demas en blanco (RN-16)', () => {
+    const html = hojaFactura(documento());
+    expect(html).toContain('<span class="hoja__linea">05019024076200</span>RTN');
+    expect(html).toContain('<span class="hoja__linea"></span>CAI');
   });
 });
 
 describe('hojaFactura: casos especiales', () => {
-  it('los datos fiscales vacios salen como raya para llenar (RN-16)', () => {
-    expect(hojaFactura(documento()).match(/hoja__blanco/g)).toHaveLength(3);
-  });
-
-  it('sin identificacion del cliente tambien queda la raya', () => {
+  it('sin identificacion del cliente queda la raya', () => {
     const html = hojaFactura(documento({ cliente: { nombre: 'Ana', identificacion: '' } }));
-    expect(html.match(/hoja__blanco/g)).toHaveLength(4);
+    expect(html).toContain('RTN/ID: <span class="hoja__blanco">');
   });
 
-  it('total cero dice que no hubo pago (RN-22)', () => {
-    expect(hojaFactura(documento({ pagos: [] }))).toContain('Sin pago (total cero).');
+  it('pie con instagram, agradecimiento y telefono', () => {
+    const html = hojaFactura(documento());
+    expect(html).toContain('IG: dazzantech');
+    expect(html).toContain('¡Gracias por su compra!');
+    expect(html).toContain('TEL: +504 3180-7243');
   });
 
   it('una anulada lleva la marca de anulada', () => {

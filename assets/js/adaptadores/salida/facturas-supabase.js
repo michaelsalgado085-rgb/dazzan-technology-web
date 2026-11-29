@@ -48,6 +48,8 @@ function lineaDeFila(fila) {
     cantidad: fila.cantidad,
     descripcion: fila.descripcion,
     marca: fila.marca,
+    // Migracion 007. Una factura anterior no lo tiene: queda vacio.
+    detalle: fila.detalle ?? '',
     precio: Number(fila.precio_unitario),
     descuento: Number(fila.descuento),
     numeroSerie: fila.numero_serie ?? '',
