@@ -66,6 +66,7 @@ const ARCHIVOS_BASE = [
   '/assets/js/adaptadores/entrada/texto-garantia.js',
   '/assets/js/adaptadores/entrada/vista-cotizacion.js',
   '/assets/js/adaptadores/entrada/vista-factura.js',
+  '/assets/js/adaptadores/entrada/vista-historial.js',
   '/assets/js/adaptadores/entrada/vista-impresion.js',
   '/assets/js/adaptadores/entrada/vista-inventario.js',
   '/assets/js/adaptadores/entrada/vista-previa.js',
