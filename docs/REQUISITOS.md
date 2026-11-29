@@ -103,28 +103,28 @@ principal del proyecto.
 
 | ID | Requisito | Prioridad | Fase | Estado |
 |---|---|---|---|---|
-| RF-01 | Mostrar el catálogo en tarjetas con foto, nombre, marca, precio, condición y estado de stock. | Alta | 1 | Pendiente |
-| RF-02 | Filtrar por categoría: laptops, escritorio, teclados, mouse, auriculares. | Alta | 1 | Pendiente |
+| RF-01 | Mostrar el catálogo en tarjetas con foto, nombre, marca, precio, condición y estado de stock. | Alta | 1 | Construido |
+| RF-02 | Filtrar por categoría: laptops, escritorio, teclados, mouse, auriculares. | Alta | 1 | Construido |
 | RF-03 | Buscar productos por nombre, marca, categoría, condición y especificaciones (RN-36). Ampliado a pedido de Michael el 25 de noviembre de 2026. | Alta | 1 | Construido |
 | RF-04 | Ordenar por recién llegados, precio ascendente, precio descendente y mayor descuento (RN-37). El orden por nombre se quitó a pedido de Michael el 25 de noviembre de 2026. | Media | 1 | Construido |
-| RF-05 | Abrir el detalle del producto con especificaciones completas, precio, condición, garantía y disponibilidad. | Alta | 1 | Pendiente |
-| RF-06 | Indicar el estado de stock: disponible, últimas unidades, agotado. | Alta | 1 | Pendiente |
-| RF-07 | Mostrar la garantía aplicable a cada producto, según RN-02. | Alta | 1 | Pendiente |
+| RF-05 | Abrir el detalle del producto con especificaciones completas, precio, condición, garantía y disponibilidad. La tarjeta muestra todo el detalle; no hace falta abrir otra vista. | Alta | 1 | Construido |
+| RF-06 | Indicar el estado de stock: disponible, últimas unidades, agotado. | Alta | 1 | Construido |
+| RF-07 | Mostrar la garantía aplicable a cada producto, según RN-02. | Alta | 1 | Construido |
 | RF-08 | Mostrar un aviso permanente en el detalle de equipo usado: la foto corresponde al modelo, la unidad puede presentar detalles estéticos leves y el funcionamiento está garantizado. | Alta | 1 | Pendiente |
 | RF-09 | Filtrar por rango de precio con un control deslizante o campos mínimo y máximo. | Media | 1 | Pendiente |
-| RF-10 | Agregar productos a una lista de cotización con cantidad editable y opción de quitar. | Alta | 1 | Pendiente |
-| RF-11 | Generar un mensaje de WhatsApp prellenado hacia +504 3180-7243 con los productos, cantidades y total estimado. | Alta | 1 | Pendiente |
+| RF-10 | Agregar productos a una lista de cotización con cantidad editable y opción de quitar. | Alta | 1 | Construido |
+| RF-11 | Generar un mensaje de WhatsApp prellenado hacia +504 3180-7243 con los productos, cantidades y total estimado. | Alta | 1 | Construido |
 | RF-12 | Botón de consulta directa por WhatsApp en cada producto, con el modelo ya mencionado en el mensaje. | Alta | 1 | Pendiente |
 | RF-13 | Sección de inicio con categorías, productos destacados y promociones vigentes. | Alta | 1 | Pendiente |
-| RF-14 | Sección de contacto con dirección, mapa embebido, horario y enlaces a TikTok, Instagram, Facebook y WhatsApp. | Alta | 1 | Pendiente |
-| RF-15 | Sección "Nosotros" con descripción del negocio y política de garantía. | Media | 1 | Pendiente |
-| RF-16 | Sección de preguntas frecuentes: garantía, estado del equipo usado, formas de pago, envíos a otras ciudades. | Media | 1 | Pendiente |
+| RF-14 | Sección de contacto con dirección, mapa embebido, horario y enlaces a TikTok, Instagram, Facebook y WhatsApp. Confirmado el 29 de noviembre de 2026: botón "Cómo llegar" a Google Maps en lugar del mapa incrustado, y enlaces a redes. | Alta | 1 | Pendiente |
+| RF-15 | Sección "Nosotros" con descripción del negocio y política de garantía. Confirmado el 29 de noviembre de 2026: sección corta, junto al contacto. | Media | 1 | Pendiente |
+| RF-16 | Sección de preguntas frecuentes: garantía, estado del equipo usado, formas de pago, envíos a otras ciudades. Descartado por Michael el 29 de noviembre de 2026: esas preguntas se resuelven por WhatsApp. | Media | 1 | Descartado |
 | RF-17 | Sección de ofertas con precio anterior tachado. | Media | 1 | Pendiente |
-| RF-18 | Asistente de catálogo: ventana de chat que responde sobre disponibilidad, precio y especificaciones buscando dentro de los datos del catálogo. | Media | 2 | Pendiente |
-| RF-19 | El asistente ofrece el enlace a WhatsApp cuando no resuelve la consulta. | Media | 2 | Pendiente |
-| RF-20 | Comparar hasta tres productos de la misma categoría en una tabla lado a lado. | Baja | 2 | Pendiente |
-| RF-21 | Generar una imagen de ficha descargable por producto, con el formato visual de los anuncios actuales, para publicar en redes sin rediseñarla a mano. | Baja | 2 | Propuesto |
-| RF-22 | Sección de servicios (mantenimiento, instalación, armado de PC). | Baja | 2 | Por confirmar |
+| RF-18 | Asistente de catálogo: ventana de chat que responde sobre disponibilidad, precio y especificaciones buscando dentro de los datos del catálogo. Fase 2 descartada por Michael el 29 de noviembre de 2026. | Media | 2 | Descartado |
+| RF-19 | El asistente ofrece el enlace a WhatsApp cuando no resuelve la consulta. Fase 2 descartada por Michael el 29 de noviembre de 2026. | Media | 2 | Descartado |
+| RF-20 | Comparar hasta tres productos de la misma categoría en una tabla lado a lado. Fase 2 descartada por Michael el 29 de noviembre de 2026. | Baja | 2 | Descartado |
+| RF-21 | Generar una imagen de ficha descargable por producto, con el formato visual de los anuncios actuales, para publicar en redes sin rediseñarla a mano. Fase 2 descartada por Michael el 29 de noviembre de 2026. | Baja | 2 | Descartado |
+| RF-22 | Sección de servicios (mantenimiento, instalación, armado de PC). Fase 2 descartada por Michael el 29 de noviembre de 2026. | Baja | 2 | Descartado |
 | RF-23 | Panel privado con login para agregar, editar y retirar productos, precios y stock (RN-27 a RN-31). El cliente administra su inventario sin ayuda. | Alta | 3 | Construido |
 | RF-24 | Desde el panel, buscar un producto disponible y abrir la factura con descripción, marca, modelo y precio ya cargados. | Alta | 3 | Construido |
 | RF-25 | Emitir la factura con correlativo, cliente, líneas, descuentos, pagos y totales (RN-08, RN-10 a RN-14, RN-20 a RN-24). | Alta | 3 | Construido |
@@ -133,7 +133,7 @@ principal del proyecto.
 | RF-28 | Consultar las facturas emitidas y reimprimirlas. | Media | 3 | Construido |
 | RF-29 | Anular una factura conservando su número (RN-10). | Media | 3 | Construido |
 | RF-30 | Configurar los datos del negocio que salen en la factura y el número de la próxima factura. | Alta | 3 | Pendiente |
-| RF-31 | Cuenta de prueba para que el profesor use el panel sin tocar las facturas ni el inventario reales. Aceptado por el cliente el 19 de noviembre de 2026. | Alta | 3 | Pendiente |
+| RF-31 | Cuenta de prueba para que el profesor use el panel sin tocar las facturas ni el inventario reales. Aceptado por el cliente el 19 de noviembre de 2026. Confirmado el 29 de noviembre de 2026: modo demo con datos de ejemplo; no toca la base real ni muestra clientes reales. | Alta | 3 | Pendiente |
 | RF-32 | Desde la tienda, un botón "Panel" visible solo con la sesión iniciada; desde el panel, un botón "Tienda". Un enlace "Acceso del personal" en el pie lleva al login. Pedido del cliente el 22 de noviembre de 2026. | Media | 3 | Construido |
 | RF-33 | Fotos de cada producto: una o varias, una marcada como portada, en carrusel al tocarla (RN-33). Pedido del cliente el 22 de noviembre de 2026. | Alta | 3 | Construido |
 | RF-34 | El formulario de producto no se pierde al salir de la app a mirar fotos o datos y volver (RN-35). Pedido de Michael el 23 de noviembre de 2026. | Alta | 3 | Construido |
@@ -146,20 +146,20 @@ principal del proyecto.
 
 | ID | Requisito | Estado |
 |---|---|---|
-| RNF-01 | Diseño responsive funcional en móvil, tablet y escritorio. La mayoría del tráfico llega desde redes sociales en móvil. | Pendiente |
-| RNF-02 | El sitio no usa dependencias ni CDN en ejecución. Las dependencias de Node son solo de desarrollo (pruebas y análisis estático). | Pendiente |
-| RNF-03 | Precios en Lempiras (HNL). | Pendiente |
-| RNF-04 | Carga inicial menor a 3 segundos en conexión móvil. | Pendiente |
-| RNF-05 | Imágenes optimizadas, formato WebP con respaldo JPG, carga diferida fuera de la primera pantalla. | Pendiente |
-| RNF-06 | Identidad visual tomada del logo y de la plantilla de anuncios: carbón `#141823`, verde lima `#90FE69`, azul marino `#00275B` y blanco. Tarjetas de esquinas redondeadas y filas de especificaciones con ícono de verificación. Contraste mínimo WCAG AA (4.5:1 en texto). | Pendiente |
-| RNF-13 | El verde `#90FE69` solo se usa sobre fondo oscuro o como fondo de etiqueta con texto carbón; nunca como texto sobre blanco, donde su contraste es de 1.3:1. | Pendiente |
-| RNF-07 | Accesibilidad: navegación por teclado, `aria-label` en botones de ícono, `alt` descriptivo en imágenes. | Pendiente |
-| RNF-08 | Metadatos Open Graph para que el enlace se previsualice al compartirse en redes. | Pendiente |
-| RNF-09 | El catálogo se alimenta de un único archivo `data/productos.json`, editable sin tocar código. | Pendiente |
-| RNF-10 | Cobertura de pruebas unitarias no menor al 80% en los módulos de lógica pura. | Pendiente |
-| RNF-11 | Integración continua que ejecute análisis estático y pruebas en cada push y pull request. | Pendiente |
-| RNF-12 | Sin secretos versionados en el repositorio. | Pendiente |
-| RNF-14 | El panel se diseña primero para el teléfono, porque el cliente lo usa más ahí, y funciona también en computadora. La factura se imprime desde los dos. Confirmado por el cliente el 19 de noviembre de 2026. | Pendiente |
+| RNF-01 | Diseño responsive funcional en móvil, tablet y escritorio. La mayoría del tráfico llega desde redes sociales en móvil. | Cumple |
+| RNF-02 | El sitio no usa dependencias ni CDN en ejecución. Las dependencias de Node son solo de desarrollo (pruebas y análisis estático). | Cumple |
+| RNF-03 | Precios en Lempiras (HNL). | Cumple |
+| RNF-04 | Carga inicial menor a 3 segundos en conexión móvil. | Sin medir: se mide con la prueba de carga del módulo 7 |
+| RNF-05 | Imágenes optimizadas, formato WebP con respaldo JPG, carga diferida fuera de la primera pantalla. | Cumple, con una excepción: las fotos de productos son JPEG porque Safari no genera WebP (RN-33) |
+| RNF-06 | Identidad visual tomada del logo y de la plantilla de anuncios: carbón `#141823`, verde lima `#90FE69`, azul marino `#00275B` y blanco. Tarjetas de esquinas redondeadas y filas de especificaciones con ícono de verificación. Contraste mínimo WCAG AA (4.5:1 en texto). | Cumple |
+| RNF-13 | El verde `#90FE69` solo se usa sobre fondo oscuro o como fondo de etiqueta con texto carbón; nunca como texto sobre blanco, donde su contraste es de 1.3:1. | Cumple |
+| RNF-07 | Accesibilidad: navegación por teclado, `aria-label` en botones de ícono, `alt` descriptivo en imágenes. | Cumple |
+| RNF-08 | Metadatos Open Graph para que el enlace se previsualice al compartirse en redes. | Cumple |
+| RNF-09 | El catálogo se alimenta de un único archivo `data/productos.json`, editable sin tocar código. | Reemplazado: el catálogo vive en Supabase (ADR-001); el JSON queda como respaldo |
+| RNF-10 | Cobertura de pruebas unitarias no menor al 80% en los módulos de lógica pura. | Cumple: 100% de líneas en dominio y 99% en casos de uso |
+| RNF-11 | Integración continua que ejecute análisis estático y pruebas en cada push y pull request. | Cumple |
+| RNF-12 | Sin secretos versionados en el repositorio. | Cumple |
+| RNF-14 | El panel se diseña primero para el teléfono, porque el cliente lo usa más ahí, y funciona también en computadora. La factura se imprime desde los dos. Confirmado por el cliente el 19 de noviembre de 2026. | Cumple |
 
 ---
 
@@ -209,7 +209,7 @@ principal del proyecto.
 | Fase | Contenido | Resultado |
 |---|---|---|
 | 1 | RF-01 a RF-17, todos los RNF | Sitio publicado y usable, listo para enlazar en las biografías de redes |
-| 2 | RF-18 a RF-22 | Asistente de catálogo, comparador y generador de fichas |
+| 2 | RF-18 a RF-22 | Descartada por Michael el 29 de noviembre de 2026: el tiempo va al panel y a la factura |
 | 3 | RF-23 a RF-30 | Panel de administración y factura con garantía. Dejó de ser opcional el 12 de noviembre de 2026; el backend se decidió en ADR-001 |
 
 ---
@@ -219,15 +219,15 @@ principal del proyecto.
 | # | Pregunta | Responsable |
 |---|---|---|
 | 1 | Horario de atención exacto del local. **Resuelto:** lunes a viernes de 10 a.m. a 5 p.m.; sábado de 10 a.m. a 2 p.m.; domingo solo con previo aviso. | Julio |
-| 2 | ¿Ofrece mantenimiento, instalación o armado de PC? Define RF-22. | Julio |
+| 2 | ¿Ofrece mantenimiento, instalación o armado de PC? Define RF-22. **Sin efecto:** RF-22 se descartó. | Julio |
 | 3 | Formas de pago aceptadas en el local. **Resuelto:** RN-14. | Julio |
 | 4 | ¿Hace envíos a otras ciudades de Honduras y bajo qué condiciones? | Julio |
 | 5 | Umbral de precio o lista de marcas que definen "gama alta" para RN-02. **Sin efecto:** la garantía ya no depende del precio. | Julio |
 | 6 | Logo en formato vectorial (SVG) o PNG con fondo transparente. **Resuelto:** PNG recibido y procesado. | Julio |
 | 7 | Lista inicial de productos con precios y especificaciones. **Resuelto:** el cliente cargará su inventario desde el panel (RF-23). | Julio |
 | 8 | ¿Quién actualizará el stock y con qué frecuencia? Define si la Fase 3 es necesaria. **Resuelto:** Julio, desde el panel. La Fase 3 es necesaria. | Julio / Michael |
-| 9 | Código hexadecimal exacto del azul marino del logo. | Michael |
+| 9 | Código hexadecimal exacto del azul marino del logo. **Resuelto:** `#00275B`. | Michael |
 | 10 | Proveedor y plan de hosting. **Resuelto:** Vercel y Supabase, planes gratuitos (DT-07). | Michael |
-| 11 | Dominio propio o subdominio del proveedor. | Michael |
+| 11 | Dominio propio o subdominio del proveedor. **Resuelto:** `dazzan-technology-web.vercel.app`. | Michael |
 | 12 | ¿La garantía de 3 meses "a todo" incluye los periféricos nuevos? **Resuelto:** sí, a todo. | Julio |
-| 13 | ¿Emitir facturas desde un sistema requiere CAI u otro trámite? Consulta al contador del negocio. | Julio |
+| 13 | ¿Emitir facturas desde un sistema requiere CAI u otro trámite? Consulta al contador del negocio. **Resuelto:** el cliente pidió quitar los datos fiscales de la factura (RN-16). | Julio |
