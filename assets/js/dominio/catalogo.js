@@ -30,6 +30,27 @@ export function filtrarPorPrecio(productos, minimo, maximo) {
   );
 }
 
+/**
+ * RF-09: los limites del filtro de precio a partir de lo escrito. Un campo
+ * vacio o que no es numero no limita. Si el minimo quedo mayor que el maximo
+ * se intercambian: es lo que la persona quiso decir.
+ */
+export function limitesDePrecio(minimo, maximo) {
+  const desde = Number.isFinite(minimo) && minimo >= 0 ? minimo : 0;
+  const hasta = Number.isFinite(maximo) && maximo >= 0 ? maximo : Number.POSITIVE_INFINITY;
+  return desde <= hasta ? { minimo: desde, maximo: hasta } : { minimo: hasta, maximo: desde };
+}
+
+/**
+ * RF-17: las ofertas son los productos con precio anterior mayor al actual y
+ * con existencias, del mayor descuento al menor.
+ */
+export function productosEnOferta(productos) {
+  return soloConExistencias(productos)
+    .filter((producto) => porcentajeDescuento(producto) > 0)
+    .sort((a, b) => porcentajeDescuento(b) - porcentajeDescuento(a));
+}
+
 const { PALABRAS_IGNORADAS, UNIDADES } = CONFIG.BUSQUEDA;
 const NUMERO_Y_UNIDAD = new RegExp(`(\\d)[\\s-]+(${UNIDADES.join('|')})\\b`, 'g');
 
