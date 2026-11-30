@@ -22,6 +22,8 @@ export const CONFIG = Object.freeze({
   GARANTIA_MESES: 3,
   // RN-24: la factura se imprime con este numero de digitos, ceros a la izquierda.
   FACTURA_DIGITOS: 5,
+  // RF-17: cuantas ofertas se muestran arriba del catalogo.
+  OFERTAS_MAXIMAS: 4,
   // RF-24: cuantos productos se ofrecen a la vez al buscar en la factura.
   FACTURA_RESULTADOS_MAXIMOS: 8,
   // RF-28: cuantas facturas trae el historial por vez.

@@ -80,7 +80,8 @@
         </a>
       </div>
       <p class="portada__dato">
-        Barrio Guadalupe, 19 calle, local A &middot; San Pedro Sula
+        Barrio Guadalupe, 19 calle, local A &middot; San Pedro Sula &middot;
+        <a href="#contacto">Cómo llegar</a>
       </p>
     </div>
   </section>
@@ -91,6 +92,11 @@
         <p class="aviso-conexion" id="aviso-conexion" role="status" hidden>
           Sin conexión: precios y existencias pueden haber cambiado.
         </p>
+
+        <section class="ofertas" id="ofertas" aria-labelledby="titulo-ofertas" hidden>
+          <h2 class="ofertas__titulo" id="titulo-ofertas">Ofertas</h2>
+          <div class="ofertas__lista" id="lista-ofertas"></div>
+        </section>
 
         <section class="controles" aria-label="Filtros del catálogo"
           data-revelar>
@@ -109,6 +115,17 @@
               <option value="descuento">Mayor descuento</option>
             </select>
           </div>
+
+          <fieldset class="campo-precio">
+            <legend>Precio (L)</legend>
+            <label class="visualmente-oculto" for="precio-minimo">Precio desde</label>
+            <input type="number" id="precio-minimo" name="precio-minimo" inputmode="numeric"
+              min="0" step="100" placeholder="Desde">
+            <span aria-hidden="true">a</span>
+            <label class="visualmente-oculto" for="precio-maximo">Precio hasta</label>
+            <input type="number" id="precio-maximo" name="precio-maximo" inputmode="numeric"
+              min="0" step="100" placeholder="Hasta">
+          </fieldset>
 
           <div class="filtros" id="filtros" role="group"
             aria-label="Filtrar por categoría"></div>
@@ -135,16 +152,46 @@
     </div>
   </main>
 
+  <section class="nosotros" aria-labelledby="titulo-nosotros">
+    <div class="contenedor nosotros__interior">
+      <div class="nosotros__texto">
+        <h2 id="titulo-nosotros">Nosotros</h2>
+        <p>Dazzan Technology es una tienda de San Pedro Sula. Vendemos laptops y
+          computadoras de escritorio usadas, revisadas y en buen estado, y
+          teclados, mouse y auriculares nuevos.</p>
+        <p>Todo lo que vendemos lleva <strong>3 meses de garantía de la tienda</strong>.
+          Las condiciones vienen al reverso de tu factura.</p>
+      </div>
+
+      <div class="contacto" id="contacto">
+        <h2>Visitanos</h2>
+        <p>Barrio Guadalupe, 19 calle, a media cuadra de Av. Junior, local A,
+          San Pedro Sula</p>
+        <p>Lunes a viernes de 10:00 a.m. a 5:00 p.m. &middot; Sábado de 10:00 a.m.
+          a 2:00 p.m. &middot; Domingo con previo aviso</p>
+        <div class="contacto__botones">
+          <a class="boton boton--primario boton--auto" href="https://maps.app.goo.gl/gRzq7hwMTLadv3uM7"
+            target="_blank" rel="noopener">Cómo llegar</a>
+          <a class="contacto__red" href="https://wa.me/50431807243" target="_blank"
+            rel="noopener">WhatsApp</a>
+          <a class="contacto__red" href="https://www.instagram.com/dazzantech/" target="_blank"
+            rel="noopener">Instagram</a>
+          <a class="contacto__red" href="https://www.tiktok.com/@dazzan.technology" target="_blank"
+            rel="noopener">TikTok</a>
+          <a class="contacto__red" href="https://www.facebook.com/p/Dazzan-Tech-100092587683826/"
+            target="_blank" rel="noopener">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer class="pie">
     <div class="contenedor pie__interior">
       <img class="pie__logo" src="assets/img/logo-marca.png" alt=""
         width="256" height="256">
       <div>
         <p><strong>Dazzan Technology</strong></p>
-        <p>Barrio Guadalupe, 19 calle, a media cuadra de Av. Junior, local A
-          &middot; San Pedro Sula, Honduras</p>
-        <p>Lunes a viernes de 10:00 a.m. a 5:00 p.m. &middot; Sábado de 10:00 a.m.
-          a 2:00 p.m. &middot; Domingo con previo aviso</p>
+        <p>San Pedro Sula, Honduras &middot; <a href="#contacto">Dirección y horario</a></p>
         <p>WhatsApp <a href="https://wa.me/50431807243">+504 3180-7243</a></p>
         <p><a class="pie__acceso" href="/login">Acceso del personal</a></p>
       </div>
