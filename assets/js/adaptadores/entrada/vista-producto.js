@@ -1,6 +1,6 @@
 import { ESTADO_STOCK } from '../../config.js';
 import { escaparHtml, formatearMoneda } from '../../utils.js';
-import { estadoStock, porcentajeDescuento, requiereAvisoEstado, textoGarantia } from '../../dominio/producto.js';
+import { estadoStock, porcentajeDescuento, textoGarantia } from '../../dominio/producto.js';
 import { portada } from '../../dominio/fotos.js';
 
 /**
@@ -98,18 +98,6 @@ export function botonAgregar(producto) {
 }
 
 /**
- * RF-08: el equipo usado lleva este aviso siempre, para que nadie se lleve una
- * sorpresa al ver la unidad en el local.
- */
-export function avisoEquipoUsado(producto) {
-  if (!requiereAvisoEstado(producto)) {
-    return '';
-  }
-  return `<p class="tarjeta__aviso">La foto corresponde al modelo. La unidad puede tener detalles
-    estéticos leves; el funcionamiento está garantizado.</p>`;
-}
-
-/**
  * RF-12: preguntar por este producto en WhatsApp. El enlace lo arma quien
  * pinta la tienda; la vista previa del panel no lo pasa y no lo muestra.
  */
@@ -136,7 +124,6 @@ export function tarjetaProducto(producto, enlaceConsulta = null) {
       <p class="tarjeta__descripcion">${escaparHtml(producto.descripcion ?? '')}</p>
       ${listaEspecificaciones(producto)}
       <p class="tarjeta__garantia">${escaparHtml(textoGarantia())}</p>
-      ${avisoEquipoUsado(producto)}
       ${botonAgregar(producto)}
       ${botonConsulta(producto, enlaceConsulta)}
     </div>
