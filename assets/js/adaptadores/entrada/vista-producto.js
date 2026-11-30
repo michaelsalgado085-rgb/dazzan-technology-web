@@ -1,6 +1,6 @@
 import { ESTADO_STOCK } from '../../config.js';
 import { escaparHtml, formatearMoneda } from '../../utils.js';
-import { estadoStock, porcentajeDescuento, textoGarantia } from '../../dominio/producto.js';
+import { estadoStock, porcentajeDescuento, requiereAvisoEstado, textoGarantia } from '../../dominio/producto.js';
 import { portada } from '../../dominio/fotos.js';
 
 /**
@@ -98,9 +98,34 @@ export function botonAgregar(producto) {
 }
 
 /**
+ * RF-08: el equipo usado lleva este aviso siempre, para que nadie se lleve una
+ * sorpresa al ver la unidad en el local.
+ */
+export function avisoEquipoUsado(producto) {
+  if (!requiereAvisoEstado(producto)) {
+    return '';
+  }
+  return `<p class="tarjeta__aviso">La foto corresponde al modelo. La unidad puede tener detalles
+    estéticos leves; el funcionamiento está garantizado.</p>`;
+}
+
+/**
+ * RF-12: preguntar por este producto en WhatsApp. El enlace lo arma quien
+ * pinta la tienda; la vista previa del panel no lo pasa y no lo muestra.
+ */
+export function botonConsulta(producto, enlaceConsulta) {
+  if (!enlaceConsulta) {
+    return '';
+  }
+  return `<a class="boton boton--contorno tarjeta__consulta" href="${escaparHtml(enlaceConsulta(producto))}"
+    target="_blank" rel="noopener"
+    aria-label="Consultar por WhatsApp: ${escaparHtml(producto.nombre)}">Consultar por WhatsApp</a>`;
+}
+
+/**
  * Tarjeta completa de un producto.
  */
-export function tarjetaProducto(producto) {
+export function tarjetaProducto(producto, enlaceConsulta = null) {
   return `<article class="tarjeta" data-id="${escaparHtml(producto.id)}">
     ${marcoImagen(producto)}
     <div class="tarjeta__cuerpo">
@@ -111,7 +136,9 @@ export function tarjetaProducto(producto) {
       <p class="tarjeta__descripcion">${escaparHtml(producto.descripcion ?? '')}</p>
       ${listaEspecificaciones(producto)}
       <p class="tarjeta__garantia">${escaparHtml(textoGarantia())}</p>
+      ${avisoEquipoUsado(producto)}
       ${botonAgregar(producto)}
+      ${botonConsulta(producto, enlaceConsulta)}
     </div>
   </article>`;
 }
@@ -132,11 +159,11 @@ export function mensajeSinResultados(termino) {
 /**
  * Rejilla de tarjetas. Si la lista viene vacia devuelve el aviso.
  */
-export function rejillaProductos(productos, termino = '') {
+export function rejillaProductos(productos, termino = '', enlaceConsulta = null) {
   if (productos.length === 0) {
     return mensajeSinResultados(termino);
   }
-  return productos.map(tarjetaProducto).join('');
+  return productos.map((producto) => tarjetaProducto(producto, enlaceConsulta)).join('');
 }
 
 /**

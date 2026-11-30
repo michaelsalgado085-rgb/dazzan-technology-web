@@ -110,16 +110,16 @@ principal del proyecto.
 | RF-05 | Abrir el detalle del producto con especificaciones completas, precio, condición, garantía y disponibilidad. La tarjeta muestra todo el detalle; no hace falta abrir otra vista. | Alta | 1 | Construido |
 | RF-06 | Indicar el estado de stock: disponible, últimas unidades, agotado. | Alta | 1 | Construido |
 | RF-07 | Mostrar la garantía aplicable a cada producto, según RN-02. | Alta | 1 | Construido |
-| RF-08 | Mostrar un aviso permanente en el detalle de equipo usado: la foto corresponde al modelo, la unidad puede presentar detalles estéticos leves y el funcionamiento está garantizado. | Alta | 1 | Pendiente |
-| RF-09 | Filtrar por rango de precio con un control deslizante o campos mínimo y máximo. | Media | 1 | Pendiente |
+| RF-08 | Mostrar un aviso permanente en el detalle de equipo usado: la foto corresponde al modelo, la unidad puede presentar detalles estéticos leves y el funcionamiento está garantizado. | Alta | 1 | Construido |
+| RF-09 | Filtrar por rango de precio con un control deslizante o campos mínimo y máximo. | Media | 1 | Construido |
 | RF-10 | Agregar productos a una lista de cotización con cantidad editable y opción de quitar. | Alta | 1 | Construido |
 | RF-11 | Generar un mensaje de WhatsApp prellenado hacia +504 3180-7243 con los productos, cantidades y total estimado. | Alta | 1 | Construido |
-| RF-12 | Botón de consulta directa por WhatsApp en cada producto, con el modelo ya mencionado en el mensaje. | Alta | 1 | Pendiente |
-| RF-13 | Sección de inicio con categorías, productos destacados y promociones vigentes. | Alta | 1 | Pendiente |
-| RF-14 | Sección de contacto con dirección, mapa embebido, horario y enlaces a TikTok, Instagram, Facebook y WhatsApp. Confirmado el 29 de noviembre de 2026: botón "Cómo llegar" a Google Maps en lugar del mapa incrustado, y enlaces a redes. | Alta | 1 | Pendiente |
-| RF-15 | Sección "Nosotros" con descripción del negocio y política de garantía. Confirmado el 29 de noviembre de 2026: sección corta, junto al contacto. | Media | 1 | Pendiente |
+| RF-12 | Botón de consulta directa por WhatsApp en cada producto, con el modelo ya mencionado en el mensaje. | Alta | 1 | Construido |
+| RF-13 | Sección de inicio con categorías, productos destacados y promociones vigentes. | Alta | 1 | Construido |
+| RF-14 | Sección de contacto con dirección, mapa embebido, horario y enlaces a TikTok, Instagram, Facebook y WhatsApp. Confirmado el 29 de noviembre de 2026: botón "Cómo llegar" a Google Maps en lugar del mapa incrustado, y enlaces a redes. | Alta | 1 | Construido |
+| RF-15 | Sección "Nosotros" con descripción del negocio y política de garantía. Confirmado el 29 de noviembre de 2026: sección corta, junto al contacto. | Media | 1 | Construido |
 | RF-16 | Sección de preguntas frecuentes: garantía, estado del equipo usado, formas de pago, envíos a otras ciudades. Descartado por Michael el 29 de noviembre de 2026: esas preguntas se resuelven por WhatsApp. | Media | 1 | Descartado |
-| RF-17 | Sección de ofertas con precio anterior tachado. | Media | 1 | Pendiente |
+| RF-17 | Sección de ofertas con precio anterior tachado. | Media | 1 | Construido |
 | RF-18 | Asistente de catálogo: ventana de chat que responde sobre disponibilidad, precio y especificaciones buscando dentro de los datos del catálogo. Fase 2 descartada por Michael el 29 de noviembre de 2026. | Media | 2 | Descartado |
 | RF-19 | El asistente ofrece el enlace a WhatsApp cuando no resuelve la consulta. Fase 2 descartada por Michael el 29 de noviembre de 2026. | Media | 2 | Descartado |
 | RF-20 | Comparar hasta tres productos de la misma categoría en una tabla lado a lado. Fase 2 descartada por Michael el 29 de noviembre de 2026. | Baja | 2 | Descartado |

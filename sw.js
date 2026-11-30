@@ -30,6 +30,7 @@ const ARCHIVOS_BASE = [
   '/assets/css/historial.css',
   '/assets/css/impresion.css',
   '/assets/css/panel.css',
+  '/assets/css/tienda.css',
   '/assets/css/panel-escritorio.css',
   '/assets/js/config.js',
   '/assets/js/utils.js',

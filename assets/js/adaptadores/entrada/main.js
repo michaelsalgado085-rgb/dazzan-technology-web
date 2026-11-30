@@ -1,9 +1,16 @@
 import { CONFIG } from '../../config.js';
-import { buscarProductos, filtrarPorCategoria, ordenarProductos } from '../../dominio/catalogo.js';
+import {
+  buscarProductos,
+  filtrarPorCategoria,
+  filtrarPorPrecio,
+  limitesDePrecio,
+  ordenarProductos,
+  productosEnOferta
+} from '../../dominio/catalogo.js';
 import { cargarCatalogo } from '../../casos-de-uso/cargar-catalogo.js';
 import { crearRepositorioProductos } from '../salida/crear-repositorio-productos.js';
 import { agregarLinea, quitarLinea } from '../../dominio/cotizacion.js';
-import { enlaceWhatsApp } from '../salida/whatsapp.js';
+import { enlaceConsulta, enlaceWhatsApp } from '../salida/whatsapp.js';
 import { rejillaProductos, textoContador } from './vista-producto.js';
 import { panelCotizacion, unidadesTotales } from './vista-cotizacion.js';
 import { observarRevelado } from './revelar.js';
@@ -25,7 +32,8 @@ const estado = {
   lineas: [],
   categoria: 'todos',
   termino: '',
-  orden: 'recientes'
+  orden: 'recientes',
+  precio: limitesDePrecio(Number.NaN, Number.NaN)
 };
 
 const elementos = {};
@@ -41,6 +49,10 @@ function capturarElementos() {
   elementos.whatsapp = document.querySelector('#enviar-whatsapp');
   elementos.avisoConexion = document.querySelector('#aviso-conexion');
   elementos.errorEnvio = document.querySelector('#error-envio');
+  elementos.ofertas = document.querySelector('#ofertas');
+  elementos.listaOfertas = document.querySelector('#lista-ofertas');
+  elementos.precioMinimo = document.querySelector('#precio-minimo');
+  elementos.precioMaximo = document.querySelector('#precio-maximo');
   elementos.carrusel = crearCarrusel(document.querySelector('#carrusel'));
 }
 
@@ -49,12 +61,28 @@ function capturarElementos() {
  */
 function productosVisibles() {
   const porCategoria = filtrarPorCategoria(estado.productos, estado.categoria);
-  return buscarProductos(ordenarProductos(porCategoria, estado.orden), estado.termino);
+  const porPrecio = filtrarPorPrecio(porCategoria, estado.precio.minimo, estado.precio.maximo);
+  return buscarProductos(ordenarProductos(porPrecio, estado.orden), estado.termino);
+}
+
+// RF-17: las ofertas no dependen de los filtros: siempre las mismas arriba.
+function pintarOfertas() {
+  const ofertas = productosEnOferta(estado.productos).slice(0, CONFIG.OFERTAS_MAXIMAS);
+  elementos.listaOfertas.innerHTML = rejillaProductos(ofertas, '', enlaceConsulta);
+  elementos.ofertas.hidden = ofertas.length === 0;
+}
+
+// Un campo vacio no es cero: Number('') daria 0 y "hasta 0" vaciaria la tienda.
+const numeroEscrito = (campo) => (campo.value.trim() === '' ? Number.NaN : Number(campo.value));
+
+function manejarPrecio() {
+  estado.precio = limitesDePrecio(numeroEscrito(elementos.precioMinimo), numeroEscrito(elementos.precioMaximo));
+  pintarCatalogo();
 }
 
 function pintarCatalogo() {
   const visibles = productosVisibles();
-  elementos.rejilla.innerHTML = rejillaProductos(visibles, estado.termino);
+  elementos.rejilla.innerHTML = rejillaProductos(visibles, estado.termino, enlaceConsulta);
   elementos.contador.textContent = textoContador(visibles.length);
 }
 
@@ -104,6 +132,9 @@ function manejarFiltro(evento) {
 
 function conectarEventos() {
   elementos.rejilla.addEventListener('click', manejarClicCatalogo);
+  elementos.listaOfertas.addEventListener('click', manejarClicCatalogo);
+  elementos.precioMinimo.addEventListener('input', manejarPrecio);
+  elementos.precioMaximo.addEventListener('input', manejarPrecio);
   elementos.panel.addEventListener('click', manejarClicCotizacion);
   elementos.filtros.addEventListener('click', manejarFiltro);
   elementos.buscador.addEventListener('input', (evento) => {
@@ -146,6 +177,7 @@ async function iniciar() {
     console.error(error);
     return;
   }
+  pintarOfertas();
   pintarCatalogo();
   pintarCotizacion();
   observarRevelado();

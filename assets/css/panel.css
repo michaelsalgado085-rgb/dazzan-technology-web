@@ -345,15 +345,6 @@ a.panel__salir {
 
 /* Inventario del panel. */
 
-.visualmente-oculto {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 .inventario__barra {
   display: grid;
   gap: 0.75rem;
