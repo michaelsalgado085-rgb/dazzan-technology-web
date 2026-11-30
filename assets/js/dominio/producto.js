@@ -1,4 +1,4 @@
-import { CONFIG, CONDICION, ESTADO_STOCK } from '../config.js';
+import { CONFIG, ESTADO_STOCK } from '../config.js';
 
 /**
  * Determina el estado de stock a partir de la cantidad disponible.
@@ -21,13 +21,6 @@ export function estadoStock(cantidad) {
  */
 export function textoGarantia(meses = CONFIG.GARANTIA_MESES) {
   return `Garantía de ${meses} ${meses === 1 ? 'mes' : 'meses'} de la tienda`;
-}
-
-/**
- * Indica si el producto requiere el aviso de estado estetico (RF-08).
- */
-export function requiereAvisoEstado(producto) {
-  return producto.condicion === CONDICION.USADO;
 }
 
 /**

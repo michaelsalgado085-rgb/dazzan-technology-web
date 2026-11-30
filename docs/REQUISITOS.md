@@ -110,7 +110,7 @@ principal del proyecto.
 | RF-05 | Abrir el detalle del producto con especificaciones completas, precio, condición, garantía y disponibilidad. La tarjeta muestra todo el detalle; no hace falta abrir otra vista. | Alta | 1 | Construido |
 | RF-06 | Indicar el estado de stock: disponible, últimas unidades, agotado. | Alta | 1 | Construido |
 | RF-07 | Mostrar la garantía aplicable a cada producto, según RN-02. | Alta | 1 | Construido |
-| RF-08 | Mostrar un aviso permanente en el detalle de equipo usado: la foto corresponde al modelo, la unidad puede presentar detalles estéticos leves y el funcionamiento está garantizado. | Alta | 1 | Construido |
+| RF-08 | Mostrar un aviso permanente en el detalle de equipo usado: la foto corresponde al modelo, la unidad puede presentar detalles estéticos leves y el funcionamiento está garantizado. Descartado por Michael el 30 de noviembre de 2026: el aviso se veía de más en cada tarjeta; la garantía ya da la confianza. | Alta | 1 | Descartado |
 | RF-09 | Filtrar por rango de precio con un control deslizante o campos mínimo y máximo. | Media | 1 | Construido |
 | RF-10 | Agregar productos a una lista de cotización con cantidad editable y opción de quitar. | Alta | 1 | Construido |
 | RF-11 | Generar un mensaje de WhatsApp prellenado hacia +504 3180-7243 con los productos, cantidades y total estimado. | Alta | 1 | Construido |

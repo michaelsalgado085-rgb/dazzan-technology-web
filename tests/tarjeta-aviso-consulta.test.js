@@ -1,6 +1,5 @@
 import { describe, it, expect } from 'vitest';
 import {
-  avisoEquipoUsado,
   botonConsulta,
   rejillaProductos,
   tarjetaProducto
@@ -18,20 +17,6 @@ const USADO = {
   especificaciones: {}
 };
 const NUEVO = { ...USADO, id: 'mou-1', nombre: 'Cobra Pro', marca: 'Redragon', categoria: 'mouse', condicion: 'nuevo' };
-
-describe('avisoEquipoUsado (RF-08)', () => {
-  it('el equipo usado lleva el aviso', () => {
-    expect(avisoEquipoUsado(USADO)).toContain('La foto corresponde al modelo');
-  });
-
-  it('un producto nuevo no lo lleva', () => {
-    expect(avisoEquipoUsado(NUEVO)).toBe('');
-  });
-
-  it('va dentro de la tarjeta', () => {
-    expect(tarjetaProducto(USADO)).toContain('tarjeta__aviso');
-  });
-});
 
 describe('enlaceConsulta (RF-12)', () => {
   it('abre WhatsApp del negocio con marca, modelo y precio escritos', () => {

@@ -1,16 +1,6 @@
-/* Partes de la tienda agregadas el 30 de noviembre de 2026: aviso del equipo
-   usado, consulta por WhatsApp, filtro de precio, ofertas, y nosotros y
+/* Partes de la tienda agregadas el 30 de noviembre de 2026: consulta por
+   WhatsApp, filtro de precio, ofertas, y nosotros y
    contacto. Archivo aparte porque base.css ya pasa del limite (DT-P1). */
-
-.tarjeta__aviso {
-  padding: 0.5rem 0.65rem;
-  border-left: 3px solid var(--azul);
-  border-radius: 6px;
-  background: var(--fondo-alt);
-  color: var(--texto-suave);
-  font-size: 0.78rem;
-  line-height: 1.4;
-}
 
 /* En la tarjeta blanca el contorno va oscuro: el de la portada es blanco. */
 .tarjeta .tarjeta__consulta {
@@ -119,6 +109,28 @@
 /* El verde de marca va sobre carbon: ahi si tiene contraste (RNF-13). */
 .nosotros strong {
   color: var(--verde);
+}
+
+/* "Cómo llegar" con el mismo verde y texto carbon que "Ver el catálogo": el
+   azul se perdía sobre la franja oscura. */
+.nosotros .boton--primario {
+  background: var(--verde);
+  color: var(--carbon);
+}
+
+.nosotros .boton--primario:hover {
+  background: #a5ff85;
+  box-shadow: var(--sombra-verde);
+}
+
+/* El enlace de la portada iba en el azul por defecto del navegador sobre
+   fondo oscuro y casi no se veía. */
+.portada__dato a {
+  color: var(--verde);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  white-space: nowrap;
 }
 
 .contacto__botones {
