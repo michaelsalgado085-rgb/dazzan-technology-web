@@ -1,0 +1,26 @@
+/* Partes de la tienda agregadas el 30 de noviembre de 2026: aviso del equipo
+   usado, consulta por WhatsApp, filtro de precio, ofertas, y nosotros y
+   contacto. Archivo aparte porque base.css ya pasa del limite (DT-P1). */
+
+.tarjeta__aviso {
+  padding: 0.5rem 0.65rem;
+  border-left: 3px solid var(--azul);
+  border-radius: 6px;
+  background: var(--fondo-alt);
+  color: var(--texto-suave);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+/* En la tarjeta blanca el contorno va oscuro: el de la portada es blanco. */
+.tarjeta .tarjeta__consulta {
+  margin-top: -0.25rem;
+  border: 1px solid var(--borde);
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+.tarjeta .tarjeta__consulta:hover {
+  border-color: var(--verde-oscuro);
+  background: var(--fondo-alt);
+}

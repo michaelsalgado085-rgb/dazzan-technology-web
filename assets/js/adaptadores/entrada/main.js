@@ -3,7 +3,7 @@ import { buscarProductos, filtrarPorCategoria, ordenarProductos } from '../../do
 import { cargarCatalogo } from '../../casos-de-uso/cargar-catalogo.js';
 import { crearRepositorioProductos } from '../salida/crear-repositorio-productos.js';
 import { agregarLinea, quitarLinea } from '../../dominio/cotizacion.js';
-import { enlaceWhatsApp } from '../salida/whatsapp.js';
+import { enlaceConsulta, enlaceWhatsApp } from '../salida/whatsapp.js';
 import { rejillaProductos, textoContador } from './vista-producto.js';
 import { panelCotizacion, unidadesTotales } from './vista-cotizacion.js';
 import { observarRevelado } from './revelar.js';
@@ -54,7 +54,7 @@ function productosVisibles() {
 
 function pintarCatalogo() {
   const visibles = productosVisibles();
-  elementos.rejilla.innerHTML = rejillaProductos(visibles, estado.termino);
+  elementos.rejilla.innerHTML = rejillaProductos(visibles, estado.termino, enlaceConsulta);
   elementos.contador.textContent = textoContador(visibles.length);
 }
 

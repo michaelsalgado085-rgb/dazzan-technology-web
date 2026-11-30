@@ -31,3 +31,11 @@ export function enlaceWhatsApp(lineas) {
   const mensaje = construirMensaje(lineas);
   return `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
 }
+
+/**
+ * RF-12: enlace para preguntar por un producto con el modelo ya escrito.
+ */
+export function enlaceConsulta(producto) {
+  const mensaje = `Hola, me interesa ${producto.marca} ${producto.nombre} (${formatearMoneda(producto.precio)}). ¿Está disponible?`;
+  return `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+}
