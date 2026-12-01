@@ -748,6 +748,12 @@ a.panel__salir {
   text-decoration: none;
 }
 
+/* Dos enlaces seguidos: separados para que no se lean como una sola frase;
+   a la derecha, asi el que baja de linea en el celular queda alineado. */
+.panel__enlace-portada {
+  margin-right: 1.25rem;
+}
+
 .panel__enlace-portada:hover,
 .panel__enlace-portada:focus-visible {
   text-decoration: underline;
