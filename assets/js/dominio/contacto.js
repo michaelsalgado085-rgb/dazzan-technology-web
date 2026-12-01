@@ -60,16 +60,25 @@ export function erroresContacto(limpios, reglas = CONFIG.CONTACTO) {
   return [...errores, ...deEnlaces.filter(Boolean)];
 }
 
+function enlaceUtilizable(campo, enlace) {
+  if (enlace === '' && !OBLIGATORIOS.includes(campo)) {
+    return '';
+  }
+  return enlaceValido(campo, enlace) ? enlace : null;
+}
+
 /**
- * Lo que la tienda puede usar de lo que llego de la base. Lo que no cumple
- * las reglas queda en null y la tienda deja su enlace de respaldo.
+ * Lo que la tienda puede usar de lo que llego de la base:
+ * - el dato, si cumple las reglas;
+ * - '' si una red opcional se dejo vacia: la tienda oculta ese boton;
+ * - null si falta o no cumple: la tienda deja su enlace de respaldo.
  */
 export function contactoUtilizable(contacto) {
   const limpios = limpiarContacto(contacto);
   const utilizable = { direccion: texto(contacto.direccion) || null };
   utilizable.whatsapp = whatsappValido(limpios.whatsapp) ? limpios.whatsapp : null;
   for (const campo of Object.keys(NOMBRES)) {
-    utilizable[campo] = enlaceValido(campo, limpios[campo]) ? limpios[campo] : null;
+    utilizable[campo] = enlaceUtilizable(campo, limpios[campo]);
   }
   return utilizable;
 }

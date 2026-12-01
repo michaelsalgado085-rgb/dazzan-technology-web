@@ -90,15 +90,13 @@ describe('contactoUtilizable', () => {
     });
   });
 
-  it('lo vacio o invalido queda en null para usar el respaldo', () => {
-    const utilizable = contactoUtilizable({ whatsapp: '123', enlaceMapa: 'javascript:x', instagram: null });
-    expect(utilizable).toEqual({
-      direccion: null,
-      whatsapp: null,
-      enlaceMapa: null,
-      instagram: null,
-      tiktok: null,
-      facebook: null
-    });
+  it('lo invalido queda en null para usar el respaldo', () => {
+    const utilizable = contactoUtilizable({ whatsapp: '123', enlaceMapa: 'javascript:x', instagram: 'dazzantech' });
+    expect([utilizable.whatsapp, utilizable.enlaceMapa, utilizable.instagram]).toEqual([null, null, null]);
+  });
+
+  it('una red vacia queda en "" para ocultar su boton; el mapa vacio usa el respaldo', () => {
+    const utilizable = contactoUtilizable({ ...CONTACTO, enlaceMapa: '', tiktok: null, facebook: ' ' });
+    expect([utilizable.enlaceMapa, utilizable.tiktok, utilizable.facebook, utilizable.direccion]).toEqual([null, '', '', null]);
   });
 });

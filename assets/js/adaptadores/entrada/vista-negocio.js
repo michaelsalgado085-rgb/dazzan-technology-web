@@ -1,5 +1,6 @@
 import { formatearNumeroFactura } from '../../dominio/factura.js';
 import { formatearIdentificacion } from '../../dominio/documento-factura.js';
+import { formatearTelefono } from '../../utils.js';
 
 /**
  * Textos de la pantalla de datos del negocio (RF-30). Funciones puras: se
@@ -48,13 +49,6 @@ export function textoConfirmarNegocio(cambios) {
 /** La ayuda bajo el numero: cual sale ahora y que solo puede subir. */
 export function textoAyudaProxima(proximaFactura) {
   return `La próxima factura sale con el número ${formatearNumeroFactura(proximaFactura)}. Solo se puede subir, nunca bajar.`;
-}
-
-const MITAD_TELEFONO = 4;
-
-/** "31807243" -> "3180-7243", como se escribe un numero en Honduras. */
-export function formatearTelefono(numero) {
-  return /^\d{8}$/.test(numero) ? `${numero.slice(0, MITAD_TELEFONO)}-${numero.slice(MITAD_TELEFONO)}` : numero;
 }
 
 /** Los valores para llenar el formulario: RTN y WhatsApp con guiones, como se escriben a mano. */

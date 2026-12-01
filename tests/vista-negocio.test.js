@@ -1,6 +1,5 @@
 import { describe, it, expect } from 'vitest';
 import {
-  formatearTelefono,
   textoAyudaProxima,
   textoConfirmarNegocio,
   valoresDelFormulario
@@ -34,17 +33,6 @@ describe('valoresDelFormulario', () => {
 
   it('sin RTN queda vacio', () => {
     expect(valoresDelFormulario({ rtn: '', whatsapp: '', proximaFactura: 1 }).rtn).toBe('');
-  });
-});
-
-describe('formatearTelefono', () => {
-  it('8 digitos van con guion en medio', () => {
-    expect(formatearTelefono('31807243')).toBe('3180-7243');
-  });
-
-  it('lo que no tiene 8 digitos se deja como esta', () => {
-    expect(formatearTelefono('')).toBe('');
-    expect(formatearTelefono('123')).toBe('123');
   });
 });
 
