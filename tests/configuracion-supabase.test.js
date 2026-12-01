@@ -27,7 +27,11 @@ describe('filaANegocio', () => {
       direccion: 'Barrio Guadalupe, San Pedro Sula',
       telefono: '+504 3180-7243',
       instagram: 'dazzantech',
-      correo: 'contacto@ejemplo.com'
+      correo: 'contacto@ejemplo.com',
+      whatsapp: '',
+      enlaceMapa: '',
+      tiktok: '',
+      facebook: ''
     });
   });
 
@@ -100,5 +104,29 @@ describe('errores al editar los datos del negocio', () => {
   it('otro fallo, aunque no traiga cuerpo, es error de red', async () => {
     const obtener = responder({ ok: false, status: 500, json: async () => Promise.reject(new Error('sin cuerpo')) });
     await expect(crearConfiguracionSupabase('t', obtener, CONEXION).actualizar({ telefono: 'x' })).rejects.toMatchObject({ codigo: 'red' });
+  });
+
+  it('una restriccion de formato (migracion 009) no se confunde con un numero usado', async () => {
+    const cuerpo = { code: '23514', message: 'new row for relation "configuracion" violates check constraint "configuracion_whatsapp_formato"' };
+    const obtener = responder({ ok: false, status: 400, json: async () => cuerpo });
+    await expect(crearConfiguracionSupabase('t', obtener, CONEXION).actualizar({ whatsapp: '1' })).rejects.toMatchObject({
+      codigo: 'regla',
+      message: 'La base rechazó el WhatsApp o un link. Revísalos.'
+    });
+  });
+});
+
+describe('contacto de la tienda en la configuracion (migracion 009)', () => {
+  it('filaANegocio trae el WhatsApp y los links, vacios si faltan', () => {
+    const negocio = filaANegocio({ ...FILA, whatsapp: '31807243', enlace_mapa: 'https://maps.app.goo.gl/x', tiktok: null });
+    expect([negocio.whatsapp, negocio.enlaceMapa, negocio.tiktok, negocio.facebook]).toEqual(['31807243', 'https://maps.app.goo.gl/x', '', '']);
+  });
+
+  it('cambiosAFila usa enlace_mapa y guarda TikTok y Facebook vacios como null', () => {
+    expect(cambiosAFila({ enlaceMapa: 'https://maps.app.goo.gl/x', tiktok: '', facebook: '' })).toEqual({
+      enlace_mapa: 'https://maps.app.goo.gl/x',
+      tiktok: null,
+      facebook: null
+    });
   });
 });

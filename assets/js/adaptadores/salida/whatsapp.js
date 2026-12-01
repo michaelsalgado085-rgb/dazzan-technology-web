@@ -1,5 +1,5 @@
 import { CONFIG } from '../../config.js';
-import { formatearMoneda } from '../../utils.js';
+import { formatearMoneda, formatearTelefono } from '../../utils.js';
 import { calcularTotal, importeLinea } from '../../dominio/cotizacion.js';
 
 /**
@@ -7,6 +7,26 @@ import { calcularTotal, importeLinea } from '../../dominio/cotizacion.js';
  * cuanto suma; este archivo solo lo traduce al formato de un chat. Si el
  * negocio cambia de canal, se cambia este adaptador y el dominio no se toca.
  */
+
+// Empieza con el respaldo de config y cambia cuando llega el de la base
+// (ADR-004). Los modulos se cargan una sola vez, asi la tienda entera usa
+// el mismo numero.
+let numeroCompleto = CONFIG.WHATSAPP;
+
+/** @param {string} numero los 8 digitos que guardo Julio en el panel */
+export function usarNumeroWhatsApp(numero) {
+  numeroCompleto = `${CONFIG.CONTACTO.CODIGO_PAIS}${numero}`;
+}
+
+/** Un enlace ya pintado con el numero viejo, con el numero nuevo. */
+export function cambiarNumeroDelEnlace(enlace, numero) {
+  return enlace.replace(/^https:\/\/wa\.me\/\d+/, `https://wa.me/${CONFIG.CONTACTO.CODIGO_PAIS}${numero}`);
+}
+
+/** "+504 3180-7243", como se lee en la pagina. */
+export function telefonoVisible(numero) {
+  return `+${CONFIG.CONTACTO.CODIGO_PAIS} ${formatearTelefono(numero)}`;
+}
 
 /**
  * Texto del mensaje a partir de la cotizacion.
@@ -29,7 +49,7 @@ export function construirMensaje(lineas) {
  */
 export function enlaceWhatsApp(lineas) {
   const mensaje = construirMensaje(lineas);
-  return `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+  return `https://wa.me/${numeroCompleto}?text=${encodeURIComponent(mensaje)}`;
 }
 
 /**
@@ -37,5 +57,5 @@ export function enlaceWhatsApp(lineas) {
  */
 export function enlaceConsulta(producto) {
   const mensaje = `Hola, me interesa ${producto.marca} ${producto.nombre} (${formatearMoneda(producto.precio)}). ¿Está disponible?`;
-  return `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+  return `https://wa.me/${numeroCompleto}?text=${encodeURIComponent(mensaje)}`;
 }

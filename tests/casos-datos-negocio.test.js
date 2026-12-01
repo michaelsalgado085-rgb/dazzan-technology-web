@@ -12,7 +12,11 @@ const ACTUALES = {
   direccion: 'Barrio Guadalupe, 19 calle, local A',
   telefono: '+504 3180-7243',
   correo: 'dazzantech@gmail.com',
-  instagram: 'dazzantech',
+  instagram: 'https://www.instagram.com/dazzantech/',
+  whatsapp: '31807243',
+  enlaceMapa: 'https://maps.app.goo.gl/gRzq7hwMTLadv3uM7',
+  tiktok: '',
+  facebook: '',
   proximaFactura: 13
 };
 // El formulario entrega todo como texto.

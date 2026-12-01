@@ -205,6 +205,7 @@ cliente vuelva a reclamar la garantía. Está razonado en el ADR-002.
 | [ADR-001](adr/ADR-001-backend-gestionado.md) | Usar Supabase gestionado en vez de levantar un backend propio |
 | [ADR-002](adr/ADR-002-productos-vendidos.md) | Marcar los productos vendidos en vez de borrarlos |
 | [ADR-003](adr/ADR-003-arquitectura-hexagonal.md) | Arquitectura hexagonal: el dominio en el centro |
+| [ADR-004](adr/ADR-004-contacto-editable.md) | El contacto de la tienda se edita desde el panel |
 | `DECISIONES.md` DT-01 | JavaScript modular sin framework |
 | `DECISIONES.md` DT-04 | Lógica pura separada del DOM |
 | `DECISIONES.md` DT-07 | Alojar en Vercel y resolver el backend con Supabase |

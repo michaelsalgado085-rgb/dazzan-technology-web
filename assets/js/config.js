@@ -6,7 +6,21 @@ export const CONFIG = Object.freeze({
   MONEDA_CODIGO: 'HNL',
   MONEDA_LOCALE: 'es-HN',
   STOCK_UMBRAL_BAJO: 3,
+  // Respaldo: el numero real sale de la base (ADR-004). Se usa si no llega.
   WHATSAPP: '50431807243',
+  // RN-41: como se escribe el contacto que se edita en el panel.
+  CONTACTO: Object.freeze({
+    CODIGO_PAIS: '504',
+    DIGITOS_TELEFONO: 8,
+    // Inicio que debe tener cada enlace; asi un link de otra red o un
+    // "javascript:" no llega a los botones de la tienda.
+    ENLACES: Object.freeze({
+      enlaceMapa: Object.freeze(['https://maps.app.goo.gl/', 'https://www.google.com/maps', 'https://goo.gl/maps/']),
+      instagram: Object.freeze(['https://www.instagram.com/', 'https://instagram.com/']),
+      tiktok: Object.freeze(['https://www.tiktok.com/@', 'https://tiktok.com/@', 'https://vm.tiktok.com/']),
+      facebook: Object.freeze(['https://www.facebook.com/', 'https://facebook.com/', 'https://m.facebook.com/'])
+    })
+  }),
   RUTA_CATALOGO: 'data/productos.json',
   // De donde sale el catalogo publico: 'json' o 'supabase' (ver la fabrica en
   // adaptadores/salida). Desde el 23 de noviembre la tienda muestra lo que se

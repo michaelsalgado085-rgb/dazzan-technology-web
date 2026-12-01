@@ -44,3 +44,13 @@ export function normalizarTexto(texto) {
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '');
 }
+
+/**
+ * "31807243" -> "3180-7243", como se escribe un numero en Honduras. Lo que no
+ * tiene 8 digitos se deja como esta.
+ */
+export function formatearTelefono(numero) {
+  const mitad = CONFIG.CONTACTO.DIGITOS_TELEFONO / 2;
+  const telefonoCompleto = new RegExp(`^\\d{${CONFIG.CONTACTO.DIGITOS_TELEFONO}}$`);
+  return telefonoCompleto.test(numero) ? `${numero.slice(0, mitad)}-${numero.slice(mitad)}` : numero;
+}

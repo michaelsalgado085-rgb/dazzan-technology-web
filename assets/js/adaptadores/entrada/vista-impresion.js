@@ -132,7 +132,9 @@ function garantia({ meses, vence }) {
 // Al pie va el correo del negocio (migracion 008). Mientras no este puesto
 // en la configuracion, el Instagram, para que el pie no quede cojo.
 function contactoDelPie(negocio) {
-  return negocio.correo ? escaparHtml(negocio.correo) : `IG: ${escaparHtml(negocio.instagram)}`;
+  // Desde la migracion 009 el Instagram es un link; en papel basta sin "https://www.".
+  const instagram = negocio.instagram.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
+  return negocio.correo ? escaparHtml(negocio.correo) : `IG: ${escaparHtml(instagram)}`;
 }
 
 function pie(negocio) {
