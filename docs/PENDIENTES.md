@@ -133,8 +133,9 @@ la inversión. Verificar el arreglo en el teléfono, no solo en la computadora.
 | Migración `008` (correo y razón social del negocio) | Aplicada el 29 de noviembre |
 | Historial, reimprimir y anular facturas (RF-28, RF-29) | Publicado el 28 de noviembre |
 | Datos del negocio y número de la próxima factura (RF-30) | Publicado el 30 de noviembre |
-| Migración `009` (contacto de la tienda y `contacto_publico()`) | Pendiente de aplicar en Supabase; la tienda usa el respaldo del HTML mientras tanto |
-| Contacto de la tienda editable desde el panel (RF-37) | Construido el 30 de noviembre |
+| Migración `009` (contacto de la tienda y `contacto_publico()`) | Aplicada el 30 de noviembre |
+| Contacto de la tienda editable desde el panel (RF-37) | Publicado el 30 de noviembre |
+| Migración `010` (cada factura guarda los datos del emisor, RN-42) | Pendiente de aplicar en Supabase |
 | Migración `006` (columna `fotos`, bucket `productos` y sus políticas) | Aplicada el 23 de noviembre |
 | Catálogo público leyendo Supabase | Hecho el 23 de noviembre. El service worker guarda la lectura pública para que la tienda funcione sin internet |
 | Tarea programada que consulta `/api/health` para vigilar el sitio y evitar la pausa por inactividad | Pendiente |
