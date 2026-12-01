@@ -59,9 +59,10 @@ El entregable 6 exige 60% de líneas. Falta `vitest.config.js` con
 prueban con jsdom. La decisión se registra en `DECISIONES.md`.
 
 ### DT-P8 — El número de WhatsApp está repetido
-Vive en `CONFIG.WHATSAPP` y además escrito en `index.html` (portada, pie y
-botón flotante) y en `404.html`. Decidir: armarlo desde `CONFIG` con JavaScript,
-o aceptarlo como excepción documentada para que los enlaces funcionen sin JS.
+**Resuelto el 30 de noviembre (ADR-004).** El número sale de la base y Julio lo
+cambia en el panel; lo escrito en `CONFIG.WHATSAPP`, `index.html` y `404.html`
+queda solo como respaldo para cuando no hay conexión. Si Julio cambia de
+número, conviene actualizar también ese respaldo en el siguiente PR.
 
 ### DT-P9 — Versionado semántico
 `package.json` sigue en `0.1.0`. Subir a `0.2.0` y dejar dicho en
@@ -131,7 +132,9 @@ la inversión. Verificar el arreglo en el teléfono, no solo en la computadora.
 | Migración `007` (detalle de especificaciones en la línea de factura) | Aplicada el 28 de noviembre |
 | Migración `008` (correo y razón social del negocio) | Aplicada el 29 de noviembre |
 | Historial, reimprimir y anular facturas (RF-28, RF-29) | Publicado el 28 de noviembre |
-| Datos del negocio y número de la próxima factura (RF-30) | Construido el 30 de noviembre; no necesita migración |
+| Datos del negocio y número de la próxima factura (RF-30) | Publicado el 30 de noviembre |
+| Migración `009` (contacto de la tienda y `contacto_publico()`) | Pendiente de aplicar en Supabase; la tienda usa el respaldo del HTML mientras tanto |
+| Contacto de la tienda editable desde el panel (RF-37) | Construido el 30 de noviembre |
 | Migración `006` (columna `fotos`, bucket `productos` y sus políticas) | Aplicada el 23 de noviembre |
 | Catálogo público leyendo Supabase | Hecho el 23 de noviembre. El service worker guarda la lectura pública para que la tienda funcione sin internet |
 | Tarea programada que consulta `/api/health` para vigilar el sitio y evitar la pausa por inactividad | Pendiente |
