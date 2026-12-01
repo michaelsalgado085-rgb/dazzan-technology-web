@@ -168,20 +168,22 @@
 
       <div class="contacto" id="contacto">
         <h2>Visitanos</h2>
-        <p>Barrio Guadalupe, 19 calle, a media cuadra de Av. Junior, local A,
+        <p data-contacto="direccion">Barrio Guadalupe, 19 calle, a media cuadra de Av. Junior, local A,
           San Pedro Sula</p>
         <p>Lunes a viernes de 10:00 a.m. a 5:00 p.m. &middot; Sábado de 10:00 a.m.
           a 2:00 p.m. &middot; Domingo con previo aviso</p>
         <div class="contacto__botones">
-          <a class="boton boton--primario boton--auto" href="https://maps.app.goo.gl/gRzq7hwMTLadv3uM7"
+          <a class="boton boton--primario boton--auto" data-contacto="enlaceMapa"
+            href="https://maps.app.goo.gl/gRzq7hwMTLadv3uM7"
             target="_blank" rel="noopener">Cómo llegar</a>
           <a class="contacto__red" href="https://wa.me/50431807243" target="_blank"
             rel="noopener">WhatsApp</a>
-          <a class="contacto__red" href="https://www.instagram.com/dazzantech/" target="_blank"
+          <a class="contacto__red" data-contacto="instagram" href="https://www.instagram.com/dazzantech/" target="_blank"
             rel="noopener">Instagram</a>
-          <a class="contacto__red" href="https://www.tiktok.com/@dazzan.technology" target="_blank"
+          <a class="contacto__red" data-contacto="tiktok" href="https://www.tiktok.com/@dazzan.technology" target="_blank"
             rel="noopener">TikTok</a>
-          <a class="contacto__red" href="https://www.facebook.com/p/Dazzan-Tech-100092587683826/"
+          <a class="contacto__red" data-contacto="facebook"
+            href="https://www.facebook.com/p/Dazzan-Tech-100092587683826/"
             target="_blank" rel="noopener">Facebook</a>
         </div>
       </div>
@@ -195,7 +197,7 @@
       <div>
         <p><strong>Dazzan Technology</strong></p>
         <p>San Pedro Sula, Honduras &middot; <a href="#contacto">Dirección y horario</a></p>
-        <p>WhatsApp <a href="https://wa.me/50431807243">+504 3180-7243</a></p>
+        <p>WhatsApp <a href="https://wa.me/50431807243" data-contacto="telefono">+504 3180-7243</a></p>
         <p><a class="pie__acceso" href="/login">Acceso del personal</a></p>
       </div>
     </div>
@@ -227,6 +229,7 @@
   </dialog>
 
   <script type="module" src="assets/js/adaptadores/entrada/main.js"></script>
+  <script type="module" src="assets/js/adaptadores/entrada/contacto.js"></script>
   <script type="module" src="assets/js/adaptadores/entrada/registrar-sw.js"></script>
 </body>
 </html>
