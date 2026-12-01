@@ -142,8 +142,16 @@ describe('hojaFactura: casos especiales', () => {
     expect(html).toContain('TEL: +504 3180-7243');
   });
 
+});
+
+describe('hojaFactura: pie sin correo', () => {
   it('sin correo configurado, el pie muestra el Instagram', () => {
     expect(hojaFactura(documento())).toContain('IG: dazzantech');
+  });
+
+  it('el Instagram guardado como link sale en el pie sin "https://www."', () => {
+    const negocio = { ...NEGOCIO, instagram: 'https://www.instagram.com/dazzantech/' };
+    expect(hojaFactura(documento({ negocio }))).toContain('IG: instagram.com/dazzantech<');
   });
 
   it('una anulada lleva la marca de anulada', () => {
