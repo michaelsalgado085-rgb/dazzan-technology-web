@@ -64,16 +64,26 @@ describe('documentoFactura: garantia (RN-25)', () => {
 });
 
 describe('prepararImpresion', () => {
-  it('pide la factura y el negocio y arma el documento', async () => {
+  it('usa los datos del emisor guardados en la factura, no los de hoy (RN-42)', async () => {
+    const leidas = [];
+    const emisor = { ...NEGOCIO, direccion: 'Local de cuando se emitio' };
+    const facturas = { obtener: async () => ({ ...factura(), emisor }) };
+    const configuracion = { leer: async () => (leidas.push('hoy'), { ...NEGOCIO, direccion: 'Local nuevo' }) };
+    const documento = await prepararImpresion('f1', { facturas, configuracion });
+    expect(documento.negocio.direccion).toBe('Local de cuando se emitio');
+    expect(leidas).toEqual([]);
+  });
+
+  it('una factura sin copia del emisor usa los datos del negocio de hoy', async () => {
     const pedidas = [];
-    const facturas = { obtener: async (id) => (pedidas.push(id), factura()) };
+    const facturas = { obtener: async (id) => (pedidas.push(id), { ...factura(), emisor: null }) };
     const configuracion = { leer: async () => NEGOCIO };
     const documento = await prepararImpresion('f1', { facturas, configuracion });
     expect(pedidas).toEqual(['f1']);
     expect(documento.numero).toBe('00769');
   });
 
-  it('si falla una de las dos lecturas, falla la preparacion', async () => {
+  it('si falla la lectura que hace falta, falla la preparacion', async () => {
     const facturas = { obtener: async () => factura() };
     const configuracion = { leer: async () => Promise.reject(new Error('sin red')) };
     await expect(prepararImpresion('f1', { facturas, configuracion })).rejects.toThrow('sin red');
