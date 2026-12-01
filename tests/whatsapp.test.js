@@ -1,6 +1,13 @@
-import { describe, it, expect } from 'vitest';
+import { afterEach, describe, it, expect } from 'vitest';
 import { agregarLinea } from '../assets/js/dominio/cotizacion.js';
-import { construirMensaje, enlaceWhatsApp } from '../assets/js/adaptadores/salida/whatsapp.js';
+import {
+  cambiarNumeroDelEnlace,
+  construirMensaje,
+  enlaceConsulta,
+  enlaceWhatsApp,
+  telefonoVisible,
+  usarNumeroWhatsApp
+} from '../assets/js/adaptadores/salida/whatsapp.js';
 
 const LAPTOP = {
   id: 1,
@@ -49,5 +56,27 @@ describe('enlaceWhatsApp', () => {
 
   it('codifica el mensaje en la URL', () => {
     expect(enlaceWhatsApp(agregarLinea([], LAPTOP))).toContain('?text=Hola');
+  });
+});
+
+describe('numero de WhatsApp que llega de la base (ADR-004)', () => {
+  afterEach(() => usarNumeroWhatsApp('31807243'));
+
+  it('despues de usarNumeroWhatsApp, los enlaces nuevos salen con ese numero', () => {
+    usarNumeroWhatsApp('99998888');
+    expect(enlaceWhatsApp(agregarLinea([], LAPTOP))).toMatch(/^https:\/\/wa\.me\/50499998888\?text=/);
+    expect(enlaceConsulta({ marca: 'Dell', nombre: 'Latitude', precio: 100 })).toMatch(/^https:\/\/wa\.me\/50499998888\?text=/);
+  });
+
+  it('cambiarNumeroDelEnlace cambia el numero y deja el mensaje', () => {
+    expect(cambiarNumeroDelEnlace('https://wa.me/50431807243?text=Hola', '99998888')).toBe('https://wa.me/50499998888?text=Hola');
+  });
+
+  it('cambiarNumeroDelEnlace no toca un enlace que no es de WhatsApp', () => {
+    expect(cambiarNumeroDelEnlace('https://www.instagram.com/dazzantech/', '99998888')).toBe('https://www.instagram.com/dazzantech/');
+  });
+
+  it('telefonoVisible lo escribe como se lee en la pagina', () => {
+    expect(telefonoVisible('31807243')).toBe('+504 3180-7243');
   });
 });
