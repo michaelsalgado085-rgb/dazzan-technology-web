@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#141823">
+  <title>Datos del negocio — Dazzan Technology</title>
+  <link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/panel.css">
+  <link rel="stylesheet" href="/assets/css/panel-escritorio.css">
+</head>
+<body class="panel">
+  <header class="panel__barra">
+    <div class="panel__barra-interior">
+      <span class="panel__marca">
+        <span class="panel__insignia">
+          <img src="/assets/img/logo-icono.png" alt="" width="256" height="256">
+        </span>
+        <span><span class="panel__nombre">DAZZAN</span> <span class="panel__etiqueta">Negocio</span></span>
+      </span>
+      <span class="panel__acciones">
+        <a class="panel__salir" href="/admin">Inventario</a>
+        <button class="panel__salir" id="salir" type="button">Salir</button>
+      </span>
+    </div>
+  </header>
+
+  <main class="panel__cuerpo">
+    <p id="cargando" role="status">Cargando…</p>
+    <p class="formulario__error" id="error-panel" role="alert" hidden>
+      No se pudo conectar. Revisa tu internet y recarga la página.
+    </p>
+    <section id="contenido-panel" hidden>
+      <div class="panel__portada">
+        <h1 class="panel__saludo">Datos del negocio</h1>
+        <p class="panel__fecha">Así salen en todas las facturas que se emitan desde ahora.</p>
+      </div>
+
+      <form class="formulario panel__formulario" id="formulario-negocio" novalidate>
+        <div class="campo">
+          <label class="campo__etiqueta" for="negocio-razon-social">Razón social</label>
+          <input class="campo__entrada" id="negocio-razon-social" name="razonSocial" type="text" required>
+        </div>
+        <div class="campo">
+          <label class="campo__etiqueta" for="negocio-nombre-comercial">Nombre comercial</label>
+          <input class="campo__entrada" id="negocio-nombre-comercial" name="nombreComercial" type="text" required>
+        </div>
+        <div class="campo">
+          <label class="campo__etiqueta" for="negocio-rtn">RTN (opcional)</label>
+          <input class="campo__entrada" id="negocio-rtn" name="rtn" type="text" inputmode="numeric"
+            aria-describedby="ayuda-rtn">
+          <p class="campo__ayuda" id="ayuda-rtn">14 dígitos; con o sin guiones.</p>
+        </div>
+        <div class="campo">
+          <label class="campo__etiqueta" for="negocio-direccion">Dirección</label>
+          <input class="campo__entrada" id="negocio-direccion" name="direccion" type="text" required>
+        </div>
+        <div class="formulario__par">
+          <div class="campo">
+            <label class="campo__etiqueta" for="negocio-telefono">Teléfono</label>
+            <input class="campo__entrada" id="negocio-telefono" name="telefono" type="tel" required>
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta" for="negocio-instagram">Instagram (opcional)</label>
+            <input class="campo__entrada" id="negocio-instagram" name="instagram" type="text">
+          </div>
+        </div>
+        <div class="campo">
+          <label class="campo__etiqueta" for="negocio-correo">Correo (opcional)</label>
+          <input class="campo__entrada" id="negocio-correo" name="correo" type="email">
+        </div>
+        <div class="campo">
+          <label class="campo__etiqueta" for="negocio-proxima">Número de la próxima factura</label>
+          <input class="campo__entrada" id="negocio-proxima" name="proximaFactura" type="number"
+            inputmode="numeric" min="1" step="1" required aria-describedby="ayuda-proxima">
+          <p class="campo__ayuda" id="ayuda-proxima"></p>
+        </div>
+
+        <p class="formulario__error" id="errores-negocio" role="alert" hidden></p>
+        <p class="panel__aviso" id="aviso-negocio" role="status" hidden></p>
+        <div class="formulario__acciones">
+          <button class="acceso__boton" type="submit">Guardar</button>
+        </div>
+        <div class="formulario__confirmar" id="confirmar-negocio" role="alert" hidden>
+          <p id="texto-confirmar-negocio"></p>
+          <div class="formulario__acciones">
+            <button class="acceso__boton" id="si-guardar" type="button">Sí, guardar</button>
+            <button class="panel__secundario" id="no-guardar" type="button">No</button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="/assets/js/adaptadores/entrada/negocio.js"></script>
+</body>
+</html>
