@@ -43,7 +43,7 @@ async function guardar(obtenerRepositorio) {
   el['confirmar-negocio'].hidden = true;
   try {
     llenar(await guardarDatosNegocio(await obtenerRepositorio(), estado.cambios));
-    mostrar(el['aviso-negocio'], 'Datos guardados. Las próximas facturas ya salen con ellos.');
+    mostrar(el['aviso-negocio'], 'Datos guardados. Las facturas que siguen y la tienda ya los usan.');
   } catch (error) {
     mostrar(el['errores-negocio'], error.codigo === 'regla' ? error.message : 'No se pudo guardar. Revisa tu internet e intenta de nuevo.');
   }

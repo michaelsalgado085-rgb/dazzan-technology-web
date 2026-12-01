@@ -797,7 +797,10 @@ a.panel__salir {
 
 /* RF-37: el contacto de la tienda va en su propio grupo dentro del formulario. */
 .negocio__grupo {
-  margin: 1.5rem 0 0;
+  /* Un fieldset no hereda el grid del formulario: se repite el espacio. */
+  display: grid;
+  gap: var(--espacio);
+  margin: 0.5rem 0 0;
   padding: 1rem 0 0;
   border: 0;
   border-top: 1px solid var(--borde);
@@ -811,5 +814,5 @@ a.panel__salir {
 }
 
 .negocio__proxima {
-  margin-top: 1.5rem;
+  margin-top: 0.5rem;
 }
