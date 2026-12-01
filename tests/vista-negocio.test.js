@@ -49,3 +49,23 @@ describe('textoConfirmarNegocio: contacto de la tienda', () => {
     );
   });
 });
+
+describe('textoConfirmarNegocio: el Instagram', () => {
+  it('con correo puesto, el Instagram solo se nota en la tienda', () => {
+    expect(textoConfirmarNegocio({ instagram: 'x' }, true)).toBe(
+      'Vas a cambiar: Instagram. Sale así en la tienda. ¿Guardar?'
+    );
+  });
+
+  it('sin correo, el Instagram va al pie de la factura en su lugar', () => {
+    expect(textoConfirmarNegocio({ instagram: 'x' }, false)).toBe(
+      'Vas a cambiar: Instagram. Sale así en todas las facturas que siguen y en la tienda. ¿Guardar?'
+    );
+  });
+
+  it('el correo siempre se nota en la factura', () => {
+    expect(textoConfirmarNegocio({ correo: '' }, false)).toBe(
+      'Vas a cambiar: correo. Sale así en todas las facturas que siguen. ¿Guardar?'
+    );
+  });
+});

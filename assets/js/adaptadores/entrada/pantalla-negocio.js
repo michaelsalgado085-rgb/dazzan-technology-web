@@ -34,7 +34,8 @@ function revisar(evento) {
   estado.cambios = cambios;
   el['confirmar-negocio'].hidden = errores.length > 0;
   if (errores.length === 0) {
-    el['texto-confirmar-negocio'].textContent = textoConfirmarNegocio(cambios);
+    const correoFinal = 'correo' in cambios ? cambios.correo : estado.actuales.correo;
+    el['texto-confirmar-negocio'].textContent = textoConfirmarNegocio(cambios, correoFinal !== '');
     el['si-guardar'].focus();
   }
 }
