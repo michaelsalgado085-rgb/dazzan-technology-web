@@ -96,6 +96,7 @@ principal del proyecto.
 | RN-36 | La búsqueda de la tienda mira el nombre, la marca, la categoría, la condición y todas las especificaciones, sin importar mayúsculas ni tildes; "16 GB" y "16gb" son lo mismo, y las palabras de relleno ("de", "con"...) no cuentan. Sale solo el producto que tiene todas las palabras, comparadas con el comienzo de cada palabra del producto ("16" encuentra "16 GB"; "6 GB" no). Así "Intel Core i8" no muestra un i7 y "RAM 17 GB" no muestra uno de 16 GB. Confirmado por Michael el 25 de noviembre de 2026; reemplaza la versión de la misma fecha que mostraba los que tuvieran cualquiera de las palabras. |
 | RN-37 | La tienda ordena por recién llegados (por defecto), precio de menor a mayor, precio de mayor a menor o mayor descuento. El orden se aplica también después de buscar o filtrar. Confirmado por Michael el 25 de noviembre de 2026. |
 | RN-38 | Al elegir la condición, la descripción se escribe sola: usado, "Equipo usado en excelente condición con garantía."; nuevo, "Producto nuevo y original, con garantía de la tienda." Solo reemplaza una descripción vacía o automática; lo escrito a mano se respeta. Confirmado por Michael el 25 de noviembre de 2026. |
+| RN-39 | La tienda muestra los productos de a poco: 12 en el celular y 24 en la computadora (pantallas de 64rem o más). "Ver más productos" agrega otra página igual y desaparece cuando ya se ve todo. Al buscar, filtrar u ordenar se vuelve a la primera página. Confirmado por Michael el 30 de noviembre de 2026. |
 
 ---
 
@@ -103,7 +104,7 @@ principal del proyecto.
 
 | ID | Requisito | Prioridad | Fase | Estado |
 |---|---|---|---|---|
-| RF-01 | Mostrar el catálogo en tarjetas con foto, nombre, marca, precio, condición y estado de stock. | Alta | 1 | Construido |
+| RF-01 | Mostrar el catálogo en tarjetas con foto, nombre, marca, precio, condición y estado de stock, por páginas con un botón "Ver más productos" (RN-39). | Alta | 1 | Construido |
 | RF-02 | Filtrar por categoría: laptops, escritorio, teclados, mouse, auriculares. | Alta | 1 | Construido |
 | RF-03 | Buscar productos por nombre, marca, categoría, condición y especificaciones (RN-36). Ampliado a pedido de Michael el 25 de noviembre de 2026. | Alta | 1 | Construido |
 | RF-04 | Ordenar por recién llegados, precio ascendente, precio descendente y mayor descuento (RN-37). El orden por nombre se quitó a pedido de Michael el 25 de noviembre de 2026. | Media | 1 | Construido |
