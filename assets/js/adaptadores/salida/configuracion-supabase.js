@@ -15,10 +15,14 @@ const COLUMNAS = Object.freeze({
   telefono: 'telefono',
   instagram: 'instagram',
   correo: 'correo',
+  whatsapp: 'whatsapp',
+  enlaceMapa: 'enlace_mapa',
+  tiktok: 'tiktok',
+  facebook: 'facebook',
   proximaFactura: 'proxima_factura'
 });
 // Los opcionales vacios se guardan como null, igual que los dejo la migracion.
-const OPCIONALES = Object.freeze(['rtn', 'instagram', 'correo']);
+const OPCIONALES = Object.freeze(['rtn', 'instagram', 'correo', 'tiktok', 'facebook']);
 
 export function filaANegocio(fila) {
   return {
@@ -29,7 +33,12 @@ export function filaANegocio(fila) {
     telefono: fila.telefono,
     instagram: fila.instagram ?? '',
     // Migracion 008: va al pie de la factura.
-    correo: fila.correo ?? ''
+    correo: fila.correo ?? '',
+    // Migracion 009: el contacto de la tienda (ADR-004).
+    whatsapp: fila.whatsapp ?? '',
+    enlaceMapa: fila.enlace_mapa ?? '',
+    tiktok: fila.tiktok ?? '',
+    facebook: fila.facebook ?? ''
   };
 }
 
@@ -52,9 +61,14 @@ async function errorDe(respuesta) {
   } catch {
     // Sin cuerpo legible: se trata como falla de red.
   }
-  // 23514: el disparador de la migracion 003 no deja repetir un numero ya usado.
+  // 23514 llega por dos reglas de la base: una restriccion de formato
+  // (migracion 009) o el disparador de la 003 que no deja repetir un numero.
   if (cuerpo.code === '23514') {
-    return Object.assign(new Error('Ese número ya se usó en una factura. Pon uno mayor.'), { codigo: 'regla' });
+    const deFormato = String(cuerpo.message ?? '').includes('check constraint');
+    const mensaje = deFormato
+      ? 'La base rechazó el WhatsApp o un link. Revísalos.'
+      : 'Ese número ya se usó en una factura. Pon uno mayor.';
+    return Object.assign(new Error(mensaje), { codigo: 'regla' });
   }
   return Object.assign(new Error(`Supabase respondio ${respuesta.status}`), { codigo: 'red' });
 }
