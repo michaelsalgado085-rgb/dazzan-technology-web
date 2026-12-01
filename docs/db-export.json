@@ -1,0 +1,456 @@
+{
+  "generado_at": "2026-12-01T06:23:36Z",
+  "motor": "postgres",
+  "tablas": [
+    {
+      "nombre": "categorias",
+      "filas": 5,
+      "columnas": [
+        {
+          "nombre": "id",
+          "tipo": "text",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "nombre",
+          "tipo": "text",
+          "nulo": false
+        },
+        {
+          "nombre": "orden",
+          "tipo": "smallint",
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "categorias_orden_key",
+        "categorias_pkey"
+      ],
+      "relaciones": [],
+      "politicas_rls": [
+        "categorias_lectura_publica"
+      ]
+    },
+    {
+      "nombre": "configuracion",
+      "filas": 1,
+      "columnas": [
+        {
+          "nombre": "id",
+          "tipo": "smallint",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "razon_social",
+          "tipo": "text",
+          "nulo": false
+        },
+        {
+          "nombre": "nombre_comercial",
+          "tipo": "text",
+          "nulo": false
+        },
+        {
+          "nombre": "rtn",
+          "tipo": "text",
+          "nulo": true
+        },
+        {
+          "nombre": "direccion",
+          "tipo": "text",
+          "nulo": false
+        },
+        {
+          "nombre": "telefono",
+          "tipo": "text",
+          "nulo": false
+        },
+        {
+          "nombre": "instagram",
+          "tipo": "text",
+          "nulo": true
+        },
+        {
+          "nombre": "proxima_factura",
+          "tipo": "integer",
+          "nulo": false
+        },
+        {
+          "nombre": "cai",
+          "tipo": "text",
+          "nulo": true
+        },
+        {
+          "nombre": "rango_autorizado",
+          "tipo": "text",
+          "nulo": true
+        },
+        {
+          "nombre": "fecha_limite_emision",
+          "tipo": "date",
+          "nulo": true
+        },
+        {
+          "nombre": "correo",
+          "tipo": "text",
+          "nulo": true
+        },
+        {
+          "nombre": "whatsapp",
+          "tipo": "text",
+          "nulo": true
+        },
+        {
+          "nombre": "enlace_mapa",
+          "tipo": "text",
+          "nulo": true
+        },
+        {
+          "nombre": "tiktok",
+          "tipo": "text",
+          "nulo": true
+        },
+        {
+          "nombre": "facebook",
+          "tipo": "text",
+          "nulo": true
+        }
+      ],
+      "indices": [
+        "configuracion_pkey"
+      ],
+      "relaciones": [],
+      "politicas_rls": [
+        "configuracion_edicion_administrador",
+        "configuracion_lectura_administrador"
+      ]
+    },
+    {
+      "nombre": "factura_lineas",
+      "filas": 10,
+      "columnas": [
+        {
+          "nombre": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "factura_id",
+          "tipo": "uuid",
+          "nulo": false
+        },
+        {
+          "nombre": "producto_id",
+          "tipo": "uuid",
+          "nulo": false
+        },
+        {
+          "nombre": "cantidad",
+          "tipo": "integer",
+          "nulo": false
+        },
+        {
+          "nombre": "descripcion",
+          "tipo": "text",
+          "nulo": false
+        },
+        {
+          "nombre": "marca",
+          "tipo": "text",
+          "nulo": false
+        },
+        {
+          "nombre": "precio_unitario",
+          "tipo": "numeric(12,2)",
+          "nulo": false
+        },
+        {
+          "nombre": "numero_serie",
+          "tipo": "text",
+          "nulo": true
+        },
+        {
+          "nombre": "descuento",
+          "tipo": "numeric(12,2)",
+          "nulo": false
+        },
+        {
+          "nombre": "importe",
+          "tipo": "numeric(12,2)",
+          "nulo": true
+        },
+        {
+          "nombre": "detalle",
+          "tipo": "text",
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "factura_lineas_pkey",
+        "idx_factura_lineas_factura",
+        "idx_factura_lineas_producto"
+      ],
+      "relaciones": [
+        {
+          "columna": "factura_id",
+          "referencia": "facturas.id"
+        },
+        {
+          "columna": "producto_id",
+          "referencia": "productos.id"
+        }
+      ],
+      "politicas_rls": [
+        "factura_lineas_lectura_administrador"
+      ]
+    },
+    {
+      "nombre": "factura_pagos",
+      "filas": 14,
+      "columnas": [
+        {
+          "nombre": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "factura_id",
+          "tipo": "uuid",
+          "nulo": false
+        },
+        {
+          "nombre": "metodo",
+          "tipo": "text",
+          "nulo": false
+        },
+        {
+          "nombre": "monto",
+          "tipo": "numeric(12,2)",
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "factura_pagos_factura_id_metodo_key",
+        "factura_pagos_pkey"
+      ],
+      "relaciones": [
+        {
+          "columna": "factura_id",
+          "referencia": "facturas.id"
+        }
+      ],
+      "politicas_rls": [
+        "factura_pagos_lectura_administrador"
+      ]
+    },
+    {
+      "nombre": "facturas",
+      "filas": 10,
+      "columnas": [
+        {
+          "nombre": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "numero",
+          "tipo": "integer",
+          "nulo": false
+        },
+        {
+          "nombre": "emitida_en",
+          "tipo": "timestamp with time zone",
+          "nulo": false
+        },
+        {
+          "nombre": "emitida_por",
+          "tipo": "uuid",
+          "nulo": false
+        },
+        {
+          "nombre": "cliente_nombre",
+          "tipo": "text",
+          "nulo": false
+        },
+        {
+          "nombre": "cliente_identificacion",
+          "tipo": "text",
+          "nulo": true
+        },
+        {
+          "nombre": "subtotal",
+          "tipo": "numeric(12,2)",
+          "nulo": false
+        },
+        {
+          "nombre": "descuento_adicional",
+          "tipo": "numeric(12,2)",
+          "nulo": false
+        },
+        {
+          "nombre": "total",
+          "tipo": "numeric(12,2)",
+          "nulo": false
+        },
+        {
+          "nombre": "anulada",
+          "tipo": "boolean",
+          "nulo": false
+        },
+        {
+          "nombre": "anulada_en",
+          "tipo": "timestamp with time zone",
+          "nulo": true
+        },
+        {
+          "nombre": "emisor",
+          "tipo": "jsonb",
+          "nulo": true
+        }
+      ],
+      "indices": [
+        "facturas_numero_key",
+        "facturas_pkey",
+        "idx_facturas_emitida_en"
+      ],
+      "relaciones": [
+        {
+          "columna": "emitida_por",
+          "referencia": "perfiles.id"
+        }
+      ],
+      "politicas_rls": [
+        "facturas_lectura_administrador"
+      ]
+    },
+    {
+      "nombre": "perfiles",
+      "filas": 2,
+      "columnas": [
+        {
+          "nombre": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "nombre",
+          "tipo": "text",
+          "nulo": false
+        },
+        {
+          "nombre": "rol",
+          "tipo": "text",
+          "nulo": false
+        },
+        {
+          "nombre": "creado_en",
+          "tipo": "timestamp with time zone",
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "perfiles_pkey"
+      ],
+      "relaciones": [
+        {
+          "columna": "id",
+          "referencia": "auth.users.id"
+        }
+      ],
+      "politicas_rls": [
+        "perfiles_lectura_propia"
+      ]
+    },
+    {
+      "nombre": "productos",
+      "filas": 2,
+      "columnas": [
+        {
+          "nombre": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "categoria_id",
+          "tipo": "text",
+          "nulo": false
+        },
+        {
+          "nombre": "nombre",
+          "tipo": "text",
+          "nulo": false
+        },
+        {
+          "nombre": "marca",
+          "tipo": "text",
+          "nulo": false
+        },
+        {
+          "nombre": "condicion",
+          "tipo": "text",
+          "nulo": false
+        },
+        {
+          "nombre": "descripcion",
+          "tipo": "text",
+          "nulo": false
+        },
+        {
+          "nombre": "especificaciones",
+          "tipo": "jsonb",
+          "nulo": false
+        },
+        {
+          "nombre": "precio",
+          "tipo": "numeric(12,2)",
+          "nulo": false
+        },
+        {
+          "nombre": "precio_anterior",
+          "tipo": "numeric(12,2)",
+          "nulo": true
+        },
+        {
+          "nombre": "stock",
+          "tipo": "integer",
+          "nulo": false
+        },
+        {
+          "nombre": "creado_en",
+          "tipo": "timestamp with time zone",
+          "nulo": false
+        },
+        {
+          "nombre": "fotos",
+          "tipo": "text[]",
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "idx_productos_categoria",
+        "idx_productos_disponibles",
+        "productos_pkey"
+      ],
+      "relaciones": [
+        {
+          "columna": "categoria_id",
+          "referencia": "categorias.id"
+        }
+      ],
+      "politicas_rls": [
+        "productos_alta_administrador",
+        "productos_borrado_administrador",
+        "productos_edicion_administrador",
+        "productos_lectura_administrador",
+        "productos_lectura_publica"
+      ]
+    }
+  ]
+}
