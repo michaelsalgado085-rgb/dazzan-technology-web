@@ -1,3 +1,5 @@
+import { filaANegocio } from './configuracion-supabase.js';
+
 /**
  * Adapter (GoF) entre la factura del dominio y las filas de Supabase:
  * traduce nombres (camelCase y snake_case) y tipos (numeric llega como
@@ -61,6 +63,9 @@ function lineaDeFila(fila) {
 export function filaAFacturaCompleta(fila) {
   return {
     ...filaAFactura(fila),
+    // Migracion 010: los datos del emisor con que se emitio. Antes de
+    // aplicarla no existe y la impresion usa los datos de hoy.
+    emisor: fila.emisor ? filaANegocio(fila.emisor) : null,
     lineas: (fila.factura_lineas ?? []).map(lineaDeFila),
     pagos: (fila.factura_pagos ?? []).map((pago) => ({ metodo: pago.metodo, monto: Number(pago.monto) }))
   };

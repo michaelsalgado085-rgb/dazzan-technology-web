@@ -154,6 +154,19 @@ describe('filaAFacturaCompleta: la factura guardada con lineas y pagos', () => {
   it('sin lineas ni pagos embebidos quedan listas vacias', () => {
     expect(filaAFacturaCompleta(FILA)).toMatchObject({ lineas: [], pagos: [] });
   });
+
+});
+
+describe('filaAFacturaCompleta: datos del emisor guardados (RN-42)', () => {
+  it('trae la copia del emisor con los nombres del dominio (migracion 010)', () => {
+    const emisor = { razon_social: 'DAZZAN, S. DE R.L.', nombre_comercial: 'Dazzan', rtn: '05019024076200', direccion: 'Local A', telefono: '1', instagram: null, correo: 'a@b.c' };
+    const factura = filaAFacturaCompleta({ ...FILA_COMPLETA, emisor });
+    expect(factura.emisor).toMatchObject({ razonSocial: 'DAZZAN, S. DE R.L.', rtn: '05019024076200', direccion: 'Local A', instagram: '', correo: 'a@b.c' });
+  });
+
+  it('una factura de antes de la 010 queda sin emisor', () => {
+    expect(filaAFacturaCompleta(FILA_COMPLETA).emisor).toBeNull();
+  });
 });
 
 describe('repositorio de facturas en Supabase: obtener', () => {
