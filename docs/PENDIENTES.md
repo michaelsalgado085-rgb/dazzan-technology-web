@@ -18,7 +18,9 @@ nuevo.
 **Hecho.** RF-23 a RF-29 se publicaron entre el 22 y el 29 de noviembre. La
 factura impresa sigue la plantilla del cliente con los cambios que él mismo
 pidió después: datos del emisor en lugar de datos fiscales (RN-16), sin
-descuento sobre el total (RN-13) y el correo al pie (DT-18). Falta RF-30.
+descuento sobre el total (RN-13) y el correo al pie (DT-18). RF-30 (datos del
+negocio y próximo número) quedó construido el 30 de noviembre. Falta saber en
+qué número va el talonario de papel de Julio para ponerlo como próxima factura.
 
 ### RC-04 — Restricción de diseño: el panel se usa sin capacitación
 Hoy solo Julio usa el sistema; ha dicho que le gustaría contratar a alguien.
@@ -128,7 +130,8 @@ la inversión. Verificar el arreglo en el teléfono, no solo en la computadora.
 | Imprimir factura y garantía (RF-26) | Publicado el 28 de noviembre; plantilla del negocio el 28 y 29 de noviembre |
 | Migración `007` (detalle de especificaciones en la línea de factura) | Aplicada el 28 de noviembre |
 | Migración `008` (correo y razón social del negocio) | Aplicada el 29 de noviembre |
-| Historial, reimprimir y anular facturas (RF-28, RF-29) | Publicado el 28 de noviembre. Sigue: datos del negocio y próximo número (RF-30) |
+| Historial, reimprimir y anular facturas (RF-28, RF-29) | Publicado el 28 de noviembre |
+| Datos del negocio y número de la próxima factura (RF-30) | Construido el 30 de noviembre; no necesita migración |
 | Migración `006` (columna `fotos`, bucket `productos` y sus políticas) | Aplicada el 23 de noviembre |
 | Catálogo público leyendo Supabase | Hecho el 23 de noviembre. El service worker guarda la lectura pública para que la tienda funcione sin internet |
 | Tarea programada que consulta `/api/health` para vigilar el sitio y evitar la pausa por inactividad | Pendiente |
