@@ -92,6 +92,7 @@ const ARCHIVOS_BASE = [
   '/assets/js/adaptadores/salida/whatsapp.js',
   '/assets/js/casos-de-uso/borrador-producto.js',
   '/assets/js/casos-de-uso/cargar-catalogo.js',
+  '/assets/js/casos-de-uso/datos-negocio.js',
   '/assets/js/casos-de-uso/emitir-factura.js',
   '/assets/js/casos-de-uso/gestionar-inventario.js',
   '/assets/js/casos-de-uso/gestionar-sesion.js',
