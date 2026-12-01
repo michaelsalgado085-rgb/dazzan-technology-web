@@ -25,6 +25,8 @@ export const CONFIG = Object.freeze({
   // RF-01: cuantos productos muestra la tienda antes de "Ver más". En el
   // celular cabe uno por pantalla; en la computadora, varias filas.
   CATALOGO_PAGINA: Object.freeze({ CELULAR: 12, COMPUTADORA: 24, ANCHO_COMPUTADORA: '(min-width: 64rem)' }),
+  // RN-40: el RTN del negocio tiene 14 digitos; se guarda sin guiones.
+  RTN_DIGITOS: 14,
   // RF-17: cuantas ofertas se muestran arriba del catalogo.
   OFERTAS_MAXIMAS: 4,
   // RF-24: cuantos productos se ofrecen a la vez al buscar en la factura.
@@ -33,7 +35,7 @@ export const CONFIG = Object.freeze({
   FACTURAS_POR_PAGINA: 30,
   // RN-14
   METODOS_PAGO: Object.freeze(['efectivo', 'tarjeta', 'transferencia', 'financiamiento']),
-  RUTAS: Object.freeze({ LOGIN: '/login', PANEL: '/admin', FACTURAR: '/admin/facturar', FACTURAS: '/admin/facturas' }),
+  RUTAS: Object.freeze({ LOGIN: '/login', PANEL: '/admin', FACTURAR: '/admin/facturar', FACTURAS: '/admin/facturas', NEGOCIO: '/admin/negocio' }),
   SESION: Object.freeze({
     CLAVE_ALMACEN: 'dazzan.sesion',
     // Solo una marca de que hay sesion, sin el token: vercel.json la usa para
