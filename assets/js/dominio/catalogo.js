@@ -131,3 +131,23 @@ export function ordenarProductos(productos, criterio) {
   }
   return [...productos].sort(comparador);
 }
+
+/**
+ * RF-01: cuantos productos se muestran de una vez segun la pantalla.
+ */
+export function tamanoDePagina(esComputadora, tamanos = CONFIG.CATALOGO_PAGINA) {
+  return esComputadora ? tamanos.COMPUTADORA : tamanos.CELULAR;
+}
+
+/**
+ * RF-01: los primeros productos que caben y cuantos quedan para "Ver más".
+ * Recibe la lista ya filtrada y ordenada: cortar es lo ultimo.
+ */
+export function paginaDeProductos(productos, cantidad) {
+  const mostrar = Math.max(0, cantidad);
+  return {
+    visibles: productos.slice(0, mostrar),
+    total: productos.length,
+    quedan: Math.max(0, productos.length - mostrar)
+  };
+}

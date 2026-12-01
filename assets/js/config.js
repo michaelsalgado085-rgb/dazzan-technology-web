@@ -22,6 +22,9 @@ export const CONFIG = Object.freeze({
   GARANTIA_MESES: 3,
   // RN-24: la factura se imprime con este numero de digitos, ceros a la izquierda.
   FACTURA_DIGITOS: 5,
+  // RF-01: cuantos productos muestra la tienda antes de "Ver más". En el
+  // celular cabe uno por pantalla; en la computadora, varias filas.
+  CATALOGO_PAGINA: Object.freeze({ CELULAR: 12, COMPUTADORA: 24, ANCHO_COMPUTADORA: '(min-width: 64rem)' }),
   // RF-17: cuantas ofertas se muestran arriba del catalogo.
   OFERTAS_MAXIMAS: 4,
   // RF-24: cuantos productos se ofrecen a la vez al buscar en la factura.
