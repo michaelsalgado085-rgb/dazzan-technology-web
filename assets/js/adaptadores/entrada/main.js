@@ -5,7 +5,9 @@ import {
   filtrarPorPrecio,
   limitesDePrecio,
   ordenarProductos,
-  productosEnOferta
+  paginaDeProductos,
+  productosEnOferta,
+  tamanoDePagina
 } from '../../dominio/catalogo.js';
 import { cargarCatalogo } from '../../casos-de-uso/cargar-catalogo.js';
 import { crearRepositorioProductos } from '../salida/crear-repositorio-productos.js';
@@ -33,7 +35,8 @@ const estado = {
   categoria: 'todos',
   termino: '',
   orden: 'recientes',
-  precio: limitesDePrecio(Number.NaN, Number.NaN)
+  precio: limitesDePrecio(Number.NaN, Number.NaN),
+  mostrando: 0
 };
 
 const elementos = {};
@@ -53,6 +56,7 @@ function capturarElementos() {
   elementos.listaOfertas = document.querySelector('#lista-ofertas');
   elementos.precioMinimo = document.querySelector('#precio-minimo');
   elementos.precioMaximo = document.querySelector('#precio-maximo');
+  elementos.verMas = document.querySelector('#ver-mas-productos');
   elementos.carrusel = crearCarrusel(document.querySelector('#carrusel'));
 }
 
@@ -80,10 +84,18 @@ function manejarPrecio() {
   pintarCatalogo();
 }
 
-function pintarCatalogo() {
-  const visibles = productosVisibles();
-  elementos.rejilla.innerHTML = rejillaProductos(visibles, estado.termino, enlaceConsulta);
-  elementos.contador.textContent = textoContador(visibles.length);
+const productosPorPagina = () => tamanoDePagina(window.matchMedia(CONFIG.CATALOGO_PAGINA.ANCHO_COMPUTADORA).matches);
+
+/**
+ * Cada busqueda, filtro u orden vuelve a la primera pagina con el resultado
+ * nuevo; "Ver más" mantiene lo que ya se veia y agrega otra pagina.
+ */
+function pintarCatalogo({ seguir = false } = {}) {
+  estado.mostrando = seguir ? estado.mostrando + productosPorPagina() : productosPorPagina();
+  const pagina = paginaDeProductos(productosVisibles(), estado.mostrando);
+  elementos.rejilla.innerHTML = rejillaProductos(pagina.visibles, estado.termino, enlaceConsulta);
+  elementos.contador.textContent = textoContador(pagina.visibles.length, pagina.total);
+  elementos.verMas.hidden = pagina.quedan === 0;
 }
 
 function pintarCotizacion() {
@@ -136,6 +148,7 @@ function conectarEventos() {
   elementos.precioMinimo.addEventListener('input', manejarPrecio);
   elementos.precioMaximo.addEventListener('input', manejarPrecio);
   elementos.panel.addEventListener('click', manejarClicCotizacion);
+  elementos.verMas.addEventListener('click', () => pintarCatalogo({ seguir: true }));
   elementos.filtros.addEventListener('click', manejarFiltro);
   elementos.buscador.addEventListener('input', (evento) => {
     estado.termino = evento.target.value;

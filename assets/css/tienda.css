@@ -163,3 +163,23 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* "Ver más productos" debajo de la rejilla (RF-01). En fondo blanco el
+   contorno va oscuro, como "Consultar por WhatsApp". */
+.ver-mas {
+  display: flex;
+  margin: 1.5rem auto 0;
+  padding: 0 2rem;
+  border: 1px solid var(--borde);
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+.ver-mas[hidden] {
+  display: none;
+}
+
+.ver-mas:hover {
+  border-color: var(--verde-oscuro);
+  background: var(--fondo-alt);
+}

@@ -148,6 +148,16 @@ describe('rejillaProductos', () => {
   });
 });
 
+describe('textoContador: con mas productos que los que se ven', () => {
+  it('dice cuantos se ven de cuantos hay', () => {
+    expect(textoContador(12, 40)).toBe('Mostrando 12 de 40 productos');
+  });
+
+  it('cuando se ven todos, solo el total', () => {
+    expect(textoContador(40, 40)).toBe('40 productos');
+  });
+});
+
 describe('textoContador', () => {
   it('usa singular con un solo producto', () => {
     expect(textoContador(1)).toBe('1 producto');

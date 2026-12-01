@@ -156,7 +156,10 @@ export function rejillaProductos(productos, termino = '', enlaceConsulta = null)
 /**
  * Texto que informa cuantos productos se estan mostrando.
  */
-export function textoContador(cantidad) {
+export function textoContador(cantidad, total = cantidad) {
+  if (cantidad < total) {
+    return `Mostrando ${cantidad} de ${total} productos`;
+  }
   if (cantidad === 1) {
     return '1 producto';
   }
