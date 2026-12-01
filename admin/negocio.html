@@ -58,21 +58,48 @@
           <label class="campo__etiqueta" for="negocio-direccion">Dirección</label>
           <input class="campo__entrada" id="negocio-direccion" name="direccion" type="text" required>
         </div>
-        <div class="formulario__par">
-          <div class="campo">
-            <label class="campo__etiqueta" for="negocio-telefono">Teléfono</label>
-            <input class="campo__entrada" id="negocio-telefono" name="telefono" type="tel" required>
-          </div>
-          <div class="campo">
-            <label class="campo__etiqueta" for="negocio-instagram">Instagram (opcional)</label>
-            <input class="campo__entrada" id="negocio-instagram" name="instagram" type="text">
-          </div>
+        <div class="campo">
+          <label class="campo__etiqueta" for="negocio-telefono">Teléfono de la factura</label>
+          <input class="campo__entrada" id="negocio-telefono" name="telefono" type="tel" required>
         </div>
         <div class="campo">
           <label class="campo__etiqueta" for="negocio-correo">Correo (opcional)</label>
           <input class="campo__entrada" id="negocio-correo" name="correo" type="email">
         </div>
-        <div class="campo">
+
+        <fieldset class="negocio__grupo">
+          <legend class="negocio__titulo-grupo">Contacto de la tienda</legend>
+          <p class="campo__ayuda">Cambia los botones de la tienda en la próxima visita de cada cliente.</p>
+          <div class="campo">
+            <label class="campo__etiqueta" for="negocio-whatsapp">WhatsApp</label>
+            <input class="campo__entrada" id="negocio-whatsapp" name="whatsapp" type="tel" inputmode="tel"
+              required aria-describedby="ayuda-whatsapp">
+            <p class="campo__ayuda" id="ayuda-whatsapp">8 dígitos; el 504 lo pone la tienda.</p>
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta" for="negocio-mapa">Link de "Cómo llegar"</label>
+            <input class="campo__entrada" id="negocio-mapa" name="enlaceMapa" type="url" required
+              aria-describedby="ayuda-mapa">
+            <p class="campo__ayuda" id="ayuda-mapa">En Google Maps: el local → Compartir → Copiar vínculo.</p>
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta" for="negocio-instagram">Link de Instagram (opcional)</label>
+            <input class="campo__entrada" id="negocio-instagram" name="instagram" type="url"
+              placeholder="https://www.instagram.com/…">
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta" for="negocio-tiktok">Link de TikTok (opcional)</label>
+            <input class="campo__entrada" id="negocio-tiktok" name="tiktok" type="url"
+              placeholder="https://www.tiktok.com/@…">
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta" for="negocio-facebook">Link de Facebook (opcional)</label>
+            <input class="campo__entrada" id="negocio-facebook" name="facebook" type="url"
+              placeholder="https://www.facebook.com/…" aria-describedby="ayuda-redes">
+            <p class="campo__ayuda" id="ayuda-redes">Si dejas una red vacía, su botón no aparece en la tienda.</p>
+          </div>
+        </fieldset>
+        <div class="campo negocio__proxima">
           <label class="campo__etiqueta" for="negocio-proxima">Número de la próxima factura</label>
           <input class="campo__entrada" id="negocio-proxima" name="proximaFactura" type="number"
             inputmode="numeric" min="1" step="1" required aria-describedby="ayuda-proxima">
