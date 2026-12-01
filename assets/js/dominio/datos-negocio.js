@@ -1,4 +1,5 @@
 import { CONFIG } from '../config.js';
+import { erroresContacto, limpiarContacto } from './contacto.js';
 
 /**
  * Reglas de los datos del negocio que salen en la factura (RF-30, RN-40).
@@ -12,7 +13,7 @@ const OBLIGATORIOS = Object.freeze([
   ['direccion', 'Escribe la dirección.'],
   ['telefono', 'Escribe el teléfono.']
 ]);
-const OPCIONALES = Object.freeze(['correo', 'instagram']);
+const OPCIONALES = Object.freeze(['correo']);
 
 const texto = (valor) => String(valor ?? '').trim();
 
@@ -28,6 +29,7 @@ export function limpiarDatosNegocio(formulario) {
   for (const campo of OPCIONALES) {
     limpios[campo] = texto(formulario[campo]);
   }
+  Object.assign(limpios, limpiarContacto(formulario));
   limpios.rtn = texto(formulario.rtn).replace(/\D/g, '');
   limpios.proximaFactura = Number(texto(formulario.proximaFactura));
   return limpios;
@@ -54,7 +56,7 @@ export function erroresDatosNegocio(limpios, proximaActual, digitosRtn = CONFIG.
   if (limpios.rtn !== '' && limpios.rtn.length !== digitosRtn) {
     errores.push(`El RTN lleva ${digitosRtn} dígitos; tiene ${limpios.rtn.length}.`);
   }
-  return [...errores, ...erroresDelNumero(limpios.proximaFactura, proximaActual)];
+  return [...errores, ...erroresContacto(limpios), ...erroresDelNumero(limpios.proximaFactura, proximaActual)];
 }
 
 /**

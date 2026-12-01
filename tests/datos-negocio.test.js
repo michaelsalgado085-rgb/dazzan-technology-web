@@ -12,7 +12,11 @@ const FORMULARIO = {
   direccion: 'Barrio Guadalupe, 19 calle, local A',
   telefono: '+504 3180-7243',
   correo: 'dazzantech@gmail.com',
-  instagram: 'dazzantech',
+  instagram: 'https://www.instagram.com/dazzantech/',
+  whatsapp: '31807243',
+  enlaceMapa: 'https://maps.app.goo.gl/gRzq7hwMTLadv3uM7',
+  tiktok: '',
+  facebook: '',
   proximaFactura: '13'
 };
 const limpios = (cambios = {}) => limpiarDatosNegocio({ ...FORMULARIO, ...cambios });
@@ -89,5 +93,18 @@ describe('cambiosDatosNegocio', () => {
   it('un numero igual no cuenta como cambio, asi no se reescribe', () => {
     const antes = limpios();
     expect(cambiosDatosNegocio(antes, { ...antes })).not.toHaveProperty('proximaFactura');
+  });
+});
+
+describe('datos del negocio con el contacto de la tienda (RN-41)', () => {
+  it('limpia el WhatsApp junto con el resto', () => {
+    expect(limpios({ whatsapp: '+504 3180-7243' }).whatsapp).toBe('31807243');
+  });
+
+  it('suma los errores del contacto antes del numero de factura', () => {
+    expect(erroresDatosNegocio(limpios({ whatsapp: '', proximaFactura: '1' }), 13)).toEqual([
+      'El WhatsApp lleva 8 dígitos; tiene 0.',
+      'El número de la próxima factura solo puede subir: no puede ser menor que 13.'
+    ]);
   });
 });
