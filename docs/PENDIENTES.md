@@ -142,7 +142,7 @@ la inversión. Verificar el arreglo en el teléfono, no solo en la computadora.
 | `docs/db-export.json` generado con `supabase/scripts/exportar-esquema.sql` desde la base real | Hecho el 1 de diciembre; volver a generarlo si cambia el esquema |
 | Migraciones 001 a 010 idempotentes, `instalacion-completa.sql` y semilla del administrador (módulo 7) | Hecho el 3 de diciembre; CI instala la base dos veces desde cero |
 | Migración `011`: factura idempotente con clave (RN-43, módulo 7) | Aplicada en Supabase el 3 de diciembre |
-| Borrador de la factura a medio llenar, con su clave (sigue a RN-43) | Pendiente: siguiente PR |
+| Borrador de la factura a medio llenar, con su clave (RN-44) | Construido el 3 de diciembre |
 | Respaldo de los datos | Pendiente |
 | Manifest y service worker | Hecho; caché `dazzan-v2` |
 | SonarCloud | Pendiente |

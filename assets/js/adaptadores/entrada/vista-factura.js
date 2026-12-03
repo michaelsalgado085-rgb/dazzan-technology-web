@@ -141,6 +141,19 @@ export function textoConfirmar(cliente, total) {
   return `¿Emitir la factura a nombre de ${cliente.trim()} por ${formatearMoneda(total)}? Descuenta las existencias y no se puede deshacer, solo anular.`;
 }
 
+/**
+ * RN-44: el aviso al recuperar la factura a medio llenar, y que productos se
+ * quitaron porque ya no hay en existencia.
+ */
+export function textoBorradorRecuperado(quitados) {
+  const base = 'Recuperamos la factura que estabas llenando.';
+  if (quitados.length === 0) {
+    return base;
+  }
+  const lista = quitados.length > 1 ? `${quitados.slice(0, -1).join(', ')} y ${quitados.at(-1)}` : quitados[0];
+  return `${base} Se quitó ${lista} porque ya no hay en existencia.`;
+}
+
 export function textoEmitida(factura) {
   return `Factura ${formatearNumeroFactura(factura.numero)} emitida a nombre de ${factura.cliente.nombre}, por ${formatearMoneda(factura.total)}.`;
 }

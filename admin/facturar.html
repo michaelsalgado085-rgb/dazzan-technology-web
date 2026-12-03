@@ -43,6 +43,7 @@
       </div>
 
       <form class="formulario panel__formulario factura" id="formulario-factura" novalidate>
+        <p class="panel__aviso" id="aviso-borrador" role="status" hidden></p>
         <fieldset class="factura__bloque">
           <legend class="panel__subtitulo">Productos</legend>
           <label class="campo__etiqueta" for="buscar-producto">Buscar producto disponible</label>
@@ -79,6 +80,14 @@
         <div class="factura__avisos" id="errores-factura" role="alert" hidden></div>
         <div class="formulario__acciones">
           <button class="acceso__boton" id="emitir-factura" type="submit">Emitir factura</button>
+          <button class="panel__secundario" id="descartar-factura" type="button">Descartar factura</button>
+        </div>
+        <div class="formulario__confirmar" id="confirmar-descartar-factura" role="alert" hidden>
+          <p>¿Descartar esta factura? Se borra lo que llevas escrito y no se puede deshacer.</p>
+          <div class="formulario__acciones">
+            <button class="acceso__boton" id="si-descartar-factura" type="button">Sí, descartar</button>
+            <button class="panel__secundario" id="no-descartar-factura" type="button">No</button>
+          </div>
         </div>
         <div class="formulario__confirmar factura__confirmar" id="confirmar-factura" role="alert" hidden>
           <p id="texto-confirmar-factura"></p>

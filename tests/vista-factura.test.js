@@ -8,6 +8,7 @@ import {
   opcionesPago,
   resultadosFactura,
   resumenTotales,
+  textoBorradorRecuperado,
   textoConfirmar,
   textoEmitida
 } from '../assets/js/adaptadores/entrada/vista-factura.js';
@@ -131,5 +132,17 @@ describe('avisosFactura', () => {
 
   it('escapa el texto, que puede traer el nombre de un producto', () => {
     expect(avisosFactura(['Solo hay 1 de <b>X</b> en existencia.'])).toContain('&lt;b&gt;');
+  });
+});
+
+describe('textoBorradorRecuperado (RN-44)', () => {
+  it('sin productos quitados, solo avisa que se recupero', () => {
+    expect(textoBorradorRecuperado([])).toBe('Recuperamos la factura que estabas llenando.');
+  });
+
+  it('nombra lo que se quito porque ya no hay', () => {
+    expect(textoBorradorRecuperado(['Latitude 7420', 'Mouse M90', 'Kumara'])).toBe(
+      'Recuperamos la factura que estabas llenando. Se quitó Latitude 7420, Mouse M90 y Kumara porque ya no hay en existencia.'
+    );
   });
 });
