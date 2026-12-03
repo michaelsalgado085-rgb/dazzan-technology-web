@@ -40,3 +40,16 @@ describe('borrador en IndexedDB: persistencia y errores', () => {
     expect(await almacen.leer()).toBeNull();
   });
 });
+
+describe('borrador de la factura en el navegador (RN-44)', () => {
+  it('el de la factura y el del producto no se pisan', async () => {
+    const fabrica = new IDBFactory();
+    const producto = crearBorradorNavegador(fabrica);
+    const factura = crearBorradorNavegador(fabrica, 'factura');
+    await producto.guardar({ de: 'producto' });
+    await factura.guardar({ de: 'factura' });
+    await factura.borrar();
+    expect(await producto.leer()).toEqual({ de: 'producto' });
+    expect(await factura.leer()).toBeNull();
+  });
+});

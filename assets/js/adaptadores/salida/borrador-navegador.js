@@ -44,14 +44,19 @@ async function sinFallar(fabrica, modo, accion) {
   }
 }
 
-export function crearBorradorNavegador(fabrica = globalThis.indexedDB) {
+/**
+ * @param {IDBFactory} fabrica
+ * @param {string} clave que borrador: el del producto (por defecto) o el de
+ *   la factura (RN-44). Cada formulario guarda el suyo sin pisar el otro.
+ */
+export function crearBorradorNavegador(fabrica = globalThis.indexedDB, clave = CLAVE) {
   return {
-    leer: () => sinFallar(fabrica, 'readonly', (almacen) => almacen.get(CLAVE)),
+    leer: () => sinFallar(fabrica, 'readonly', (almacen) => almacen.get(clave)),
     guardar: async (borrador) => {
-      await sinFallar(fabrica, 'readwrite', (almacen) => almacen.put(borrador, CLAVE));
+      await sinFallar(fabrica, 'readwrite', (almacen) => almacen.put(borrador, clave));
     },
     borrar: async () => {
-      await sinFallar(fabrica, 'readwrite', (almacen) => almacen.delete(CLAVE));
+      await sinFallar(fabrica, 'readwrite', (almacen) => almacen.delete(clave));
     }
   };
 }
