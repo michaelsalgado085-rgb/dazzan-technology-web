@@ -113,6 +113,7 @@ describe('mensajes al emitir', () => {
   it('las reglas y la sesion traen su mensaje; lo demas se explica igual', () => {
     expect(mensajeDeError({ codigo: 'regla', message: 'No hay existencias' })).toBe('No hay existencias');
     expect(mensajeDeError({ codigo: 'sesion', message: 'Sin permiso' })).toBe('Sin permiso');
+    expect(mensajeDeError({ codigo: 'duplicada', message: 'Ya se emitió' })).toBe('Ya se emitió');
     expect(mensajeDeError(new Error('fetch failed'))).toContain('Revisa tu internet');
   });
 });

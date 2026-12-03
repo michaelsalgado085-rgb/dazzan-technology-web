@@ -88,6 +88,16 @@ describe('repositorio de facturas en Supabase', () => {
   });
 });
 
+describe('facturaADatos: clave de idempotencia (RN-43)', () => {
+  it('la clave de la factura viaja como clave_idempotencia (RN-43)', () => {
+    expect(facturaADatos({ ...FACTURA, clave: 'c-1' }).clave_idempotencia).toBe('c-1');
+  });
+
+  it('sin clave no manda el campo', () => {
+    expect(facturaADatos(FACTURA)).not.toHaveProperty('clave_idempotencia');
+  });
+});
+
 describe('repositorio de facturas en Supabase: errores', () => {
   const emitirCon = (status, cuerpo) => {
     const json = async () => cuerpo;
@@ -186,5 +196,25 @@ describe('repositorio de facturas en Supabase: obtener', () => {
   it('sin permiso para leer es error de sesion', async () => {
     const { obtener } = obtenerFalso({ ok: false, status: 401, json: async () => ({}) });
     await expect(crearFacturasSupabase('t', obtener, CONEXION).obtener('f1')).rejects.toMatchObject({ codigo: 'sesion' });
+  });
+});
+
+describe('repositorio de facturas en Supabase: factura repetida (RN-43)', () => {
+  const emitirCon = (status, cuerpo) => {
+    const json = async () => cuerpo;
+    return crearFacturasSupabase('t', obtenerFalso({ ok: false, status, json }).obtener, CONEXION).emitir(FACTURA);
+  };
+
+  it('la misma clave con otros datos (409) dice que factura ya existe', async () => {
+    await expect(emitirCon(409, { code: '23505', details: '12' })).rejects.toMatchObject({
+      codigo: 'duplicada',
+      message: 'Esta factura ya se emitió como la #00012 con otros datos. Revísala en Facturas emitidas; si es otra venta, recarga la página para empezar una nueva.'
+    });
+  });
+
+  it('un 409 sin numero igual avisa, sin inventar el numero', async () => {
+    const error = await emitirCon(409, { code: '23505' }).catch((fallo) => fallo);
+    expect(error.codigo).toBe('duplicada');
+    expect(error.message).toMatch(/^Esta factura ya se emitió con otros datos\./);
   });
 });
