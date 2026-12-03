@@ -1,5 +1,5 @@
 {
-  "generado_at": "2026-12-01T06:23:36Z",
+  "generado_at": "2026-12-03T07:49:55Z",
   "motor": "postgres",
   "tablas": [
     {
@@ -311,11 +311,22 @@
           "nombre": "emisor",
           "tipo": "jsonb",
           "nulo": true
+        },
+        {
+          "nombre": "clave_idempotencia",
+          "tipo": "uuid",
+          "nulo": true
+        },
+        {
+          "nombre": "huella_datos",
+          "tipo": "text",
+          "nulo": true
         }
       ],
       "indices": [
         "facturas_numero_key",
         "facturas_pkey",
+        "idx_facturas_clave_idempotencia",
         "idx_facturas_emitida_en"
       ],
       "relaciones": [
