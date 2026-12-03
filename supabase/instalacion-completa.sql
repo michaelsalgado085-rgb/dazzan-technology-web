@@ -1,0 +1,705 @@
+-- Instalacion completa de la base de Dazzan Technology.
+-- ARCHIVO GENERADO por scripts/armar-instalacion.js: no editarlo a mano.
+-- Cada migracion es idempotente, asi que este archivo se puede correr en una
+-- base vacia o en una que ya tenga parte del esquema, y las veces que haga
+-- falta. Despues: supabase/semillas/administrador.sql.
+
+-- ===== 001_tablas.sql =====
+-- 001: tablas del inventario y la facturacion.
+-- Las reglas del negocio que la base puede hacer cumplir van como
+-- restricciones: asi valen igual para el panel, para la API y para un error
+-- humano en el editor SQL.
+-- Idempotente: se puede correr mas de una vez sin error ni efecto doble.
+
+create table if not exists public.categorias (
+  id text primary key,
+  nombre text not null,
+  orden smallint not null unique
+);
+
+create table if not exists public.productos (
+  id uuid primary key default gen_random_uuid(),
+  categoria_id text not null references public.categorias (id),
+  nombre text not null check (length(trim(nombre)) > 0),
+  marca text not null check (length(trim(marca)) > 0),
+  -- RN-01
+  condicion text not null check (condicion in ('usado', 'nuevo')),
+  descripcion text not null default '',
+  especificaciones jsonb not null default '{}'
+    check (jsonb_typeof(especificaciones) = 'object'),
+  -- RN-07 y RN-08: lempiras, con ISV ya incluido
+  precio numeric(12, 2) not null check (precio >= 0),
+  precio_anterior numeric(12, 2)
+    check (precio_anterior is null or precio_anterior > precio),
+  -- RN-06: existencias por modelo, nunca negativas
+  stock integer not null default 0 check (stock >= 0),
+  imagen text,
+  creado_en timestamptz not null default now()
+);
+
+create index if not exists idx_productos_categoria on public.productos (categoria_id);
+-- El catalogo publico solo consulta lo que tiene existencias (RN-17).
+create index if not exists idx_productos_disponibles on public.productos (nombre) where stock > 0;
+
+-- Una sola fila (id = 1): los datos del negocio que salen en la factura.
+create table if not exists public.configuracion (
+  id smallint primary key default 1 check (id = 1),
+  razon_social text not null,
+  nombre_comercial text not null,
+  rtn text,
+  direccion text not null,
+  telefono text not null,
+  instagram text,
+  proxima_factura integer not null default 1 check (proxima_factura > 0),
+  -- RN-16: se imprimen vacios mientras el contador no indique otra cosa
+  cai text,
+  rango_autorizado text,
+  fecha_limite_emision date
+);
+
+create table if not exists public.perfiles (
+  id uuid primary key references auth.users (id) on delete cascade,
+  nombre text not null,
+  rol text not null default 'administrador' check (rol in ('administrador')),
+  creado_en timestamptz not null default now()
+);
+
+create table if not exists public.facturas (
+  id uuid primary key default gen_random_uuid(),
+  -- RN-10: correlativo unico; una anulada conserva su numero
+  numero integer not null unique check (numero > 0),
+  emitida_en timestamptz not null default now(),
+  emitida_por uuid not null references public.perfiles (id),
+  -- RN-11: nombre obligatorio, RTN o identidad opcional
+  cliente_nombre text not null check (length(trim(cliente_nombre)) > 0),
+  cliente_identificacion text,
+  subtotal numeric(12, 2) not null check (subtotal >= 0),
+  descuento_adicional numeric(12, 2) not null default 0 check (descuento_adicional >= 0),
+  -- RN-08 y RN-13: sin ISV, puede ser cero, nunca negativo
+  total numeric(12, 2) not null
+    check (total >= 0 and total = subtotal - descuento_adicional),
+  anulada boolean not null default false,
+  anulada_en timestamptz,
+  check (anulada = (anulada_en is not null))
+);
+
+create index if not exists idx_facturas_emitida_en on public.facturas (emitida_en desc);
+
+create table if not exists public.factura_lineas (
+  id uuid primary key default gen_random_uuid(),
+  factura_id uuid not null references public.facturas (id),
+  producto_id uuid not null references public.productos (id),
+  cantidad integer not null check (cantidad > 0),
+  -- Copia del producto al momento de vender: si mañana cambia el precio, la
+  -- factura reimpresa sigue diciendo lo que se cobro.
+  descripcion text not null,
+  marca text not null,
+  precio_unitario numeric(12, 2) not null check (precio_unitario >= 0),
+  -- RN-12
+  numero_serie text,
+  -- RN-13: puede llegar al 100% del importe, nunca pasarlo
+  descuento numeric(12, 2) not null default 0
+    check (descuento >= 0 and descuento <= precio_unitario * cantidad),
+  importe numeric(12, 2) generated always as (precio_unitario * cantidad - descuento) stored
+);
+
+create index if not exists idx_factura_lineas_factura on public.factura_lineas (factura_id);
+create index if not exists idx_factura_lineas_producto on public.factura_lineas (producto_id);
+
+-- RN-20: una factura se puede pagar con varios metodos, cada uno con su monto.
+create table if not exists public.factura_pagos (
+  id uuid primary key default gen_random_uuid(),
+  factura_id uuid not null references public.facturas (id),
+  -- RN-14
+  metodo text not null
+    check (metodo in ('efectivo', 'tarjeta', 'transferencia', 'financiamiento')),
+  monto numeric(12, 2) not null check (monto > 0),
+  -- RN-23: un metodo no se repite en la misma factura
+  unique (factura_id, metodo)
+);
+
+-- ===== 002_seguridad.sql =====
+-- 002: quien puede ver y tocar cada tabla.
+-- Las tablas no se exponen solas (se desactivo al crear el proyecto): cada
+-- permiso se da aqui a proposito, y RLS filtra fila por fila encima de eso.
+-- Idempotente: se puede correr mas de una vez sin error ni efecto doble.
+
+create or replace function public.es_administrador()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1 from public.perfiles
+    where id = (select auth.uid()) and rol = 'administrador'
+  );
+$$;
+
+alter table public.categorias enable row level security;
+alter table public.productos enable row level security;
+alter table public.configuracion enable row level security;
+alter table public.perfiles enable row level security;
+alter table public.facturas enable row level security;
+alter table public.factura_lineas enable row level security;
+alter table public.factura_pagos enable row level security;
+
+grant usage on schema public to anon, authenticated;
+
+grant select on public.categorias to anon, authenticated;
+drop policy if exists categorias_lectura_publica on public.categorias;
+create policy categorias_lectura_publica on public.categorias
+  for select to anon, authenticated using (true);
+
+-- RN-17: el publico ve solo lo que tiene existencias; el administrador ve
+-- tambien lo agotado, como historial. Nadie borra productos (ADR-002).
+grant select on public.productos to anon, authenticated;
+grant insert, update on public.productos to authenticated;
+drop policy if exists productos_lectura_publica on public.productos;
+create policy productos_lectura_publica on public.productos
+  for select to anon, authenticated using (stock > 0);
+drop policy if exists productos_lectura_administrador on public.productos;
+create policy productos_lectura_administrador on public.productos
+  for select to authenticated using ((select public.es_administrador()));
+drop policy if exists productos_alta_administrador on public.productos;
+create policy productos_alta_administrador on public.productos
+  for insert to authenticated with check ((select public.es_administrador()));
+drop policy if exists productos_edicion_administrador on public.productos;
+create policy productos_edicion_administrador on public.productos
+  for update to authenticated
+  using ((select public.es_administrador()))
+  with check ((select public.es_administrador()));
+
+grant select, update on public.configuracion to authenticated;
+drop policy if exists configuracion_lectura_administrador on public.configuracion;
+create policy configuracion_lectura_administrador on public.configuracion
+  for select to authenticated using ((select public.es_administrador()));
+drop policy if exists configuracion_edicion_administrador on public.configuracion;
+create policy configuracion_edicion_administrador on public.configuracion
+  for update to authenticated
+  using ((select public.es_administrador()))
+  with check ((select public.es_administrador()));
+
+grant select on public.perfiles to authenticated;
+drop policy if exists perfiles_lectura_propia on public.perfiles;
+create policy perfiles_lectura_propia on public.perfiles
+  for select to authenticated using (id = (select auth.uid()));
+
+-- Las facturas solo se leen por la API. Se crean y se anulan unicamente con
+-- las funciones de 003, que garantizan correlativo y existencias.
+grant select on public.facturas, public.factura_lineas, public.factura_pagos to authenticated;
+drop policy if exists facturas_lectura_administrador on public.facturas;
+create policy facturas_lectura_administrador on public.facturas
+  for select to authenticated using ((select public.es_administrador()));
+drop policy if exists factura_lineas_lectura_administrador on public.factura_lineas;
+create policy factura_lineas_lectura_administrador on public.factura_lineas
+  for select to authenticated using ((select public.es_administrador()));
+drop policy if exists factura_pagos_lectura_administrador on public.factura_pagos;
+create policy factura_pagos_lectura_administrador on public.factura_pagos
+  for select to authenticated using ((select public.es_administrador()));
+
+-- ===== 003_facturacion.sql =====
+-- 003: emitir y anular facturas.
+-- Cada operacion corre completa o no corre: si falla una linea, no queda
+-- factura a medias, no se gasta el numero y no se descuentan existencias.
+-- Sus funciones las reemplaza la 007: correr siempre todas las migraciones
+-- en orden (supabase/instalacion-completa.sql), nunca esta sola.
+-- Idempotente: se puede correr mas de una vez sin error ni efecto doble.
+
+create or replace function public.emitir_factura(datos jsonb)
+returns public.facturas
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  numero_asignado integer;
+  factura public.facturas;
+  linea jsonb;
+  producto public.productos;
+  suma_importes numeric(12, 2) := 0;
+  suma_pagos numeric(12, 2);
+begin
+  if not public.es_administrador() then
+    raise exception 'Solo el administrador puede facturar' using errcode = '42501';
+  end if;
+  -- RN-19
+  if jsonb_typeof(datos -> 'lineas') <> 'array' or jsonb_array_length(datos -> 'lineas') = 0 then
+    raise exception 'La factura necesita al menos un producto' using errcode = '23514';
+  end if;
+
+  -- Bloquear la fila evita que dos personas facturando a la vez reciban el
+  -- mismo numero (RN-10).
+  select proxima_factura into numero_asignado
+  from public.configuracion where id = 1 for update;
+  update public.configuracion set proxima_factura = numero_asignado + 1 where id = 1;
+
+  insert into public.facturas (
+    numero, emitida_por, cliente_nombre, cliente_identificacion,
+    subtotal, descuento_adicional, total
+  ) values (
+    numero_asignado, auth.uid(), datos ->> 'cliente_nombre',
+    nullif(trim(datos ->> 'cliente_identificacion'), ''),
+    0, 0, 0
+  ) returning * into factura;
+
+  for linea in select * from jsonb_array_elements(datos -> 'lineas') loop
+    -- El precio sale de la base, nunca del navegador.
+    select * into producto from public.productos
+    where id = (linea ->> 'producto_id')::uuid for update;
+    if producto.id is null then
+      raise exception 'El producto no existe' using errcode = '23503';
+    end if;
+    if producto.stock < (linea ->> 'cantidad')::integer then
+      raise exception 'No hay existencias suficientes de %', producto.nombre
+        using errcode = '23514';
+    end if;
+
+    insert into public.factura_lineas (
+      factura_id, producto_id, cantidad, descripcion, marca,
+      precio_unitario, numero_serie, descuento
+    ) values (
+      factura.id, producto.id, (linea ->> 'cantidad')::integer, producto.nombre,
+      producto.marca, producto.precio, nullif(trim(linea ->> 'numero_serie'), ''),
+      coalesce((linea ->> 'descuento')::numeric, 0)
+    );
+    -- RF-27
+    update public.productos
+    set stock = stock - (linea ->> 'cantidad')::integer
+    where id = producto.id;
+  end loop;
+
+  select sum(importe) into suma_importes
+  from public.factura_lineas where factura_id = factura.id;
+
+  -- RN-08 y RN-13: suma de importes menos el descuento adicional, sin ISV.
+  update public.facturas
+  set subtotal = suma_importes,
+      descuento_adicional = coalesce((datos ->> 'descuento_adicional')::numeric, 0),
+      total = suma_importes - coalesce((datos ->> 'descuento_adicional')::numeric, 0)
+  where id = factura.id
+  returning * into factura;
+
+  insert into public.factura_pagos (factura_id, metodo, monto)
+  select factura.id, pago ->> 'metodo', (pago ->> 'monto')::numeric
+  from jsonb_array_elements(coalesce(datos -> 'pagos', '[]'::jsonb)) as pago;
+
+  -- RN-21 y RN-22: lo pagado es exactamente el total. Con total cero no hay
+  -- pagos, porque cada monto es mayor que cero.
+  select coalesce(sum(monto), 0) into suma_pagos
+  from public.factura_pagos where factura_id = factura.id;
+  if suma_pagos <> factura.total then
+    raise exception 'Los pagos suman % y el total es %', suma_pagos, factura.total
+      using errcode = '23514';
+  end if;
+
+  return factura;
+end;
+$$;
+
+-- RN-18: anular no devuelve el equipo al inventario.
+create or replace function public.anular_factura(factura_id uuid)
+returns public.facturas
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  factura public.facturas;
+begin
+  if not public.es_administrador() then
+    raise exception 'Solo el administrador puede anular' using errcode = '42501';
+  end if;
+  update public.facturas
+  set anulada = true, anulada_en = now()
+  where id = factura_id and not anulada
+  returning * into factura;
+  if factura.id is null then
+    raise exception 'La factura no existe o ya estaba anulada' using errcode = 'P0002';
+  end if;
+  return factura;
+end;
+$$;
+
+-- RF-30 permite cambiar el numero de la proxima factura, pero RN-10 prohibe
+-- reutilizar uno: nunca puede quedar en un numero ya emitido.
+create or replace function public.impedir_reutilizar_numero()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if new.proxima_factura <= (select coalesce(max(numero), 0) from public.facturas) then
+    raise exception 'El numero % ya fue usado en una factura', new.proxima_factura
+      using errcode = '23514';
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists configuracion_sin_numeros_repetidos on public.configuracion;
+create trigger configuracion_sin_numeros_repetidos
+  before update of proxima_factura on public.configuracion
+  for each row execute function public.impedir_reutilizar_numero();
+
+revoke execute on function public.emitir_factura(jsonb) from public, anon;
+revoke execute on function public.anular_factura(uuid) from public, anon;
+grant execute on function public.emitir_factura(jsonb) to authenticated;
+grant execute on function public.anular_factura(uuid) to authenticated;
+
+-- ===== 004_datos_iniciales.sql =====
+-- 004: datos que el sistema necesita para arrancar.
+-- El inventario no va aqui: lo carga Julio desde el panel (RF-23).
+-- Semillas: categorias y datos del negocio. El administrador va aparte, en
+-- supabase/semillas/administrador.sql, porque su correo no va al repositorio.
+-- Idempotente: se puede correr mas de una vez sin error ni efecto doble.
+
+insert into public.categorias (id, nombre, orden) values
+  ('laptops', 'Laptops', 1),
+  ('escritorio', 'Computadoras de escritorio', 2),
+  ('teclados', 'Teclados', 3),
+  ('mouse', 'Mouse', 4),
+  ('auriculares', 'Auriculares', 5)
+-- Si ya estan, no se tocan: Julio pudo haberlas cambiado.
+on conflict (id) do nothing;
+
+-- Datos de la plantilla de factura del negocio. El numero de la proxima
+-- factura arranca en 1: Julio escribe el suyo desde el panel y desde ahi el
+-- sistema sigue solo (RF-30, DT-10).
+-- Una sola fila (id = 1): si ya existe, se respeta lo que Julio guardo en el
+-- panel. "where not exists" y no "on conflict": Postgres revisa las
+-- restricciones de la fila antes de ver el conflicto, y la 009 ya no acepta
+-- el Instagram sin https. Las migraciones 008 y 009 completan lo que falta.
+insert into public.configuracion (
+  razon_social, nombre_comercial, rtn, direccion, telefono, instagram
+)
+select
+  'DAZZAN S. de R.L.',
+  'Dazzan Technology',
+  '05019024076200',
+  'Barrio Guadalupe, 19 calle, a media cuadra de Av. Junior, local A, San Pedro Sula',
+  '+504 3180-7243',
+  'dazzantech'
+where not exists (select 1 from public.configuracion where id = 1);
+
+-- ===== 005_eliminar_productos.sql =====
+-- 005: eliminar productos que nunca se vendieron (RN-32, ADR-002 revisada).
+-- Un producto vendido no se puede borrar: factura_lineas lo referencia y la
+-- llave foranea lo impide con el error 23503. El historial de ventas queda a
+-- salvo sin escribir una regla aparte.
+-- Idempotente: se puede correr mas de una vez sin error ni efecto doble.
+
+grant delete on public.productos to authenticated;
+
+drop policy if exists productos_borrado_administrador on public.productos;
+create policy productos_borrado_administrador on public.productos
+  for delete to authenticated using ((select public.es_administrador()));
+
+-- ===== 006_fotos_productos.sql =====
+-- 006: fotos de los productos (RF-33, RN-33).
+-- Las fotos viven en Supabase Storage; la tabla guarda solo sus rutas, en
+-- orden. La primera es la portada.
+-- Idempotente: se puede correr mas de una vez sin error ni efecto doble.
+
+-- La columna imagen nunca se uso: la reemplaza la lista de fotos.
+alter table public.productos drop column if exists imagen;
+
+-- RN-33: hasta 6 fotos. El limite tambien esta en el dominio; aqui queda
+-- como respaldo ante una llamada directa a la API.
+alter table public.productos
+  add column if not exists fotos text[] not null default '{}' check (cardinality(fotos) <= 6);
+
+-- Publico para leer: las fotos se ven en la tienda sin sesion. Solo JPEG y
+-- hasta 1 MB, porque el panel las achica antes de subirlas.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('productos', 'productos', true, 1048576, array['image/jpeg'])
+on conflict (id) do nothing;
+
+-- Solo el administrador sube y borra. Storage pide permiso de lectura para
+-- poder borrar, por eso tambien hay una politica de select.
+drop policy if exists fotos_productos_lectura_administrador on storage.objects;
+create policy fotos_productos_lectura_administrador on storage.objects
+  for select to authenticated
+  using (bucket_id = 'productos' and (select public.es_administrador()));
+drop policy if exists fotos_productos_alta_administrador on storage.objects;
+create policy fotos_productos_alta_administrador on storage.objects
+  for insert to authenticated
+  with check (bucket_id = 'productos' and (select public.es_administrador()));
+drop policy if exists fotos_productos_borrado_administrador on storage.objects;
+create policy fotos_productos_borrado_administrador on storage.objects
+  for delete to authenticated
+  using (bucket_id = 'productos' and (select public.es_administrador()));
+
+-- ===== 007_detalle_factura.sql =====
+-- 007: la linea de la factura guarda tambien las especificaciones del
+-- producto, como en la plantilla del negocio: "Descripción" lleva el detalle
+-- (procesador, memoria, disco) y "Marca/Modelo" la marca y el nombre.
+-- Es una copia al momento de vender, igual que el precio: si mañana se
+-- corrige la ficha del producto, la factura reimpresa no cambia.
+-- Idempotente: se puede correr mas de una vez sin error ni efecto doble.
+
+alter table public.factura_lineas
+  add column if not exists detalle text not null default '';
+
+-- Los valores de las especificaciones separados por " · ". jsonb ordena las
+-- claves por su cuenta: el orden es estable, aunque no el de la ficha.
+create or replace function public.detalle_de_especificaciones(especificaciones jsonb)
+returns text
+language sql
+immutable
+set search_path = ''
+as $$
+  select coalesce(string_agg(valor, ' · '), '')
+  from jsonb_each_text(coalesce(especificaciones, '{}'::jsonb)) as par(clave, valor)
+  where trim(valor) <> '';
+$$;
+
+create or replace function public.emitir_factura(datos jsonb)
+returns public.facturas
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  numero_asignado integer;
+  factura public.facturas;
+  linea jsonb;
+  producto public.productos;
+  suma_importes numeric(12, 2) := 0;
+  suma_pagos numeric(12, 2);
+begin
+  if not public.es_administrador() then
+    raise exception 'Solo el administrador puede facturar' using errcode = '42501';
+  end if;
+  -- RN-19
+  if jsonb_typeof(datos -> 'lineas') <> 'array' or jsonb_array_length(datos -> 'lineas') = 0 then
+    raise exception 'La factura necesita al menos un producto' using errcode = '23514';
+  end if;
+
+  -- Bloquear la fila evita que dos personas facturando a la vez reciban el
+  -- mismo numero (RN-10).
+  select proxima_factura into numero_asignado
+  from public.configuracion where id = 1 for update;
+  update public.configuracion set proxima_factura = numero_asignado + 1 where id = 1;
+
+  insert into public.facturas (
+    numero, emitida_por, cliente_nombre, cliente_identificacion,
+    subtotal, descuento_adicional, total
+  ) values (
+    numero_asignado, auth.uid(), datos ->> 'cliente_nombre',
+    nullif(trim(datos ->> 'cliente_identificacion'), ''),
+    0, 0, 0
+  ) returning * into factura;
+
+  for linea in select * from jsonb_array_elements(datos -> 'lineas') loop
+    -- El precio sale de la base, nunca del navegador.
+    select * into producto from public.productos
+    where id = (linea ->> 'producto_id')::uuid for update;
+    if producto.id is null then
+      raise exception 'El producto no existe' using errcode = '23503';
+    end if;
+    if producto.stock < (linea ->> 'cantidad')::integer then
+      raise exception 'No hay existencias suficientes de %', producto.nombre
+        using errcode = '23514';
+    end if;
+
+    insert into public.factura_lineas (
+      factura_id, producto_id, cantidad, descripcion, marca, detalle,
+      precio_unitario, numero_serie, descuento
+    ) values (
+      factura.id, producto.id, (linea ->> 'cantidad')::integer, producto.nombre,
+      producto.marca, public.detalle_de_especificaciones(producto.especificaciones),
+      producto.precio, nullif(trim(linea ->> 'numero_serie'), ''),
+      coalesce((linea ->> 'descuento')::numeric, 0)
+    );
+    -- RF-27
+    update public.productos
+    set stock = stock - (linea ->> 'cantidad')::integer
+    where id = producto.id;
+  end loop;
+
+  select sum(importe) into suma_importes
+  from public.factura_lineas where factura_id = factura.id;
+
+  -- RN-08 y RN-13: suma de importes menos el descuento adicional, sin ISV.
+  update public.facturas
+  set subtotal = suma_importes,
+      descuento_adicional = coalesce((datos ->> 'descuento_adicional')::numeric, 0),
+      total = suma_importes - coalesce((datos ->> 'descuento_adicional')::numeric, 0)
+  where id = factura.id
+  returning * into factura;
+
+  insert into public.factura_pagos (factura_id, metodo, monto)
+  select factura.id, pago ->> 'metodo', (pago ->> 'monto')::numeric
+  from jsonb_array_elements(coalesce(datos -> 'pagos', '[]'::jsonb)) as pago;
+
+  -- RN-21 y RN-22: lo pagado es exactamente el total. Con total cero no hay
+  -- pagos, porque cada monto es mayor que cero.
+  select coalesce(sum(monto), 0) into suma_pagos
+  from public.factura_pagos where factura_id = factura.id;
+  if suma_pagos <> factura.total then
+    raise exception 'Los pagos suman % y el total es %', suma_pagos, factura.total
+      using errcode = '23514';
+  end if;
+
+  return factura;
+end;
+$$;
+
+-- ===== 008_correo_negocio.sql =====
+-- 008: el correo del negocio, que va al pie de la factura impresa en lugar
+-- del Instagram, y la razon social escrita como la usa el negocio (pedido
+-- del cliente el 29 de noviembre de 2026).
+-- Idempotente: se puede correr mas de una vez sin error ni efecto doble.
+-- Los update solo tocan el valor anterior: si despues se cambia desde el
+-- panel (RF-30), volver a correr esta migracion no lo pisa.
+
+alter table public.configuracion
+  add column if not exists correo text;
+
+update public.configuracion
+set correo = 'dazzantech@gmail.com'
+where id = 1 and correo is null;
+
+update public.configuracion
+set razon_social = 'DAZZAN, S. DE R.L.'
+where id = 1 and razon_social = 'DAZZAN S. de R.L.';
+
+-- ===== 009_contacto_tienda.sql =====
+-- 009: el contacto de la tienda se edita desde el panel (RF-37, RN-41,
+-- ADR-004). La tienda lo lee con contacto_publico(); el visitante no puede
+-- leer la tabla configuracion.
+-- Idempotente: se puede correr mas de una vez sin error ni efecto doble. Los
+-- update solo llenan lo vacio, asi no pisan lo que Julio cambie en el panel.
+
+alter table public.configuracion
+  add column if not exists whatsapp text,
+  add column if not exists enlace_mapa text,
+  add column if not exists tiktok text,
+  add column if not exists facebook text;
+
+update public.configuracion set whatsapp = '31807243'
+where id = 1 and whatsapp is null;
+update public.configuracion set enlace_mapa = 'https://maps.app.goo.gl/gRzq7hwMTLadv3uM7'
+where id = 1 and enlace_mapa is null;
+update public.configuracion set tiktok = 'https://www.tiktok.com/@dazzan.technology'
+where id = 1 and tiktok is null;
+update public.configuracion set facebook = 'https://www.facebook.com/p/Dazzan-Tech-100092587683826/'
+where id = 1 and facebook is null;
+
+-- Antes se guardaba solo el usuario ("dazzantech"); RN-41 pide el enlace.
+update public.configuracion
+set instagram = 'https://www.instagram.com/' || ltrim(instagram, '@') || '/'
+where id = 1 and instagram is not null and instagram !~ '^https://';
+
+-- Defensa en la base: aunque alguien llame la API sin pasar por el panel, no
+-- entra un WhatsApp mal escrito ni un enlace "javascript:".
+do $$
+begin
+  if not exists (select 1 from pg_constraint where conname = 'configuracion_whatsapp_formato') then
+    alter table public.configuracion
+      add constraint configuracion_whatsapp_formato
+      check (whatsapp is null or whatsapp ~ '^[0-9]{8}$');
+  end if;
+  if not exists (select 1 from pg_constraint where conname = 'configuracion_enlaces_https') then
+    alter table public.configuracion
+      add constraint configuracion_enlaces_https
+      check (
+        coalesce(enlace_mapa, 'https://') ~ '^https://'
+        and coalesce(instagram, 'https://') ~ '^https://'
+        and coalesce(tiktok, 'https://') ~ '^https://'
+        and coalesce(facebook, 'https://') ~ '^https://'
+      );
+  end if;
+end;
+$$;
+
+-- security definer: corre con permisos del dueno y devuelve solo estas
+-- columnas. El RTN, la razon social y el numero de factura no salen.
+create or replace function public.contacto_publico()
+returns json
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select json_build_object(
+    'direccion', direccion,
+    'whatsapp', whatsapp,
+    'enlace_mapa', enlace_mapa,
+    'instagram', instagram,
+    'tiktok', tiktok,
+    'facebook', facebook
+  )
+  from public.configuracion
+  where id = 1;
+$$;
+
+revoke all on function public.contacto_publico() from public;
+grant execute on function public.contacto_publico() to anon, authenticated;
+
+-- Por si el proyecto tuviera permisos por defecto: el visitante nunca lee la
+-- tabla directo.
+revoke all on public.configuracion from anon;
+
+-- ===== 010_emisor_en_factura.sql =====
+-- 010: cada factura guarda los datos del emisor con que se emitio (RN-42).
+-- Asi una reimpresion sale igual al original aunque despues cambien el RTN,
+-- la razon social o la direccion en Datos del negocio (RF-30).
+-- Idempotente: se puede correr mas de una vez sin error ni efecto doble.
+
+alter table public.facturas
+  add column if not exists emisor jsonb;
+
+-- Los mismos nombres de columna que configuracion: el panel los traduce con
+-- la misma funcion.
+create or replace function public.copia_del_emisor()
+returns jsonb
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select jsonb_build_object(
+    'razon_social', razon_social,
+    'nombre_comercial', nombre_comercial,
+    'rtn', rtn,
+    'direccion', direccion,
+    'telefono', telefono,
+    'instagram', instagram,
+    'correo', correo
+  )
+  from public.configuracion
+  where id = 1;
+$$;
+
+-- Un disparador y no un cambio en emitir_factura: la funcion de facturar no
+-- se toca y ninguna forma de crear una factura se puede saltar la copia.
+create or replace function public.guardar_emisor_en_factura()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  new.emisor := public.copia_del_emisor();
+  return new;
+end;
+$$;
+
+drop trigger if exists facturas_guardan_emisor on public.facturas;
+create trigger facturas_guardan_emisor
+  before insert on public.facturas
+  for each row execute function public.guardar_emisor_en_factura();
+
+-- Las facturas emitidas antes de esta migracion se llenan con los datos de
+-- hoy: son los unicos que hay y no han cambiado desde entonces. Solo las
+-- vacias, para no pisar copias ya guardadas si se vuelve a correr.
+update public.facturas
+set emisor = public.copia_del_emisor()
+where emisor is null;
+
+-- Nadie las llama por la API: solo el disparador y esta migracion.
+revoke all on function public.copia_del_emisor() from public, anon, authenticated;
+revoke all on function public.guardar_emisor_en_factura() from public, anon, authenticated;
