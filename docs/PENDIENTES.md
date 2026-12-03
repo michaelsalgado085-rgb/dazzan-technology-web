@@ -140,6 +140,7 @@ la inversión. Verificar el arreglo en el teléfono, no solo en la computadora.
 | Catálogo público leyendo Supabase | Hecho el 23 de noviembre. El service worker guarda la lectura pública para que la tienda funcione sin internet |
 | Tarea programada que consulta `/api/health` para vigilar el sitio y evitar la pausa por inactividad | Pendiente |
 | `docs/db-export.json` generado con `supabase/scripts/exportar-esquema.sql` desde la base real | Hecho el 1 de diciembre; volver a generarlo si cambia el esquema |
+| Migraciones 001 a 010 idempotentes, `instalacion-completa.sql` y semilla del administrador (módulo 7) | Hecho el 3 de diciembre; CI instala la base dos veces desde cero |
 | Respaldo de los datos | Pendiente |
 | Manifest y service worker | Hecho; caché `dazzan-v2` |
 | SonarCloud | Pendiente |
