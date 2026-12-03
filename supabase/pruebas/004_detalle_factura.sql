@@ -1,7 +1,12 @@
 -- Pruebas de la migracion 007: el detalle de especificaciones en la linea.
 
--- Correr la migracion otra vez no debe fallar ni cambiar nada (idempotente).
+-- Correr la migracion otra vez no debe fallar (idempotente). Dentro de una
+-- transaccion que se deshace: la 011 reemplaza emitir_factura, y volver a la
+-- version de la 007 romperia las pruebas que siguen. Por lo mismo, en
+-- Supabase se corren siempre todas las migraciones en orden.
+begin;
 \ir ../migraciones/007_detalle_factura.sql
+rollback;
 
 select pg_temp.afirmar(
   public.detalle_de_especificaciones('{"CPU": "Intel Core i7", "RAM": "16 GB"}') = 'Intel Core i7 · 16 GB',
