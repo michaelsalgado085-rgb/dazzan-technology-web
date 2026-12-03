@@ -1,8 +1,11 @@
 -- 003: emitir y anular facturas.
 -- Cada operacion corre completa o no corre: si falla una linea, no queda
 -- factura a medias, no se gasta el numero y no se descuentan existencias.
+-- Sus funciones las reemplaza la 007: correr siempre todas las migraciones
+-- en orden (supabase/instalacion-completa.sql), nunca esta sola.
+-- Idempotente: se puede correr mas de una vez sin error ni efecto doble.
 
-create function public.emitir_factura(datos jsonb)
+create or replace function public.emitir_factura(datos jsonb)
 returns public.facturas
 language plpgsql
 security definer
@@ -94,7 +97,7 @@ end;
 $$;
 
 -- RN-18: anular no devuelve el equipo al inventario.
-create function public.anular_factura(factura_id uuid)
+create or replace function public.anular_factura(factura_id uuid)
 returns public.facturas
 language plpgsql
 security definer
@@ -119,7 +122,7 @@ $$;
 
 -- RF-30 permite cambiar el numero de la proxima factura, pero RN-10 prohibe
 -- reutilizar uno: nunca puede quedar en un numero ya emitido.
-create function public.impedir_reutilizar_numero()
+create or replace function public.impedir_reutilizar_numero()
 returns trigger
 language plpgsql
 set search_path = ''
@@ -133,6 +136,7 @@ begin
 end;
 $$;
 
+drop trigger if exists configuracion_sin_numeros_repetidos on public.configuracion;
 create trigger configuracion_sin_numeros_repetidos
   before update of proxima_factura on public.configuracion
   for each row execute function public.impedir_reutilizar_numero();
