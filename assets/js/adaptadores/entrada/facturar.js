@@ -1,6 +1,8 @@
 import { crearInventarioSupabase } from '../salida/inventario-supabase.js';
 import { crearFacturasSupabase } from '../salida/facturas-supabase.js';
 import { crearConfiguracionSupabase } from '../salida/configuracion-supabase.js';
+import { crearBorradorNavegador } from '../salida/borrador-navegador.js';
+import { CONFIG } from '../../config.js';
 import { arrancarPaginaPrivada, tokenVigente } from './arranque-panel.js';
 import { iniciarFactura } from './pantalla-factura.js';
 import { conectarImpresion } from './impresion-factura.js';
@@ -25,5 +27,7 @@ arrancarPaginaPrivada(async () => {
     zona: document.querySelector('#factura-emitida'),
     obtenerServicios: serviciosConSesionVigente
   });
-  await iniciarFactura(serviciosConSesionVigente, new URLSearchParams(window.location.search).get('producto'));
+  const idProducto = new URLSearchParams(window.location.search).get('producto');
+  const almacen = crearBorradorNavegador(globalThis.indexedDB, CONFIG.BORRADOR.CLAVE_FACTURA);
+  await iniciarFactura(serviciosConSesionVigente, idProducto, almacen);
 });
