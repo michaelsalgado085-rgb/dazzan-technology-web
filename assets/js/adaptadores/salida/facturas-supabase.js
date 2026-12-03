@@ -1,4 +1,5 @@
 import { CONFIG } from '../../config.js';
+import { formatearNumeroFactura } from '../../dominio/factura.js';
 import { facturaADatos, filaAFactura, filaAFacturaCompleta } from './traductor-facturas-supabase.js';
 
 /**
@@ -17,11 +18,19 @@ async function leerError(respuesta) {
 }
 
 /**
+ * 23505 (409 Conflict): la clave de la factura ya se uso con otros datos
+ * (RN-43); en details viene el numero de la factura que ya existe.
  * 23514 son las reglas de la base (sin existencias, pagos que no cuadran) y
  * P0002 la factura que no existe o ya estaba anulada: su mensaje ya esta
  * escrito para quien factura. 42501 o 401: la sesion no puede facturar.
  */
 function errorDeFactura(status, cuerpo) {
+  if (cuerpo.code === '23505') {
+    const numero = Number(cuerpo.details);
+    const cual = Number.isInteger(numero) && numero > 0 ? ` como la #${formatearNumeroFactura(numero)}` : '';
+    const mensaje = `Esta factura ya se emitió${cual} con otros datos. Revísala en Facturas emitidas; si es otra venta, recarga la página para empezar una nueva.`;
+    return Object.assign(new Error(mensaje), { codigo: 'duplicada' });
+  }
   if (cuerpo.code === '23514' || cuerpo.code === 'P0002') {
     return Object.assign(new Error(cuerpo.message), { codigo: 'regla' });
   }

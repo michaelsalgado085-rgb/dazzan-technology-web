@@ -22,7 +22,9 @@ export function facturaADatos(factura) {
       descuento: linea.descuento ?? 0,
       numero_serie: (linea.numeroSerie ?? '').trim()
     })),
-    pagos: (factura.pagos ?? []).map(({ metodo, monto }) => ({ metodo, monto }))
+    pagos: (factura.pagos ?? []).map(({ metodo, monto }) => ({ metodo, monto })),
+    // RN-43: la misma clave en un reintento devuelve la factura ya emitida.
+    ...(factura.clave ? { clave_idempotencia: factura.clave } : {})
   };
 }
 
