@@ -150,7 +150,7 @@ export function textoEmitida(factura) {
  * factura; cualquier otra falla se explica igual.
  */
 export function mensajeDeError(error) {
-  return ['regla', 'sesion'].includes(error.codigo)
+  return ['regla', 'sesion', 'duplicada'].includes(error.codigo)
     ? error.message
     : 'No se pudo emitir. Revisa tu internet e intenta de nuevo.';
 }

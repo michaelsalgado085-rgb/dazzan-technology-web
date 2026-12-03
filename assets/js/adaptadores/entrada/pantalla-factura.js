@@ -27,7 +27,9 @@ import {
  * guarda todo junto; esta pantalla solo lee lo escrito y lo muestra.
  */
 
-const estado = { inventario: [], lineas: [] };
+// RN-43: una clave por factura. Se repite en cada reintento de la misma
+// factura y cambia solo al empezar otra.
+const estado = { inventario: [], lineas: [], clave: crypto.randomUUID() };
 let el = {};
 let pagos;
 
@@ -47,7 +49,8 @@ function facturaActual() {
     cliente: { nombre: el['cliente-nombre'].value, identificacion: el['cliente-identificacion'].value },
     lineas: estado.lineas,
     descuentoAdicional,
-    pagos: pagos.pagos(total)
+    pagos: pagos.pagos(total),
+    clave: estado.clave
   };
 }
 
@@ -159,6 +162,7 @@ async function emitir(obtenerServicios) {
 
 function nuevaFactura() {
   estado.lineas = [];
+  estado.clave = crypto.randomUUID();
   el['formulario-factura'].reset();
   pagos.limpiar();
   avisar([]);
