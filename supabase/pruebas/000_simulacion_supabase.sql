@@ -17,6 +17,8 @@ create schema if not exists auth;
 grant usage on schema auth to anon, authenticated;
 
 create table if not exists auth.users (id uuid primary key);
+-- La semilla del administrador busca al usuario por su correo.
+alter table auth.users add column if not exists email text;
 
 -- Supabase lee el usuario del token; aqui se lee de una variable de sesion.
 create or replace function auth.uid()

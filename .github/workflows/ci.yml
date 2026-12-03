@@ -65,3 +65,15 @@ jobs:
           for archivo in supabase/migraciones/*.sql; do archivos+=(-f "$archivo"); done
           for archivo in supabase/pruebas/0[0-9][1-9]_*.sql; do archivos+=(-f "$archivo"); done
           psql -X -q -v ON_ERROR_STOP=1 "${archivos[@]}"
+
+      # Modulo 7: quien clona el repo arma la base con un solo archivo. Se
+      # prueba en una base vacia y dos veces seguidas: si una migracion no es
+      # idempotente, la segunda vuelta falla.
+      - name: Instalar la base desde cero dos veces
+        run: |
+          psql -X -q -c 'create database instalacion'
+          for vuelta in 1 2; do
+            psql -X -q -v ON_ERROR_STOP=1 -d instalacion \
+              -f supabase/pruebas/000_simulacion_supabase.sql \
+              -f supabase/instalacion-completa.sql
+          done

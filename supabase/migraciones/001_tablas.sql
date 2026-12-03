@@ -2,14 +2,15 @@
 -- Las reglas del negocio que la base puede hacer cumplir van como
 -- restricciones: asi valen igual para el panel, para la API y para un error
 -- humano en el editor SQL.
+-- Idempotente: se puede correr mas de una vez sin error ni efecto doble.
 
-create table public.categorias (
+create table if not exists public.categorias (
   id text primary key,
   nombre text not null,
   orden smallint not null unique
 );
 
-create table public.productos (
+create table if not exists public.productos (
   id uuid primary key default gen_random_uuid(),
   categoria_id text not null references public.categorias (id),
   nombre text not null check (length(trim(nombre)) > 0),
@@ -29,12 +30,12 @@ create table public.productos (
   creado_en timestamptz not null default now()
 );
 
-create index idx_productos_categoria on public.productos (categoria_id);
+create index if not exists idx_productos_categoria on public.productos (categoria_id);
 -- El catalogo publico solo consulta lo que tiene existencias (RN-17).
-create index idx_productos_disponibles on public.productos (nombre) where stock > 0;
+create index if not exists idx_productos_disponibles on public.productos (nombre) where stock > 0;
 
 -- Una sola fila (id = 1): los datos del negocio que salen en la factura.
-create table public.configuracion (
+create table if not exists public.configuracion (
   id smallint primary key default 1 check (id = 1),
   razon_social text not null,
   nombre_comercial text not null,
@@ -49,14 +50,14 @@ create table public.configuracion (
   fecha_limite_emision date
 );
 
-create table public.perfiles (
+create table if not exists public.perfiles (
   id uuid primary key references auth.users (id) on delete cascade,
   nombre text not null,
   rol text not null default 'administrador' check (rol in ('administrador')),
   creado_en timestamptz not null default now()
 );
 
-create table public.facturas (
+create table if not exists public.facturas (
   id uuid primary key default gen_random_uuid(),
   -- RN-10: correlativo unico; una anulada conserva su numero
   numero integer not null unique check (numero > 0),
@@ -75,9 +76,9 @@ create table public.facturas (
   check (anulada = (anulada_en is not null))
 );
 
-create index idx_facturas_emitida_en on public.facturas (emitida_en desc);
+create index if not exists idx_facturas_emitida_en on public.facturas (emitida_en desc);
 
-create table public.factura_lineas (
+create table if not exists public.factura_lineas (
   id uuid primary key default gen_random_uuid(),
   factura_id uuid not null references public.facturas (id),
   producto_id uuid not null references public.productos (id),
@@ -95,11 +96,11 @@ create table public.factura_lineas (
   importe numeric(12, 2) generated always as (precio_unitario * cantidad - descuento) stored
 );
 
-create index idx_factura_lineas_factura on public.factura_lineas (factura_id);
-create index idx_factura_lineas_producto on public.factura_lineas (producto_id);
+create index if not exists idx_factura_lineas_factura on public.factura_lineas (factura_id);
+create index if not exists idx_factura_lineas_producto on public.factura_lineas (producto_id);
 
 -- RN-20: una factura se puede pagar con varios metodos, cada uno con su monto.
-create table public.factura_pagos (
+create table if not exists public.factura_pagos (
   id uuid primary key default gen_random_uuid(),
   factura_id uuid not null references public.facturas (id),
   -- RN-14

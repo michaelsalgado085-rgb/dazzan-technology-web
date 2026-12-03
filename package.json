@@ -9,7 +9,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "coverage": "vitest run --coverage",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "db:instalacion": "node scripts/armar-instalacion.js"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "^5.1.0",
