@@ -67,7 +67,8 @@ export const CONFIG = Object.freeze({
   // RN-34: hora (0 a 23) en que empieza cada saludo del panel.
   SALUDO: Object.freeze({ INICIO_MANANA: 5, INICIO_TARDE: 12, INICIO_NOCHE: 19 }),
   // RN-35: donde el navegador guarda el borrador del formulario de producto.
-  BORRADOR: Object.freeze({ BASE_DATOS: 'dazzan', ALMACEN: 'borradores', CLAVE: 'producto' }),
+  // RN-35 y RN-44: un borrador por formulario, cada uno con su llave.
+  BORRADOR: Object.freeze({ BASE_DATOS: 'dazzan', ALMACEN: 'borradores', CLAVE: 'producto', CLAVE_FACTURA: 'factura' }),
   // RN-36: al buscar no cuentan estas palabras de relleno ("16 GB de RAM"
   // busca 16gb y ram), y un numero se une a su unidad ("16 GB" = "16gb").
   BUSQUEDA: Object.freeze({
