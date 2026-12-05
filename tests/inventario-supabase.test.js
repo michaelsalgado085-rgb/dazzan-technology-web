@@ -67,6 +67,11 @@ describe('inventario en Supabase', () => {
     const obtener = async () => ({ ok: false, status: 403 });
     await expect(crearInventarioSupabase('token', obtener, CONEXION).todos()).rejects.toThrow('403');
   });
+
+  it('si Supabase contesta que no, el error dice que fue rechazado (no se guardo nada)', async () => {
+    const obtener = async () => ({ ok: false, status: 400 });
+    await expect(crearInventarioSupabase('token', obtener, CONEXION).crear(FILA)).rejects.toMatchObject({ codigo: 'rechazado' });
+  });
 });
 
 describe('inventario en Supabase: eliminar', () => {

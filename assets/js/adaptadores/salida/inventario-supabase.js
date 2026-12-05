@@ -24,8 +24,10 @@ async function pedirProductos({ obtener, conexion, token }, url, opciones = {}) 
   if (respuesta.status === 409) {
     throw Object.assign(new Error('El producto ya se vendio'), { codigo: 'vendido' });
   }
+  // Supabase contesto que no: seguro que no se guardo nada. Distinto de un
+  // corte de red, donde no se sabe si la base alcanzo a guardar.
   if (!respuesta.ok) {
-    throw new Error(`Supabase respondio ${respuesta.status}`);
+    throw Object.assign(new Error(`Supabase respondio ${respuesta.status}`), { codigo: 'rechazado' });
   }
   return (await respuesta.json()).map(filaAProducto);
 }

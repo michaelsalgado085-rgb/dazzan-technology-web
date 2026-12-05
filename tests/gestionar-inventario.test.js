@@ -190,3 +190,66 @@ describe('eliminarProducto: fotos', () => {
     expect(almacenFotos.registro.eliminadas).toEqual([]);
   });
 });
+
+// Aplico M7: si falla una parte, no quedan fotos sueltas en Storage.
+function almacenQueFalla(archivoQueFalla) {
+  const almacen = almacenFalso();
+  const subirBien = almacen.subir;
+  almacen.subir = async (archivo) => (archivo === archivoQueFalla ? Promise.reject(new Error('subida cortada')) : subirBien(archivo));
+  return almacen;
+}
+
+function repositorioQueFalla(error) {
+  const repositorio = repositorioFalso();
+  repositorio.crear = async () => Promise.reject(error);
+  repositorio.actualizar = async () => Promise.reject(error);
+  return repositorio;
+}
+
+const CON_FOTOS = { ...PRODUCTO, fotos: ['https://fotos/vieja.jpg', { archivo: 'a' }, { archivo: 'b' }] };
+
+describe('guardarProducto: compensacion si falla la subida de una foto', () => {
+  it('borra las que si subieron, no toca las viejas y no guarda el producto', async () => {
+    const almacenFotos = almacenQueFalla('b');
+    const repositorio = repositorioFalso();
+    await expect(guardarProducto(CON_FOTOS, { repositorio, inventario: [], almacenFotos })).rejects.toThrow('subida cortada');
+    expect(almacenFotos.registro.eliminadas).toEqual(['https://fotos/a.jpg']);
+    expect(repositorio.registro.creados).toEqual([]);
+  });
+
+  it('si fallan todas, no hay nada que borrar', async () => {
+    const almacenFotos = almacenQueFalla('a');
+    const producto = { ...PRODUCTO, fotos: [{ archivo: 'a' }] };
+    await expect(guardarProducto(producto, { repositorio: repositorioFalso(), inventario: [], almacenFotos })).rejects.toThrow();
+    expect(almacenFotos.registro.eliminadas).toEqual([]);
+  });
+});
+
+describe('guardarProducto: compensacion si falla la base', () => {
+  it('si la base rechaza, borra solo las fotos recien subidas', async () => {
+    const almacenFotos = almacenFalso();
+    const repositorio = repositorioQueFalla(Object.assign(new Error('Supabase respondio 400'), { codigo: 'rechazado' }));
+    await expect(guardarProducto(CON_FOTOS, { repositorio, inventario: [], almacenFotos })).rejects.toThrow('400');
+    expect(almacenFotos.registro.eliminadas).toEqual(['https://fotos/a.jpg', 'https://fotos/b.jpg']);
+  });
+
+  it('tambien al editar: un producto existente que la base rechaza no pierde sus fotos viejas', async () => {
+    const almacenFotos = almacenFalso();
+    const repositorio = repositorioQueFalla(Object.assign(new Error('rechazado'), { codigo: 'rechazado' }));
+    await expect(guardarProducto({ ...CON_FOTOS, id: 'p1' }, { repositorio, inventario: [], almacenFotos })).rejects.toThrow();
+    expect(almacenFotos.registro.eliminadas).not.toContain('https://fotos/vieja.jpg');
+  });
+
+  it('si se corto la red no se sabe si se guardo: las fotos se conservan', async () => {
+    const almacenFotos = almacenFalso();
+    const repositorio = repositorioQueFalla(new TypeError('Failed to fetch'));
+    await expect(guardarProducto(CON_FOTOS, { repositorio, inventario: [], almacenFotos })).rejects.toThrow('Failed to fetch');
+    expect(almacenFotos.registro.eliminadas).toEqual([]);
+  });
+
+  it('si todo sale bien no se borra ninguna foto nueva', async () => {
+    const almacenFotos = almacenFalso();
+    await guardarProducto(CON_FOTOS, { repositorio: repositorioFalso(), inventario: [], almacenFotos });
+    expect(almacenFotos.registro.eliminadas).toEqual([]);
+  });
+});
