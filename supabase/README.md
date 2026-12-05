@@ -10,7 +10,7 @@ Esquema de Supabase (Postgres). Las decisiones están en
 | `migraciones/` | Tablas, permisos, funciones y datos iniciales, numerados en orden | En Supabase |
 | `instalacion-completa.sql` | Todas las migraciones juntas, en orden. **Generado**: no se edita a mano | En Supabase, para armar la base desde cero |
 | `semillas/` | Datos que no pueden ir en el repositorio tal cual (el administrador) | En Supabase, después de instalar |
-| `scripts/` | Utilidades de solo lectura, como exportar el esquema a `docs/db-export.json` | En Supabase, cuando haga falta |
+| `scripts/` | Utilidades de solo lectura: exportar el esquema a `docs/db-export.json` y listar las fotos sueltas | En Supabase, cuando haga falta |
 | `pruebas/` | Pruebas de las reglas, de RLS y de la instalación | Solo en CI, contra un Postgres vacío |
 
 `pruebas/000_simulacion_supabase.sql` imita los roles y `auth.uid()` de
