@@ -26,16 +26,6 @@ export async function verInventario(repositorio) {
 }
 
 /**
- * Una foto ya guardada es su direccion; una recien elegida trae su archivo y
- * todavia hay que subirla. Se suben juntas para no hacer esperar al cliente.
- */
-function subirPendientes(fotos = [], almacenFotos) {
-  return Promise.all(
-    fotos.map((foto) => (typeof foto === 'string' ? foto : almacenFotos.subir(foto.archivo)))
-  );
-}
-
-/**
  * Las fotos que ya no se usan se borran sin detener nada: si falla, queda un
  * archivo sin uso en Storage, pero el producto se guardo bien.
  */
@@ -51,6 +41,44 @@ async function eliminarSinFallar(almacenFotos, direcciones) {
 }
 
 /**
+ * Una foto ya guardada es su direccion; una recien elegida trae su archivo y
+ * todavia hay que subirla. Se suben juntas para no hacer esperar al cliente.
+ * Si una falla, se borran las que si subieron: sin producto guardado nadie
+ * las usaria (aplico M7: compensacion entre dos sistemas).
+ * @returns {Promise<{ fotos: string[], nuevas: string[] }>}
+ */
+async function subirPendientes(fotos = [], almacenFotos) {
+  const esNueva = (foto) => typeof foto !== 'string';
+  const subidas = await Promise.allSettled(
+    fotos.map((foto) => (esNueva(foto) ? almacenFotos.subir(foto.archivo) : foto))
+  );
+  const nuevas = subidas.filter((subida, i) => subida.status === 'fulfilled' && esNueva(fotos[i])).map((subida) => subida.value);
+  const fallida = subidas.find((subida) => subida.status === 'rejected');
+  if (fallida) {
+    await eliminarSinFallar(almacenFotos, nuevas);
+    throw fallida.reason;
+  }
+  return { fotos: subidas.map((subida) => subida.value), nuevas };
+}
+
+/**
+ * Guarda en la base; si la base RECHAZA, borra las fotos recien subidas. Si
+ * se corto la red no se sabe si el producto se guardo: borrarlas podria
+ * dejarlo sin fotos, asi que se conservan.
+ */
+async function guardarCompensando(producto, { repositorio, almacenFotos }, nuevas) {
+  const { id, ...datos } = producto;
+  try {
+    return id ? await repositorio.actualizar(id, datos) : await repositorio.crear(datos);
+  } catch (error) {
+    if (error.codigo === 'rechazado') {
+      await eliminarSinFallar(almacenFotos, nuevas);
+    }
+    throw error;
+  }
+}
+
+/**
  * Caso de uso: guardar un producto nuevo o editado, con sus fotos. Primero
  * decide el dominio: si hay errores o ya existe uno igual (regla 8), no se
  * sube ninguna foto. Asi no quedan fotos sueltas de un producto que no se
@@ -61,7 +89,7 @@ async function eliminarSinFallar(almacenFotos, direcciones) {
  *   textoEspecificaciones?: string, almacenFotos?: AlmacenFotos, fotosQuitadas?: string[] }} contexto
  */
 export async function guardarProducto(producto, contexto) {
-  const { repositorio, inventario, textoEspecificaciones = '' } = contexto;
+  const { inventario, textoEspecificaciones = '' } = contexto;
   const errores = erroresDeProducto(producto, textoEspecificaciones);
   if (errores.length > 0) {
     return { guardado: false, errores };
@@ -70,9 +98,8 @@ export async function guardarProducto(producto, contexto) {
   if (duplicado) {
     return { guardado: false, duplicado };
   }
-  const fotos = await subirPendientes(producto.fotos, contexto.almacenFotos);
-  const { id, ...datos } = { ...producto, fotos };
-  const guardado = id ? await repositorio.actualizar(id, datos) : await repositorio.crear(datos);
+  const { fotos, nuevas } = await subirPendientes(producto.fotos, contexto.almacenFotos);
+  const guardado = await guardarCompensando({ ...producto, fotos }, contexto, nuevas);
   await eliminarSinFallar(contexto.almacenFotos, contexto.fotosQuitadas ?? []);
   return { guardado: true, producto: guardado };
 }
