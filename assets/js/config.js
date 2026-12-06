@@ -30,7 +30,9 @@ export const CONFIG = Object.freeze({
   // RLS (002_seguridad.sql). La clave secreta nunca entra al repositorio.
   // /api/health: cuanto esperar a la base antes de darla por caida. Un
   // monitor necesita respuesta rapida, no esperar el limite de Vercel.
-  SALUD: Object.freeze({ LIMITE_MS: 3000 }),
+  // CACHE_MS (ADR-006): el resultado se reusa 10 s; mil visitas a /api/health
+  // no se vuelven mil consultas a la base.
+  SALUD: Object.freeze({ LIMITE_MS: 3000, CACHE_MS: 10000 }),
   // RN-45 y ADR-005: aviso por correo cuando un producto se agota.
   AVISOS: Object.freeze({
     // Espera antes de cada reintento; despues del ultimo, el aviso falla (DLQ).

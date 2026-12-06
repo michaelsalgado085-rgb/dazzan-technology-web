@@ -207,6 +207,7 @@ cliente vuelva a reclamar la garantía. Está razonado en el ADR-002.
 | [ADR-003](adr/ADR-003-arquitectura-hexagonal.md) | Arquitectura hexagonal: el dominio en el centro |
 | [ADR-004](adr/ADR-004-contacto-editable.md) | El contacto de la tienda se edita desde el panel |
 | [ADR-005](adr/ADR-005-aviso-agotado.md) | Aviso por correo cuando un producto se agota (productor-consumidor) |
+| [ADR-006](adr/ADR-006-robustez.md) | Robustez: peticiones inválidas, abuso (DoS) e integridad de punta a punta |
 | `DECISIONES.md` DT-01 | JavaScript modular sin framework |
 | `DECISIONES.md` DT-04 | Lógica pura separada del DOM |
 | `DECISIONES.md` DT-07 | Alojar en Vercel y resolver el backend con Supabase |

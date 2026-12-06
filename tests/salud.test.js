@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { respuestaDeSalud, revisarBaseDeDatos } from '../api/_salud.js';
+import { conCache, respuestaDeSalud, revisarBaseDeDatos } from '../api/_salud.js';
 import handler from '../api/health.js';
 
 const CONEXION = { URL: 'https://ejemplo.supabase.co', CLAVE_PUBLICA: 'clave-publica' };
@@ -84,5 +84,38 @@ describe('handler de /api/health', () => {
     expect(enviado.cabeceras['Cache-Control']).toBe('no-store');
     expect(enviado.cuerpo).toMatchObject({ estado: 'ok', servicio: 'dazzan-technology-web' });
     expect(enviado.cuerpo.dependencias.base_de_datos.estado).toBe('ok');
+  });
+});
+
+function contador() {
+  let veces = 0;
+  return { revisar: async () => ({ vez: ++veces }), veces: () => veces };
+}
+
+describe('conCache (ADR-006)', () => {
+  it('dentro de la vigencia no vuelve a consultar la base', async () => {
+    let ahora = 0;
+    const base = contador();
+    const revisar = conCache(base.revisar, { vigenciaMs: 10000, ahora: () => ahora });
+    await revisar();
+    ahora = 9999;
+    expect(await revisar()).toEqual({ vez: 1 });
+    expect(base.veces()).toBe(1);
+  });
+
+  it('al vencer, consulta de nuevo', async () => {
+    let ahora = 0;
+    const base = contador();
+    const revisar = conCache(base.revisar, { vigenciaMs: 10000, ahora: () => ahora });
+    await revisar();
+    ahora = 10000;
+    expect(await revisar()).toEqual({ vez: 2 });
+  });
+
+  it('muchas visitas a la vez esperan una sola consulta', async () => {
+    const base = contador();
+    const revisar = conCache(base.revisar, { vigenciaMs: 10000, ahora: () => 0 });
+    await Promise.all(Array.from({ length: 50 }, () => revisar()));
+    expect(base.veces()).toBe(1);
   });
 });
