@@ -28,6 +28,9 @@ export const CONFIG = Object.freeze({
   ORIGEN_CATALOGO: 'supabase',
   // La clave publicable es publica por diseno: lo que protege los datos es
   // RLS (002_seguridad.sql). La clave secreta nunca entra al repositorio.
+  // /api/health: cuanto esperar a la base antes de darla por caida. Un
+  // monitor necesita respuesta rapida, no esperar el limite de Vercel.
+  SALUD: Object.freeze({ LIMITE_MS: 3000 }),
   SUPABASE: Object.freeze({
     URL: 'https://zcohmefgobkrmmxizcsr.supabase.co',
     CLAVE_PUBLICA: 'sb_publishable_Ci--JcD7TYu646_Jj8n4vQ_dFgVHVIS'
