@@ -145,6 +145,7 @@ la inversión. Verificar el arreglo en el teléfono, no solo en la computadora.
 | Borrador de la factura a medio llenar, con su clave (RN-44) | Construido el 3 de diciembre |
 | Fotos sueltas: si una foto no sube o la base rechaza el producto, se borran las recién subidas; si se corta la red se conservan (módulo 7) | Hecho el 5 de diciembre; `supabase/scripts/fotos-sueltas.sql` lista las que ya existían |
 | `/api/health` revisa la base de datos: 200 si responde, 503 si no (módulo 7) | Hecho el 5 de diciembre |
+| Aviso de producto agotado: productor-consumidor con cola, reintentos y DLQ (RN-45, ADR-005, módulo 7) | Construido el 5 de diciembre; migración 012 aplicada el 6; falta crear la cuenta de Resend y los secretos (docs/avisos.md) |
 | Respaldo de los datos | Pendiente |
 | Manifest y service worker | Hecho; caché `dazzan-v2` |
 | SonarCloud | Pendiente |

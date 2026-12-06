@@ -1,7 +1,83 @@
 {
-  "generado_at": "2026-12-03T07:49:55Z",
+  "generado_at": "2026-12-06T06:50:48Z",
   "motor": "postgres",
   "tablas": [
+    {
+      "nombre": "avisos",
+      "filas": 0,
+      "columnas": [
+        {
+          "nombre": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "producto_id",
+          "tipo": "uuid",
+          "nulo": false
+        },
+        {
+          "nombre": "producto",
+          "tipo": "text",
+          "nulo": false
+        },
+        {
+          "nombre": "categoria",
+          "tipo": "text",
+          "nulo": false
+        },
+        {
+          "nombre": "factura_numero",
+          "tipo": "integer",
+          "nulo": true
+        },
+        {
+          "nombre": "estado",
+          "tipo": "text",
+          "nulo": false
+        },
+        {
+          "nombre": "intentos",
+          "tipo": "integer",
+          "nulo": false
+        },
+        {
+          "nombre": "proximo_intento",
+          "tipo": "timestamp with time zone",
+          "nulo": false
+        },
+        {
+          "nombre": "ultimo_error",
+          "tipo": "text",
+          "nulo": true
+        },
+        {
+          "nombre": "creado_en",
+          "tipo": "timestamp with time zone",
+          "nulo": false
+        },
+        {
+          "nombre": "enviado_en",
+          "tipo": "timestamp with time zone",
+          "nulo": true
+        }
+      ],
+      "indices": [
+        "avisos_pkey",
+        "idx_avisos_pendientes"
+      ],
+      "relaciones": [
+        {
+          "columna": "producto_id",
+          "referencia": "productos.id"
+        }
+      ],
+      "politicas_rls": [
+        "avisos_lectura_administrador",
+        "avisos_revision_administrador"
+      ]
+    },
     {
       "nombre": "categorias",
       "filas": 5,
@@ -129,7 +205,7 @@
     },
     {
       "nombre": "factura_lineas",
-      "filas": 10,
+      "filas": 13,
       "columnas": [
         {
           "nombre": "id",
@@ -209,7 +285,7 @@
     },
     {
       "nombre": "factura_pagos",
-      "filas": 14,
+      "filas": 17,
       "columnas": [
         {
           "nombre": "id",
@@ -249,7 +325,7 @@
     },
     {
       "nombre": "facturas",
-      "filas": 10,
+      "filas": 13,
       "columnas": [
         {
           "nombre": "id",
