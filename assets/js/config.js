@@ -31,6 +31,15 @@ export const CONFIG = Object.freeze({
   // /api/health: cuanto esperar a la base antes de darla por caida. Un
   // monitor necesita respuesta rapida, no esperar el limite de Vercel.
   SALUD: Object.freeze({ LIMITE_MS: 3000 }),
+  // RN-45 y ADR-005: aviso por correo cuando un producto se agota.
+  AVISOS: Object.freeze({
+    // Espera antes de cada reintento; despues del ultimo, el aviso falla (DLQ).
+    ESPERAS_MINUTOS: Object.freeze([5, 30, 120, 360, 1440]),
+    POR_CORRIDA: 20,
+    // Remitente de prueba de Resend: solo envia al correo duenio de la cuenta.
+    REMITENTE: 'Dazzan Technology <onboarding@resend.dev>',
+    ENLACE_INVENTARIO: 'https://dazzan-technology-web.vercel.app/admin'
+  }),
   SUPABASE: Object.freeze({
     URL: 'https://zcohmefgobkrmmxizcsr.supabase.co',
     CLAVE_PUBLICA: 'sb_publishable_Ci--JcD7TYu646_Jj8n4vQ_dFgVHVIS'
