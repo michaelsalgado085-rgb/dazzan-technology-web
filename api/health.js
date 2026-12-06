@@ -1,4 +1,7 @@
-import { respuestaDeSalud, revisarBaseDeDatos } from './_salud.js';
+import { conCache, respuestaDeSalud, revisarBaseDeDatos } from './_salud.js';
+
+// Vive mientras la instancia de Vercel siga despierta (ADR-006).
+const revisarConCache = conCache(() => revisarBaseDeDatos());
 
 /**
  * Healthcheck de la API. Funcion serverless de Vercel.
@@ -8,7 +11,7 @@ import { respuestaDeSalud, revisarBaseDeDatos } from './_salud.js';
  * tener que cargar y analizar el HTML. La logica vive en _salud.js.
  */
 export default async function handler(peticion, respuesta) {
-  const { codigo, cuerpo } = respuestaDeSalud(await revisarBaseDeDatos(), {
+  const { codigo, cuerpo } = respuestaDeSalud(await revisarConCache(), {
     servicio: 'dazzan-technology-web',
     version: process.env.npm_package_version ?? '0.2.0',
     entorno: process.env.VERCEL_ENV ?? 'desarrollo',

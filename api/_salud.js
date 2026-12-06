@@ -37,6 +37,24 @@ export async function revisarBaseDeDatos({
 }
 
 /**
+ * Reusa la ultima revision mientras este vigente (aplico M7: cache antes que
+ * escalar). Guarda la promesa y no el resultado: si llegan muchas visitas a la
+ * vez antes de que la base conteste, todas esperan la misma consulta.
+ * @param {() => Promise<object>} revisar
+ */
+export function conCache(revisar, { vigenciaMs = CONFIG.SALUD.CACHE_MS, ahora = () => Date.now() } = {}) {
+  let promesa = null;
+  let vence = 0;
+  return () => {
+    if (promesa === null || ahora() >= vence) {
+      vence = ahora() + vigenciaMs;
+      promesa = revisar();
+    }
+    return promesa;
+  };
+}
+
+/**
  * 200 si todo funciona; 503 (Service Unavailable) si la base no responde:
  * sin ella la tienda no muestra productos ni se puede facturar, asi que el
  * servicio no esta sano aunque el sitio cargue.
