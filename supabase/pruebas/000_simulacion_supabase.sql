@@ -10,6 +10,11 @@ begin
   if not exists (select 1 from pg_roles where rolname = 'authenticated') then
     create role authenticated nologin;
   end if;
+  -- La llave secreta del servidor entra como service_role: pasa por encima
+  -- de RLS, pero igual necesita permiso sobre cada tabla y funcion.
+  if not exists (select 1 from pg_roles where rolname = 'service_role') then
+    create role service_role nologin bypassrls;
+  end if;
 end
 $$;
 
