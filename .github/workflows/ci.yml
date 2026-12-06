@@ -63,7 +63,10 @@ jobs:
         run: |
           archivos=(-f supabase/pruebas/000_simulacion_supabase.sql)
           for archivo in supabase/migraciones/*.sql; do archivos+=(-f "$archivo"); done
-          for archivo in supabase/pruebas/0[0-9][1-9]_*.sql; do archivos+=(-f "$archivo"); done
+          # Todas las pruebas menos la simulacion (000), que ya va primero.
+          for archivo in supabase/pruebas/[0-9][0-9][0-9]_*.sql; do
+            [[ "$archivo" == */000_* ]] || archivos+=(-f "$archivo")
+          done
           psql -X -q -v ON_ERROR_STOP=1 "${archivos[@]}"
 
       # Modulo 7: quien clona el repo arma la base con un solo archivo. Se
