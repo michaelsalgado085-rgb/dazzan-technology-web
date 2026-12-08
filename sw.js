@@ -71,6 +71,7 @@ const ARCHIVOS_BASE = [
   '/assets/js/adaptadores/entrada/login.js',
   '/assets/js/adaptadores/entrada/negocio.js',
   '/assets/js/adaptadores/entrada/main.js',
+  '/assets/js/adaptadores/entrada/ofertas-tienda.js',
   '/assets/js/adaptadores/entrada/pagos-factura.js',
   '/assets/js/adaptadores/entrada/panel.js',
   '/assets/js/adaptadores/entrada/pantalla-historial.js',

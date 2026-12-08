@@ -93,11 +93,6 @@
           Sin conexión: precios y existencias pueden haber cambiado.
         </p>
 
-        <section class="ofertas" id="ofertas" aria-labelledby="titulo-ofertas" hidden>
-          <h2 class="ofertas__titulo" id="titulo-ofertas">Ofertas</h2>
-          <div class="ofertas__lista" id="lista-ofertas"></div>
-        </section>
-
         <section class="controles" aria-label="Filtros del catálogo"
           data-revelar>
           <div class="campo-busqueda">
@@ -130,9 +125,16 @@
           <div class="filtros" id="filtros" role="group"
             aria-label="Filtrar por categoría"></div>
 
-          <p class="contador" id="contador" aria-live="polite"></p>
         </section>
 
+        <section class="ofertas" id="ofertas" aria-labelledby="titulo-ofertas" hidden>
+          <div class="ofertas__franja">
+            <h2 class="ofertas__titulo" id="titulo-ofertas">Ofertas</h2>
+          </div>
+          <div class="ofertas__lista" id="lista-ofertas"></div>
+        </section>
+
+        <p class="contador" id="contador" aria-live="polite"></p>
         <section class="rejilla" id="rejilla" aria-label="Productos"
           aria-live="polite"></section>
         <button class="boton boton--contorno ver-mas" id="ver-mas-productos" type="button" hidden>
