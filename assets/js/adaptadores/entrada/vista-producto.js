@@ -2,6 +2,7 @@ import { ESTADO_STOCK } from '../../config.js';
 import { escaparHtml, formatearMoneda } from '../../utils.js';
 import { estadoStock, porcentajeDescuento, textoGarantia } from '../../dominio/producto.js';
 import { portada } from '../../dominio/fotos.js';
+import { ordenarEspecificaciones } from '../../dominio/inventario.js';
 
 /**
  * Vista del catalogo: funciones puras que reciben datos y devuelven cadenas
@@ -68,9 +69,11 @@ export function bloquePrecio(producto) {
 
 /**
  * Ficha tecnica como lista de definiciones. Cadena vacia si no hay datos.
+ * Se ordena aqui tambien: los productos guardados antes de RN-46 pueden
+ * venir en otro orden.
  */
 export function listaEspecificaciones(producto) {
-  const entradas = Object.entries(producto.especificaciones ?? {});
+  const entradas = Object.entries(ordenarEspecificaciones(producto.especificaciones ?? {}));
   if (entradas.length === 0) {
     return '';
   }

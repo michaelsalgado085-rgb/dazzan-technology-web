@@ -51,7 +51,7 @@ export function productosEnOferta(productos) {
     .sort((a, b) => porcentajeDescuento(b) - porcentajeDescuento(a));
 }
 
-const { PALABRAS_IGNORADAS, UNIDADES } = CONFIG.BUSQUEDA;
+const { PALABRAS_IGNORADAS, UNIDADES, SINONIMOS } = CONFIG.BUSQUEDA;
 const NUMERO_Y_UNIDAD = new RegExp(`(\\d)[\\s-]+(${UNIDADES.join('|')})\\b`, 'g');
 
 // Minusculas, sin tildes y con el numero pegado a su unidad, para que
@@ -73,6 +73,12 @@ export function palabrasDeBusqueda(termino = '') {
   return palabras(termino).filter((palabra) => !PALABRAS_IGNORADAS.includes(palabra));
 }
 
+// Solo la palabra completa activa sus sinonimos: "ra" mientras se escribe ya
+// encuentra "RAM" por el comienzo, y no debe traer todo lo que dice memoria.
+function variantesDe(buscada) {
+  return SINONIMOS.find((grupo) => grupo.includes(buscada)) ?? [buscada];
+}
+
 function palabrasDelProducto(producto) {
   const especificaciones = Object.entries(producto.especificaciones ?? {}).flat().join(' ');
   const { nombre, marca, categoria, condicion = '' } = producto;
@@ -89,6 +95,8 @@ function palabrasDelProducto(producto) {
  * encuentra "16gb" y "lati" encuentra "Latitude" mientras se escribe, pero
  * "6gb" no encuentra "16gb".
  *
+ * RN-47: "RAM" encuentra tambien lo que dice "Memoria", y al reves.
+ *
  * filter conserva el orden, asi que el orden elegido por el cliente se
  * mantiene en los resultados.
  */
@@ -99,7 +107,8 @@ export function buscarProductos(productos, termino) {
   }
   return productos.filter((producto) => {
     const delProducto = palabrasDelProducto(producto);
-    return buscadas.every((buscada) => delProducto.some((palabra) => palabra.startsWith(buscada)));
+    return buscadas.every((buscada) => variantesDe(buscada)
+      .some((variante) => delProducto.some((palabra) => palabra.startsWith(variante))));
   });
 }
 

@@ -1,10 +1,10 @@
 {
-  "generado_at": "2026-12-06T06:50:48Z",
+  "generado_at": "2026-12-08T06:21:36Z",
   "motor": "postgres",
   "tablas": [
     {
       "nombre": "avisos",
-      "filas": 0,
+      "filas": 1,
       "columnas": [
         {
           "nombre": "id",
@@ -491,7 +491,7 @@
         },
         {
           "nombre": "especificaciones",
-          "tipo": "jsonb",
+          "tipo": "json",
           "nulo": false
         },
         {
