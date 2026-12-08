@@ -87,6 +87,13 @@ describe('listaEspecificaciones', () => {
   it('tolera un producto sin la propiedad especificaciones', () => {
     expect(listaEspecificaciones({ nombre: 'x' })).toBe('');
   });
+
+  it('muestra CPU, RAM y despues lo demas aunque vengan en otro orden (RN-46)', () => {
+    const html = listaEspecificaciones({ especificaciones: { 'Tarjeta gráfica': 'RTX 3050', RAM: '16 GB', CPU: 'i7' } });
+    const posicion = (texto) => html.indexOf(texto);
+    expect(posicion('<dt>CPU</dt>')).toBeLessThan(posicion('<dt>RAM</dt>'));
+    expect(posicion('<dt>RAM</dt>')).toBeLessThan(posicion('Tarjeta gráfica'));
+  });
 });
 
 describe('botonAgregar', () => {

@@ -1,6 +1,7 @@
 import {
   condicionSugerida,
   descripcionSugerida,
+  especificacionesAlElegirCategoria,
   especificacionesComoTexto,
   leerEspecificaciones
 } from '../../dominio/inventario.js';
@@ -58,7 +59,7 @@ export function llenarFormulario(formulario, producto) {
   poner('precioAnterior', producto.precioAnterior);
   poner('stock', producto.stock);
   poner('descripcion', producto.descripcion);
-  poner('especificaciones', especificacionesComoTexto(producto.especificaciones));
+  poner('especificaciones', especificacionesComoTexto(producto.especificaciones, producto.categoria));
 }
 
 function sugerirDescripcion(formulario) {
@@ -71,9 +72,13 @@ function sugerirDescripcion(formulario) {
  * editar se respeta lo que ya tenia el producto.
  * RN-38: cada vez que cambia la condicion, por la sugerencia o a mano, se
  * sugiere la descripcion que le corresponde.
+ * RN-46: al agregar o editar, elegir Laptops pone la plantilla de
+ * especificaciones y elegir otra categoria la quita.
  */
 export function sugerirCondicionAlElegirCategoria(formulario) {
   campo(formulario, 'categoria').addEventListener('change', (evento) => {
+    const especificaciones = campo(formulario, 'especificaciones');
+    especificaciones.value = especificacionesAlElegirCategoria(especificaciones.value, evento.target.value);
     if (!campo(formulario, 'id').value) {
       campo(formulario, 'condicion').value = condicionSugerida(evento.target.value);
       sugerirDescripcion(formulario);
