@@ -45,10 +45,13 @@ from auth.users
 where email = 'profesor@dazzan.local'
 on conflict (id) do nothing;
 
--- La factura impresa dice que es de prueba, para no confundirla con una real.
--- El correo de los avisos va a la cuenta de prueba: aqui no se envian.
+-- La factura impresa dice que es de prueba, para no confundirla con una real:
+-- lo que imprime del emisor es la razon social. El correo de los avisos va a
+-- la cuenta de prueba: aqui no se envian.
 update public.configuracion
-set nombre_comercial = 'Dazzan Technology (PRUEBA)', correo = 'profesor@dazzan.local'
+set razon_social = 'DAZZAN S. de R.L. (PRUEBA)',
+    nombre_comercial = 'Dazzan Technology (PRUEBA)',
+    correo = 'profesor@dazzan.local'
 where id = 1;
 
 insert into public.productos (

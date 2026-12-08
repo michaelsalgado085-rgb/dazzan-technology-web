@@ -20,7 +20,7 @@ begin
   if (select count(*) from public.productos) <> 13 then
     raise exception 'FALLO: hay 13 productos de ejemplo, sin duplicados';
   end if;
-  if (select nombre_comercial from public.configuracion where id = 1) not like '%PRUEBA%' then
+  if (select razon_social from public.configuracion where id = 1) not like '%PRUEBA%' then
     raise exception 'FALLO: la factura dice que es de prueba';
   end if;
   raise notice 'ok: la semilla del ambiente de prueba';
