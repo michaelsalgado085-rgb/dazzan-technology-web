@@ -6,7 +6,6 @@ import {
   limitesDePrecio,
   ordenarProductos,
   paginaDeProductos,
-  productosEnOferta,
   tamanoDePagina
 } from '../../dominio/catalogo.js';
 import { cargarCatalogo } from '../../casos-de-uso/cargar-catalogo.js';
@@ -19,6 +18,7 @@ import { observarRevelado } from './revelar.js';
 import { exigirConexionAlEnviar, vigilarConexion } from './conexion.js';
 import { mostrarAccesoAlPanel } from './acceso-panel.js';
 import { crearCarrusel } from './carrusel.js';
+import { crearOfertas } from './ofertas-tienda.js';
 
 /**
  * Punto de entrada. Unico archivo que toca el DOM: toda la logica vive en
@@ -52,8 +52,8 @@ function capturarElementos() {
   elementos.whatsapp = document.querySelector('#enviar-whatsapp');
   elementos.avisoConexion = document.querySelector('#aviso-conexion');
   elementos.errorEnvio = document.querySelector('#error-envio');
-  elementos.ofertas = document.querySelector('#ofertas');
   elementos.listaOfertas = document.querySelector('#lista-ofertas');
+  elementos.ofertas = crearOfertas(document.querySelector('#ofertas'), elementos.listaOfertas);
   elementos.precioMinimo = document.querySelector('#precio-minimo');
   elementos.precioMaximo = document.querySelector('#precio-maximo');
   elementos.verMas = document.querySelector('#ver-mas-productos');
@@ -67,13 +67,6 @@ function productosVisibles() {
   const porCategoria = filtrarPorCategoria(estado.productos, estado.categoria);
   const porPrecio = filtrarPorPrecio(porCategoria, estado.precio.minimo, estado.precio.maximo);
   return buscarProductos(ordenarProductos(porPrecio, estado.orden), estado.termino);
-}
-
-// RF-17: las ofertas no dependen de los filtros: siempre las mismas arriba.
-function pintarOfertas() {
-  const ofertas = productosEnOferta(estado.productos).slice(0, CONFIG.OFERTAS_MAXIMAS);
-  elementos.listaOfertas.innerHTML = rejillaProductos(ofertas, '', enlaceConsulta);
-  elementos.ofertas.hidden = ofertas.length === 0;
 }
 
 // Un campo vacio no es cero: Number('') daria 0 y "hasta 0" vaciaria la tienda.
@@ -96,6 +89,7 @@ function pintarCatalogo({ seguir = false } = {}) {
   elementos.rejilla.innerHTML = rejillaProductos(pagina.visibles, estado.termino, enlaceConsulta);
   elementos.contador.textContent = textoContador(pagina.visibles.length, pagina.total);
   elementos.verMas.hidden = pagina.quedan === 0;
+  elementos.ofertas.mostrarSegun(estado);
 }
 
 function pintarCotizacion() {
@@ -190,7 +184,7 @@ async function iniciar() {
     console.error(error);
     return;
   }
-  pintarOfertas();
+  elementos.ofertas.pintar(estado.productos, enlaceConsulta);
   pintarCatalogo();
   pintarCotizacion();
   observarRevelado();

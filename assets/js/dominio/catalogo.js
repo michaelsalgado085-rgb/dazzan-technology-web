@@ -42,6 +42,14 @@ export function limitesDePrecio(minimo, maximo) {
 }
 
 /**
+ * RN-48: el cliente esta filtrando si escribio una busqueda, eligio una
+ * categoria o puso un precio. Ordenar no cuenta: no saca productos.
+ */
+export function hayFiltrosActivos({ termino = '', categoria = 'todos', precio = limitesDePrecio(Number.NaN, Number.NaN) } = {}) {
+  return termino.trim() !== '' || categoria !== 'todos' || precio.minimo > 0 || Number.isFinite(precio.maximo);
+}
+
+/**
  * RF-17: las ofertas son los productos con precio anterior mayor al actual y
  * con existencias, del mayor descuento al menor.
  */
