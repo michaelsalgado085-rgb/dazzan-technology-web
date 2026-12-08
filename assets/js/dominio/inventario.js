@@ -31,8 +31,19 @@ export function descripcionSugerida(descripcionActual, condicion, textos = CONFI
 }
 
 /**
+ * RN-46: primero los datos de orden fijo que tenga (CPU, SO, RAM,
+ * Almacenamiento, Pantalla); despues lo demas, en el orden en que se escribio.
+ */
+export function ordenarEspecificaciones(especificaciones = {}, orden = CONFIG.ESPECIFICACIONES.ORDEN) {
+  const fijas = orden.filter((nombre) => nombre in especificaciones);
+  const demas = Object.keys(especificaciones).filter((nombre) => !orden.includes(nombre));
+  return Object.fromEntries([...fijas, ...demas].map((nombre) => [nombre, especificaciones[nombre]]));
+}
+
+/**
  * Regla 7: una especificacion por linea, "Nombre: valor". Las lineas vacias
- * se ignoran; el valor puede llevar dos puntos ("Pantalla: 16:9").
+ * y las de la plantilla que quedaron sin valor ("SO: ") se ignoran; el valor
+ * puede llevar dos puntos ("Pantalla: 16:9").
  */
 export function leerEspecificaciones(texto = '') {
   const especificaciones = {};
@@ -46,23 +57,35 @@ export function leerEspecificaciones(texto = '') {
       }
     }
   }
-  return especificaciones;
+  return ordenarEspecificaciones(especificaciones);
 }
 
 /**
- * Lo inverso, para mostrar las especificaciones al editar un producto.
+ * Lo inverso, para mostrar las especificaciones al editar un producto. Una
+ * laptop muestra siempre las cinco lineas de RN-46, llenas o por llenar, y
+ * debajo lo que traiga de mas.
  */
-export function especificacionesComoTexto(especificaciones = {}) {
-  return Object.entries(especificaciones)
+export function especificacionesComoTexto(especificaciones = {}, categoria = '', reglas = CONFIG.ESPECIFICACIONES) {
+  const conPlantilla = categoria === reglas.CATEGORIA_CON_PLANTILLA;
+  const base = conPlantilla ? Object.fromEntries(reglas.ORDEN.map((nombre) => [nombre, ''])) : {};
+  return Object.entries(ordenarEspecificaciones({ ...base, ...especificaciones }, reglas.ORDEN))
     .map(([nombre, valor]) => `${nombre}${SEPARADOR_ESPECIFICACION} ${valor}`)
     .join('\n');
+}
+
+/**
+ * RN-46: al cambiar de categoria, una laptop recibe la plantilla y otra
+ * categoria la pierde; lo que ya estaba escrito se conserva.
+ */
+export function especificacionesAlElegirCategoria(texto, categoria) {
+  return especificacionesComoTexto(leerEspecificaciones(texto), categoria);
 }
 
 function lineasSinFormato(texto = '') {
   return texto
     .split('\n')
     .map((linea) => linea.trim())
-    .filter((linea) => linea !== '' && Object.keys(leerEspecificaciones(linea)).length === 0);
+    .filter((linea) => linea !== '' && !(linea.indexOf(SEPARADOR_ESPECIFICACION) > 0));
 }
 
 function erroresDeTexto(producto) {
