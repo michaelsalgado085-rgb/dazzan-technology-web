@@ -6,7 +6,8 @@ import { dirname, join, normalize } from 'node:path';
 // alguien hace que el dominio importe un adaptador, CI falla antes del merge.
 
 const RAIZ = 'assets/js';
-const COMPARTIDOS = ['config.js', 'utils.js'];
+// entorno.js solo dice a que Supabase conectarse; config.js lo lee.
+const COMPARTIDOS = ['config.js', 'utils.js', 'entorno.js'];
 // Lo que solo existe en el navegador o en la red: el centro no lo conoce.
 const DETALLES_DEL_BORDE = /\b(document|window|navigator|fetch|localStorage|wa\.me)\b/;
 
@@ -68,7 +69,7 @@ describe('regla de dependencia: todo apunta hacia el dominio', () => {
 
   it('lo compartido no importa ninguna capa', () => {
     const importan = COMPARTIDOS.flatMap((archivo) =>
-      importsDe(join(RAIZ, archivo)).filter((destino) => !destino.endsWith('config.js'))
+      importsDe(join(RAIZ, archivo)).filter((destino) => !permitido(destino, []))
     );
     expect(importan).toEqual([]);
   });
