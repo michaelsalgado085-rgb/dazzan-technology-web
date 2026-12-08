@@ -99,7 +99,7 @@ La primera vez descarga las imágenes de Supabase (unos minutos). Después:
 |---|---|
 | Tienda | http://localhost:8080 |
 | Panel | http://localhost:8080/login |
-| Tablas (Supabase Studio) | http://localhost:54323 |
+| Tablas (Supabase Studio) | http://localhost:44323 |
 
 **Cuenta de prueba del panel:** `profesor@dazzan.local`, contraseña
 `Dazzan2026`. Solo existe en esta base local: en la tienda real no sirve. La

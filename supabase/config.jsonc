@@ -4,9 +4,11 @@
   // esa vive en supabase.com. Lo que no aparece aqui usa el valor por defecto
   // del Supabase CLI.
   "project_id": "dazzan-prueba",
+  // Puertos debajo de 49152: Windows reserva para Hyper-V y WSL bloques del
+  // rango alto (donde estan los 543xx que trae el CLI) y la base no arrancaba.
 
   "api": {
-    "port": 54321,
+    "port": 44321,
     "schemas": ["public", "graphql_public"],
     // Igual que la base real: una tabla nueva no se publica sola, necesita su
     // GRANT en la migracion (ver 013).
@@ -14,7 +16,7 @@
   },
 
   "db": {
-    "port": 54322,
+    "port": 44322,
     "major_version": 17,
     // La base se arma con nuestras migraciones (ya juntas e idempotentes) y
     // despues la semilla de prueba. No se usa la carpeta supabase/migrations.
@@ -25,9 +27,9 @@
   },
 
   "studio": {
-    // Para ver las tablas en el navegador: http://localhost:54323
+    // Para ver las tablas en el navegador: http://localhost:44323
     "enabled": true,
-    "port": 54323
+    "port": 44323
   },
 
   "auth": {
