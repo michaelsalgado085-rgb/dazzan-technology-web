@@ -134,8 +134,11 @@
           <div class="ofertas__lista" id="lista-ofertas"></div>
         </section>
 
-        <p class="contador" id="contador" aria-live="polite"></p>
-        <section class="rejilla" id="rejilla" aria-label="Productos"
+        <div class="catalogo__encabezado">
+          <h2 class="catalogo__titulo" id="titulo-catalogo">Todos los productos</h2>
+          <p class="contador" id="contador" aria-live="polite"></p>
+        </div>
+        <section class="rejilla" id="rejilla" aria-labelledby="titulo-catalogo"
           aria-live="polite"></section>
         <button class="boton boton--contorno ver-mas" id="ver-mas-productos" type="button" hidden>
           Ver más productos

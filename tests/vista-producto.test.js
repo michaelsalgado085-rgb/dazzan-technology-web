@@ -8,7 +8,8 @@ import {
   mensajeSinResultados,
   rejillaProductos,
   tarjetaProducto,
-  textoContador
+  textoContador,
+  tituloCatalogo
 } from '../assets/js/adaptadores/entrada/vista-producto.js';
 
 const usado = Object.freeze({
@@ -176,5 +177,12 @@ describe('textoContador', () => {
 
   it('usa plural con cero productos', () => {
     expect(textoContador(0)).toBe('0 productos');
+  });
+});
+
+describe('tituloCatalogo (RN-48)', () => {
+  it('sin filtros son todos los productos; filtrando, los resultados', () => {
+    expect(tituloCatalogo(false)).toBe('Todos los productos');
+    expect(tituloCatalogo(true)).toBe('Resultados');
   });
 });
