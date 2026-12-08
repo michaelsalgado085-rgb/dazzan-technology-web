@@ -127,9 +127,8 @@ no lo es a propósito: anular una factura dos veces.
 las semillas (categorías y datos del negocio). `supabase/instalacion-completa.sql`
 los junta en uno. La semilla del administrador está aparte
 (`supabase/semillas/administrador.sql`) porque las credenciales reales nunca
-van al repositorio. **Pendiente:** el ambiente en Docker, para que el profesor
-clone el repositorio y lo levante con un comando y una cuenta de prueba que
-solo existe ahí.
+van al repositorio. El ambiente en Docker (siguiente sección) corre esas mismas
+migraciones y además una semilla de prueba con la cuenta del profesor.
 
 ## Límites en Vercel y Supabase para que no duela la billetera
 
@@ -149,4 +148,27 @@ cap) de cada uno antes de nada.
 
 ## Ambientes de prueba ("mire inge, aquí está todo mi proyecto en este Docker")
 
-Pendiente: siguiente PR.
+Con clonar el repositorio y correr `npm install` y `npm run docker:subir`, el
+proyecto completo corre en Docker sin la base real (README, "Ambiente de
+prueba en Docker").
+
+- **Base, login, API y fotos:** el Supabase CLI levanta los mismos servicios
+  que Supabase en la nube (`supabase/config.jsonc`). No se imitan a mano.
+- **Cómo se arma la base:** `instalacion-completa.sql` (todas las migraciones,
+  idempotentes) y después `supabase/semillas/prueba.sql`: la cuenta
+  `profesor@dazzan.local` y 13 productos de ejemplo.
+- **La tienda:** un contenedor nginx en el puerto 8080 (`compose.yaml`). El
+  código es el mismo que en Vercel; solo cambia `assets/js/entorno.js`, el
+  archivo que dice a qué Supabase conectarse.
+- **Por qué es seguro publicar la contraseña de prueba:** la cuenta solo existe
+  en la base local de quien levanta el ambiente. La semilla se niega a correr
+  en una base con usuarios reales, y CI lo prueba.
+- **Evidencia:** CI instala la base desde cero con la semilla dos veces y
+  revisa la cuenta, los 13 productos y la protección.
+
+| Ambiente | Base | Para qué |
+|---|---|---|
+| Producción | Supabase en la nube | Julio y sus clientes |
+| Preview de cada PR (Vercel) | La misma de producción | Ver un cambio antes de mergear |
+| Docker local | Supabase en Docker | El profesor y las pruebas de carga |
+| CI | Postgres vacío | Pruebas automáticas de cada cambio |

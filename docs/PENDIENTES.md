@@ -148,6 +148,7 @@ la inversión. Verificar el arreglo en el teléfono, no solo en la computadora.
 | Aviso de producto agotado: productor-consumidor con cola, reintentos y DLQ (RN-45, ADR-005, módulo 7) | Construido el 5 de diciembre; migración 012 aplicada el 6; falta crear la cuenta de Resend y los secretos (docs/avisos.md) |
 | Migración `013`: permisos del consumidor de avisos (service_role) | El consumidor recibía 403; aplicada el 6 de diciembre |
 | Migración `014`: especificaciones en `json` para guardar su orden (RN-46) | Aplicada el 8 de diciembre; `docs/db-export.json` actualizado |
+| Ambiente de prueba en Docker (RF-31, notas de la defensa) | Construido el 8 de diciembre; falta probarlo en Windows con Docker Desktop. Siguiente: prueba de carga con k6 contra este ambiente |
 | ADR-006 con las respuestas del módulo 7 (peticiones inválidas, DoS, integridad, idempotencia) y caché de 10 s en `/api/health` | Hecho el 6 de diciembre |
 | Prueba de carga (módulo 7) contra una copia de la base | Pendiente: siguiente PR |
 | Respaldo de los datos | Pendiente |
