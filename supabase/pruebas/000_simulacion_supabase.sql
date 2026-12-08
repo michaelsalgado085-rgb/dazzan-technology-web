@@ -25,6 +25,39 @@ create table if not exists auth.users (id uuid primary key);
 -- La semilla del administrador busca al usuario por su correo.
 alter table auth.users add column if not exists email text;
 
+-- La semilla del ambiente de prueba crea su usuario con las columnas que
+-- Supabase Auth lee al iniciar sesion.
+alter table auth.users
+  add column if not exists instance_id uuid,
+  add column if not exists aud text,
+  add column if not exists role text,
+  add column if not exists encrypted_password text,
+  add column if not exists email_confirmed_at timestamptz,
+  add column if not exists raw_app_meta_data jsonb,
+  add column if not exists raw_user_meta_data jsonb,
+  add column if not exists created_at timestamptz,
+  add column if not exists updated_at timestamptz,
+  add column if not exists confirmation_token text,
+  add column if not exists email_change text,
+  add column if not exists email_change_token_new text,
+  add column if not exists recovery_token text;
+
+create table if not exists auth.identities (
+  id uuid primary key default gen_random_uuid(),
+  provider_id text not null,
+  user_id uuid not null references auth.users (id),
+  identity_data jsonb not null,
+  provider text not null,
+  last_sign_in_at timestamptz,
+  created_at timestamptz,
+  updated_at timestamptz,
+  unique (provider_id, provider)
+);
+
+-- En Supabase, pgcrypto (crypt, gen_salt) vive en el esquema extensions.
+create schema if not exists extensions;
+create extension if not exists pgcrypto with schema extensions;
+
 -- Supabase lee el usuario del token; aqui se lee de una variable de sesion.
 create or replace function auth.uid()
 returns uuid

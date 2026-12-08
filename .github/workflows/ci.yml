@@ -78,5 +78,16 @@ jobs:
           for vuelta in 1 2; do
             psql -X -q -v ON_ERROR_STOP=1 -d instalacion \
               -f supabase/pruebas/000_simulacion_supabase.sql \
-              -f supabase/instalacion-completa.sql
+              -f supabase/instalacion-completa.sql \
+              -f supabase/semillas/prueba.sql
           done
+          psql -X -q -v ON_ERROR_STOP=1 -d instalacion -f supabase/pruebas/semilla_prueba.sql
+
+      # La semilla de prueba nunca debe correr sobre datos reales: con un
+      # usuario que no es de prueba, tiene que detenerse con error.
+      - name: La semilla de prueba se niega a correr en una base real
+        run: |
+          psql -X -q -d instalacion -c "insert into auth.users (id, email) values (gen_random_uuid(), 'real@ejemplo.com')"
+          if psql -X -q -v ON_ERROR_STOP=1 -d instalacion -f supabase/semillas/prueba.sql; then
+            echo 'La semilla corrio sobre una base con usuarios reales'; exit 1
+          fi
