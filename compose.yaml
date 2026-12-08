@@ -1,0 +1,13 @@
+# Ambiente de prueba: la tienda y el panel en http://localhost:8080.
+# La base, el login y las fotos los levanta aparte el Supabase CLI
+# (npx supabase start). Todo junto: npm run docker:subir
+services:
+  tienda:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/usr/share/nginx/html:ro
+      # Reemplaza la conexion a la tienda real por la del Supabase local.
+      - ./docker/entorno-local.js:/usr/share/nginx/html/assets/js/entorno.js:ro
+      - ./docker/nginx.conf:/etc/nginx/conf.d/default.conf:ro

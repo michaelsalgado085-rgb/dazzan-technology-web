@@ -152,3 +152,8 @@ vite.config.ts.timestamp-*
 .vscode/
 *.log
 Thumbs.db
+
+# Ambiente de prueba en Docker: lo genera npm run docker:subir
+docker/entorno-local.js
+supabase/.branches
+supabase/.temp
