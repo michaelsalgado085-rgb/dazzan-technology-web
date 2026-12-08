@@ -10,6 +10,8 @@ Esquema de Supabase (Postgres). Las decisiones están en
 | `migraciones/` | Tablas, permisos, funciones y datos iniciales, numerados en orden | En Supabase |
 | `instalacion-completa.sql` | Todas las migraciones juntas, en orden. **Generado**: no se edita a mano | En Supabase, para armar la base desde cero |
 | `semillas/` | Datos que no pueden ir en el repositorio tal cual (el administrador) | En Supabase, después de instalar |
+| `semillas/prueba.sql` | Cuenta del profesor y 13 productos de ejemplo. Se niega a correr si la base tiene usuarios reales | Solo en el ambiente Docker (`npm run docker:subir`) |
+| `config.jsonc` | Configuración del Supabase CLI para el ambiente Docker | En la computadora de quien prueba |
 | `scripts/` | Utilidades de solo lectura: exportar el esquema a `docs/db-export.json` y listar las fotos sueltas | En Supabase, cuando haga falta |
 | `pruebas/` | Pruebas de las reglas, de RLS y de la instalación | Solo en CI, contra un Postgres vacío |
 

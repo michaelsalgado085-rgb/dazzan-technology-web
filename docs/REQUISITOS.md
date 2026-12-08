@@ -142,7 +142,7 @@ principal del proyecto.
 | RF-28 | Consultar las facturas emitidas y reimprimirlas. | Media | 3 | Construido |
 | RF-29 | Anular una factura conservando su número (RN-10). | Media | 3 | Construido |
 | RF-30 | Configurar los datos del negocio que salen en la factura y el número de la próxima factura (RN-40). Pantalla `/admin/negocio`. | Alta | 3 | Construido |
-| RF-31 | Cuenta de prueba para que el profesor use el panel sin tocar las facturas ni el inventario reales. Aceptado por el cliente el 19 de noviembre de 2026. Confirmado el 29 de noviembre de 2026: modo demo con datos de ejemplo; no toca la base real ni muestra clientes reales. | Alta | 3 | Pendiente |
+| RF-31 | Cuenta de prueba para que el profesor use el panel sin tocar las facturas ni el inventario reales. Aceptado por el cliente el 19 de noviembre de 2026. Confirmado el 29 de noviembre de 2026: modo demo con datos de ejemplo; no toca la base real ni muestra clientes reales. Construido el 8 de diciembre de 2026 como ambiente de prueba en Docker: cuenta `profesor@dazzan.local` que solo existe en la base local (README). | Alta | 3 | Construido |
 | RF-32 | Desde la tienda, un botón "Panel" visible solo con la sesión iniciada; desde el panel, un botón "Tienda". Un enlace "Acceso del personal" en el pie lleva al login. Pedido del cliente el 22 de noviembre de 2026. | Media | 3 | Construido |
 | RF-33 | Fotos de cada producto: una o varias, una marcada como portada, en carrusel al tocarla (RN-33). Pedido del cliente el 22 de noviembre de 2026. | Alta | 3 | Construido |
 | RF-34 | El formulario de producto no se pierde al salir de la app a mirar fotos o datos y volver (RN-35). Pedido de Michael el 23 de noviembre de 2026. | Alta | 3 | Construido |

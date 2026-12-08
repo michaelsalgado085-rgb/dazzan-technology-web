@@ -1,3 +1,5 @@
+import { ENTORNO } from './entorno.js';
+
 /**
  * Constantes del sistema.
  * Ningun otro modulo debe declarar valores fijos de negocio.
@@ -43,8 +45,8 @@ export const CONFIG = Object.freeze({
     ENLACE_INVENTARIO: 'https://dazzan-technology-web.vercel.app/admin'
   }),
   SUPABASE: Object.freeze({
-    URL: 'https://zcohmefgobkrmmxizcsr.supabase.co',
-    CLAVE_PUBLICA: 'sb_publishable_Ci--JcD7TYu646_Jj8n4vQ_dFgVHVIS'
+    URL: ENTORNO.SUPABASE_URL,
+    CLAVE_PUBLICA: ENTORNO.SUPABASE_CLAVE_PUBLICA
   }),
   // RN-02: un solo plazo para todo lo que se vende, sin importar el precio.
   GARANTIA_MESES: 3,

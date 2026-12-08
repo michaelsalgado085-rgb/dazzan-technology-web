@@ -1,0 +1,48 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  // Ambiente de prueba local (npm run docker:subir). No configura la base real:
+  // esa vive en supabase.com. Lo que no aparece aqui usa el valor por defecto
+  // del Supabase CLI.
+  "project_id": "dazzan-prueba",
+
+  "api": {
+    "port": 54321,
+    "schemas": ["public", "graphql_public"],
+    // Igual que la base real: una tabla nueva no se publica sola, necesita su
+    // GRANT en la migracion (ver 013).
+    "auto_expose_new_tables": false
+  },
+
+  "db": {
+    "port": 54322,
+    "major_version": 17,
+    // La base se arma con nuestras migraciones (ya juntas e idempotentes) y
+    // despues la semilla de prueba. No se usa la carpeta supabase/migrations.
+    "seed": {
+      "enabled": true,
+      "sql_paths": ["./instalacion-completa.sql", "./semillas/prueba.sql"]
+    }
+  },
+
+  "studio": {
+    // Para ver las tablas en el navegador: http://localhost:54323
+    "enabled": true,
+    "port": 54323
+  },
+
+  "auth": {
+    "site_url": "http://localhost:8080",
+    "additional_redirect_urls": ["http://127.0.0.1:8080"],
+    // Solo entra la cuenta de la semilla: nadie puede registrarse.
+    "enable_signup": false,
+    "email": {
+      "enable_confirmations": false
+    }
+  },
+
+  // Lo que el proyecto no usa no se descarga ni se levanta.
+  "realtime": { "enabled": false },
+  "local_smtp": { "enabled": false },
+  "edge_runtime": { "enabled": false },
+  "analytics": { "enabled": false }
+}

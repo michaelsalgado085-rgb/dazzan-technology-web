@@ -77,6 +77,46 @@ npm install
 Para ver el sitio: abrir la carpeta en Visual Studio Code, instalar la extensión
 **Live Server** y hacer clic derecho sobre `index.html` → *Open with Live Server*.
 
+## Ambiente de prueba en Docker
+
+Levanta todo el proyecto en la propia computadora, con una base de prueba que
+no toca la base real: la tienda, el panel, el login, las fotos y Studio para
+ver las tablas.
+
+Requisitos: [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+abierto y Node.js 20 o más.
+
+```bash
+git clone https://github.com/michaelsalgado085-rgb/dazzan-technology-web.git
+cd dazzan-technology-web
+npm install
+npm run docker:subir
+```
+
+La primera vez descarga las imágenes de Supabase (unos minutos). Después:
+
+| Qué | Dónde |
+|---|---|
+| Tienda | http://localhost:8080 |
+| Panel | http://localhost:8080/login |
+| Tablas (Supabase Studio) | http://localhost:54323 |
+
+**Cuenta de prueba del panel:** `profesor@dazzan.local`, contraseña
+`Dazzan2026`. Solo existe en esta base local: en la tienda real no sirve. La
+crea `supabase/semillas/prueba.sql` junto con 13 productos de ejemplo; la
+factura impresa dice "PRUEBA".
+
+| Comando | Qué hace |
+|---|---|
+| `npm run docker:subir` | Levanta Supabase local y la tienda |
+| `npm run docker:reiniciar-datos` | Borra los datos de prueba y los vuelve a cargar |
+| `npm run docker:bajar` | Apaga todo (los datos se conservan) |
+
+Lo que no corre en el ambiente local: el envío de correos de aviso (necesita
+Resend; el aviso sí se crea y se ve en el panel), `/api/health` (función de
+Vercel) y el modo sin conexión de la tienda (el service worker solo guarda el
+catálogo de la base real).
+
 ## Pruebas
 
 ```bash

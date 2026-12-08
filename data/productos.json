@@ -10,11 +10,11 @@
     "stock": 2,
     "descripcion": "Equipo de gama alta en excelente estado estetico, bateria con 92% de salud.",
     "especificaciones": {
-      "Procesador": "Apple M1 Pro 8 nucleos",
-      "Memoria": "16 GB unificada",
+      "CPU": "Apple M1 Pro 8 nucleos",
+      "SO": "macOS Sonoma",
+      "RAM": "16 GB unificada",
       "Almacenamiento": "512 GB SSD",
-      "Pantalla": "14.2 pulgadas Liquid Retina XDR",
-      "Sistema": "macOS Sonoma"
+      "Pantalla": "14.2 pulgadas Liquid Retina XDR"
     }
   },
   {
@@ -27,11 +27,11 @@
     "stock": 4,
     "descripcion": "Laptop empresarial robusta, teclado retroiluminado, ideal para oficina y estudio.",
     "especificaciones": {
-      "Procesador": "Intel Core i5-8350U",
-      "Memoria": "16 GB DDR4",
+      "CPU": "Intel Core i5-8350U",
+      "SO": "Windows 11 Pro",
+      "RAM": "16 GB DDR4",
       "Almacenamiento": "256 GB SSD NVMe",
-      "Pantalla": "14 pulgadas Full HD IPS",
-      "Sistema": "Windows 11 Pro"
+      "Pantalla": "14 pulgadas Full HD IPS"
     }
   },
   {
@@ -44,11 +44,11 @@
     "stock": 3,
     "descripcion": "Generacion reciente, chasis sin detalles, lista para trabajo pesado de oficina.",
     "especificaciones": {
-      "Procesador": "Intel Core i7-1165G7",
-      "Memoria": "16 GB DDR4",
+      "CPU": "Intel Core i7-1165G7",
+      "SO": "Windows 11 Pro",
+      "RAM": "16 GB DDR4",
       "Almacenamiento": "512 GB SSD NVMe",
-      "Pantalla": "14 pulgadas Full HD",
-      "Sistema": "Windows 11 Pro"
+      "Pantalla": "14 pulgadas Full HD"
     }
   },
   {
@@ -62,11 +62,11 @@
     "stock": 5,
     "descripcion": "Opcion economica confiable para estudiantes. Ligera y con buena autonomia.",
     "especificaciones": {
-      "Procesador": "Intel Core i5-8265U",
-      "Memoria": "8 GB DDR4",
+      "CPU": "Intel Core i5-8265U",
+      "SO": "Windows 11 Pro",
+      "RAM": "8 GB DDR4",
       "Almacenamiento": "256 GB SSD",
-      "Pantalla": "14 pulgadas Full HD",
-      "Sistema": "Windows 11 Pro"
+      "Pantalla": "14 pulgadas Full HD"
     }
   },
   {
