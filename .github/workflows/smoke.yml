@@ -1,0 +1,53 @@
+# Smoke test despues de cada deploy a produccion (modulo 8: "smoke test
+# despues de cada deploy"; ver docs/OPERACION.md). Vercel le avisa a GitHub
+# cuando termina un deploy; si es de produccion y salio bien, aqui se revisa
+# que la tienda real conteste. Si algo falla, la corrida queda en rojo y
+# GitHub le manda un correo al duenio del repositorio: es la senal para hacer
+# rollback.
+name: Smoke test
+
+# Solo este evento: un push a una rama experimental no dispara nada aqui
+# (leccion del modulo 8 sobre triggers revisados).
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+
+jobs:
+  produccion:
+    name: Revisar produccion despues del deploy
+    # Los previews de Vercel piden inicio de sesion, asi que solo se revisa
+    # produccion, que es lo que ven los clientes.
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITIO: https://dazzan-technology-web.vercel.app
+      COMMIT: ${{ github.event.deployment.sha }}
+    steps:
+      - name: La tienda carga
+        run: |
+          curl --fail --silent --show-error --max-time 20 --retry 3 --retry-delay 10 \
+            "$SITIO/" | grep -q 'Dazzan'
+
+      # El healthcheck dice que commit esta publicado: asi se comprueba que la
+      # URL publica ya sirve este deploy y no el anterior.
+      - name: El healthcheck responde ok y es este deploy
+        run: |
+          for intento in 1 2 3 4 5 6; do
+            cuerpo=$(curl --silent --max-time 20 "$SITIO/api/health" || true)
+            echo "Intento $intento: $cuerpo"
+            if echo "$cuerpo" | grep -q '"estado":"ok"' && echo "$cuerpo" | grep -q "\"commit\":\"${COMMIT:0:7}\""; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "Produccion no responde ok con el commit ${COMMIT:0:7}"
+          exit 1
+
+      - name: El panel sigue protegido
+        run: |
+          codigo=$(curl --silent --output /dev/null --write-out '%{http_code}' --max-time 20 "$SITIO/admin")
+          echo "Sin sesion, /admin responde $codigo"
+          test "$codigo" = "307" || test "$codigo" = "308"
