@@ -3,6 +3,7 @@ import {
   buscarProductos,
   filtrarPorCategoria,
   filtrarPorPrecio,
+  hayFiltrosActivos,
   limitesDePrecio,
   ordenarProductos,
   paginaDeProductos,
@@ -12,7 +13,7 @@ import { cargarCatalogo } from '../../casos-de-uso/cargar-catalogo.js';
 import { crearRepositorioProductos } from '../salida/crear-repositorio-productos.js';
 import { agregarLinea, quitarLinea } from '../../dominio/cotizacion.js';
 import { enlaceConsulta, enlaceWhatsApp } from '../salida/whatsapp.js';
-import { rejillaProductos, textoContador } from './vista-producto.js';
+import { rejillaProductos, textoContador, tituloCatalogo } from './vista-producto.js';
 import { panelCotizacion, unidadesTotales } from './vista-cotizacion.js';
 import { observarRevelado } from './revelar.js';
 import { exigirConexionAlEnviar, vigilarConexion } from './conexion.js';
@@ -47,6 +48,7 @@ function capturarElementos() {
   elementos.filtros = document.querySelector('#filtros');
   elementos.orden = document.querySelector('#orden');
   elementos.contador = document.querySelector('#contador');
+  elementos.tituloCatalogo = document.querySelector('#titulo-catalogo');
   elementos.panel = document.querySelector('#panel-cotizacion');
   elementos.insignia = document.querySelector('#insignia-lista');
   elementos.whatsapp = document.querySelector('#enviar-whatsapp');
@@ -90,6 +92,7 @@ function pintarCatalogo({ seguir = false } = {}) {
   elementos.contador.textContent = textoContador(pagina.visibles.length, pagina.total);
   elementos.verMas.hidden = pagina.quedan === 0;
   elementos.ofertas.mostrarSegun(estado);
+  elementos.tituloCatalogo.textContent = tituloCatalogo(hayFiltrosActivos(estado));
 }
 
 function pintarCotizacion() {

@@ -101,6 +101,26 @@
   }
 }
 
+/* Titulo del catalogo (RN-48): sobrio, para separar el catalogo de la franja
+   de ofertas sin competir con ella. El contador va a la derecha. */
+.catalogo__encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--borde);
+}
+
+.catalogo__titulo {
+  margin: 0;
+  color: var(--texto);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
 /* Nosotros y contacto (RF-14, RF-15): una franja oscura antes del pie. */
 .nosotros {
   padding: 3rem 0;

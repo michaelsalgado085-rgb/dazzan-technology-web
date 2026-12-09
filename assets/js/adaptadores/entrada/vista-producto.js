@@ -157,6 +157,14 @@ export function rejillaProductos(productos, termino = '', enlaceConsulta = null)
 }
 
 /**
+ * RN-48: el titulo del catalogo. Mientras el cliente busca o filtra ya no son
+ * todos los productos, sino los que coinciden.
+ */
+export function tituloCatalogo(filtrando) {
+  return filtrando ? 'Resultados' : 'Todos los productos';
+}
+
+/**
  * Texto que informa cuantos productos se estan mostrando.
  */
 export function textoContador(cantidad, total = cantidad) {
