@@ -18,7 +18,7 @@ import {
  */
 export function aNumero(texto = '') {
   const limpio = texto.trim().replace(',', '.');
-  return limpio === '' ? NaN : Number(limpio);
+  return limpio === '' ? Number.NaN : Number(limpio);
 }
 
 function campo(formulario, nombre) {

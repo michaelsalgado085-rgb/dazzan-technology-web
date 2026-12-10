@@ -50,6 +50,8 @@ export function elementosDelPanel() {
 /**
  * @param {(perfil: object) => Promise<void>} alEntrar lo que la pagina hace
  *   con la sesion confirmada.
+ * Nunca rechaza: muestra sus propios errores en la pagina. Por eso quien la
+ * llama la marca con void en vez de esperarla.
  */
 export async function arrancarPaginaPrivada(alEntrar) {
   document.querySelector('#salir').addEventListener('click', salir);

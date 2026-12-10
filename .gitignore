@@ -19,7 +19,10 @@ pids
 lib-cov
 
 # Coverage directory used by tools like istanbul
-coverage
+# La cobertura se genera con npm run coverage; solo el resumen va al repo
+# porque el entregable 12 lo lee de aqui.
+coverage/*
+!coverage/coverage-summary.json
 *.lcov
 
 # nyc test coverage
