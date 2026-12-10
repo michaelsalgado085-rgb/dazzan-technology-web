@@ -20,10 +20,10 @@ async function serviciosConSesionVigente() {
   };
 }
 
-arrancarPaginaPrivada(async (perfil) => {
+void arrancarPaginaPrivada(async (perfil) => {
   const nombre = perfil.nombre.split(' ')[0];
   document.querySelector('#saludo-panel').textContent = `${saludoSegunHora(new Date().getHours())}, ${nombre}`;
   // RN-45: los avisos fallidos cargan aparte; si fallan, el inventario igual abre.
-  iniciarAvisos(document.querySelector('#avisos-fallidos'), async () => crearAvisosSupabase(await tokenVigente()));
+  void iniciarAvisos(document.querySelector('#avisos-fallidos'), async () => crearAvisosSupabase(await tokenVigente()));
   await iniciarInventario(serviciosConSesionVigente, crearBorradorNavegador());
 });

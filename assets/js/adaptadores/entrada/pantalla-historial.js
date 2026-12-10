@@ -80,7 +80,7 @@ function conectar(obtenerServicios) {
   el['buscar-facturas'].addEventListener('submit', (evento) => {
     evento.preventDefault();
     estado.termino = el['termino-factura'].value;
-    cargar(obtenerServicios);
+    void cargar(obtenerServicios);
   });
   el['ver-mas'].addEventListener('click', () => cargar(obtenerServicios, { siguientes: true }));
   el['lista-facturas'].addEventListener('click', abrir);

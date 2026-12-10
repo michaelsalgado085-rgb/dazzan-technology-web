@@ -50,4 +50,5 @@ async function iniciar() {
   }
 }
 
-iniciar();
+// Si no se puede revisar la sesion (sin internet), queda el formulario para entrar.
+iniciar().catch(() => null);

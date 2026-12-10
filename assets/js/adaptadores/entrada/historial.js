@@ -16,7 +16,7 @@ async function serviciosConSesionVigente() {
   };
 }
 
-arrancarPaginaPrivada(async () => {
+void arrancarPaginaPrivada(async () => {
   conectarImpresion({
     hoja: document.querySelector('#hoja-impresion'),
     zona: document.querySelector('#detalle-factura'),

@@ -10,4 +10,4 @@ async function repositorioConSesionVigente() {
   return crearConfiguracionSupabase(await tokenVigente());
 }
 
-arrancarPaginaPrivada(() => iniciarNegocio(repositorioConSesionVigente));
+void arrancarPaginaPrivada(() => iniciarNegocio(repositorioConSesionVigente));
