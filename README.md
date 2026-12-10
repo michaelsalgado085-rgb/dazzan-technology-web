@@ -126,6 +126,16 @@ npm run coverage  # reporte de cobertura
 npm run lint      # análisis estático
 ```
 
+**Cobertura.** `npm run coverage` mide el código con lógica: `dominio/`,
+`casos-de-uso/`, `adaptadores/salida/`, `api/` y `scripts/`. La capa
+`adaptadores/entrada/` queda fuera a propósito: solo conecta botones y
+pantallas con esa lógica (la arquitectura hexagonal lo exige y
+`tests/arquitectura.test.js` lo vigila), y se prueba en el navegador. Con ese
+alcance la cobertura de líneas supera el 95%; contando también la capa de
+entrada, ronda el 56%. El CI falla si baja del 60% (`vitest.config.js`).
+SonarCloud usa el mismo reporte y el mismo alcance
+(`sonar-project.properties`), así que da el mismo número.
+
 ## Pipeline y operación
 
 En cada pull request y en cada push a `main`, `.github/workflows/ci.yml` corre
