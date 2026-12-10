@@ -33,8 +33,10 @@ jobs:
       - name: Revisar estilo de codigo
         run: npm run lint
 
-      - name: Ejecutar pruebas unitarias
-        run: npm test
+      # Corre las pruebas midiendo la cobertura: si baja del minimo de
+      # vitest.config.js, este paso falla.
+      - name: Ejecutar pruebas con cobertura
+        run: npm run coverage
 
         
   base-de-datos:
