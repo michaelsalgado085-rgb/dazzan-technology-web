@@ -126,8 +126,22 @@ npm run coverage  # reporte de cobertura
 npm run lint      # análisis estático
 ```
 
-La integración continua ejecuta `lint` y `test` en cada push y en cada pull
-request hacia `main`.
+## Pipeline y operación
+
+En cada pull request y en cada push a `main`, `.github/workflows/ci.yml` corre
+en una máquina limpia:
+
+1. `npm audit --audit-level=high`: dependencias sin vulnerabilidades altas.
+2. `npm run lint` y `npm test`.
+3. Las migraciones y las pruebas SQL en un Postgres vacío, y la instalación
+   completa desde cero dos veces (idempotencia).
+
+`main` solo acepta cambios por PR con esos checks en verde. Al mergear, Vercel
+publica producción solo y `.github/workflows/smoke.yml` comprueba que la
+tienda carga, que `/api/health` responde con el commit nuevo y que el panel
+sigue protegido. Si falla: rollback de un clic en Vercel, explicado en
+[docs/OPERACION.md](docs/OPERACION.md), junto con lo que no se implementó y
+por qué.
 
 ---
 
@@ -153,6 +167,7 @@ sobre fondo claro.
 - [Requisitos](docs/REQUISITOS.md) — alcance, reglas de negocio y modelo de datos
 - [Estándares de código](docs/ESTANDARES.md)
 - [Decisiones técnicas](docs/DECISIONES.md)
+- [Operación: deploy, smoke test y rollback](docs/OPERACION.md)
 - [Guía de contribución](CONTRIBUTING.md)
 
 ## Cliente

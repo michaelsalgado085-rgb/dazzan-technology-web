@@ -24,6 +24,12 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
+      # Modulo 8, principio 10: la revision de dependencias la hace el
+      # pipeline, no la memoria de alguien. Falla con vulnerabilidades altas o
+      # criticas; las moderadas se ven en el log y se arreglan en su PR.
+      - name: Auditar dependencias
+        run: npm audit --audit-level=high
+
       - name: Revisar estilo de codigo
         run: npm run lint
 
