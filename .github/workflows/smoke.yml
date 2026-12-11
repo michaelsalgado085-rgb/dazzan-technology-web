@@ -1,15 +1,20 @@
 # Smoke test despues de cada deploy a produccion (modulo 8: "smoke test
-# despues de cada deploy"; ver docs/OPERACION.md). Vercel le avisa a GitHub
-# cuando termina un deploy; si es de produccion y salio bien, aqui se revisa
+# despues de cada deploy"; ver docs/OPERACION.md). Cuando Vercel termina
+# bien un deploy de produccion, aqui se revisa
 # que la tienda real conteste. Si algo falla, la corrida queda en rojo y
 # GitHub le manda un correo al duenio del repositorio: es la senal para hacer
 # rollback.
 name: Smoke test
 
-# Solo este evento: un push a una rama experimental no dispara nada aqui
-# (leccion del modulo 8 sobre triggers revisados).
+# Vercel avisa con un repository_dispatch "vercel.deployment.success" (su
+# forma recomendada; el evento deployment_status no le llegaba a este repo).
+# Tambien se puede correr a mano desde Actions. Un push a una rama no
+# dispara nada aqui (leccion del modulo 8 sobre triggers revisados).
 on:
-  deployment_status:
+  repository_dispatch:
+    types:
+      - 'vercel.deployment.success'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -19,12 +24,13 @@ jobs:
     name: Revisar produccion despues del deploy
     # Los previews de Vercel piden inicio de sesion, asi que solo se revisa
     # produccion, que es lo que ven los clientes.
-    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    if: github.event_name == 'workflow_dispatch' || github.event.client_payload.environment == 'production'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
       SITIO: https://dazzan-technology-web.vercel.app
-      COMMIT: ${{ github.event.deployment.sha }}
+      # Vacio al correrlo a mano: entonces solo se exige que responda ok.
+      COMMIT: ${{ github.event.client_payload.git.sha }}
     steps:
       - name: La tienda carga
         run: |
@@ -38,7 +44,7 @@ jobs:
           for intento in 1 2 3 4 5 6; do
             cuerpo=$(curl --silent --max-time 20 "$SITIO/api/health" || true)
             echo "Intento $intento: $cuerpo"
-            if echo "$cuerpo" | grep -q '"estado":"ok"' && echo "$cuerpo" | grep -q "\"commit\":\"${COMMIT:0:7}\""; then
+            if echo "$cuerpo" | grep -q '"estado":"ok"' && { [ -z "$COMMIT" ] || echo "$cuerpo" | grep -q "\"commit\":\"${COMMIT:0:7}\""; }; then
               exit 0
             fi
             sleep 10
