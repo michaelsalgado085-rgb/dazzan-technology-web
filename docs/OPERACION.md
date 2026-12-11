@@ -13,7 +13,7 @@ abuso y caídas, `docs/adr/ADR-006-robustez.md`.
 | 3. Preview | Vercel publica el PR en una URL propia para revisarlo | Vercel |
 | 4. Merge | Solo si el CI está en verde: la regla de `main` lo exige (PR obligatorio, los dos checks requeridos, sin force push ni borrar la rama) | Yo: es el botón manual de la entrega continua |
 | 5. Deploy a producción | Vercel publica `main` solo, sin copiar archivos a mano | Vercel |
-| 6. Smoke test (`.github/workflows/smoke.yml`) | La tienda carga, `/api/health` responde `ok` con el commit recién publicado y `/admin` sin sesión manda al login | GitHub Actions |
+| 6. Smoke test (`.github/workflows/smoke.yml`) | Vercel avisa a GitHub con el evento `vercel.deployment.success`. La tienda carga, `/api/health` responde `ok` con el commit recién publicado y `/admin` sin sesión manda al login. También se corre a mano: Actions → Smoke test → **Run workflow** | GitHub Actions |
 
 Si una migración viene en el PR, se aplica en el SQL Editor de Supabase
 **antes** del merge, porque el código nuevo la necesita (ver
