@@ -149,6 +149,7 @@ la inversión. Verificar el arreglo en el teléfono, no solo en la computadora.
 | Migración `013`: permisos del consumidor de avisos (service_role) | El consumidor recibía 403; aplicada el 6 de diciembre |
 | Migración `014`: especificaciones en `json` para guardar su orden (RN-46) | Aplicada el 8 de diciembre; `docs/db-export.json` actualizado |
 | Ambiente de prueba en Docker (RF-31, notas de la defensa) | Construido el 8 de diciembre; falta probarlo en Windows con Docker Desktop. Siguiente: prueba de carga con k6 contra este ambiente |
+| Migración `015`: número correlativo de las cotizaciones (RF-39, ADR-007) | Pendiente de aplicar en Supabase y actualizar `docs/db-export.json` |
 | ADR-006 con las respuestas del módulo 7 (peticiones inválidas, DoS, integridad, idempotencia) y caché de 10 s en `/api/health` | Hecho el 6 de diciembre |
 | Prueba de carga (módulo 7) contra una copia de la base | Pendiente: siguiente PR |
 | Respaldo de los datos | Pendiente |
