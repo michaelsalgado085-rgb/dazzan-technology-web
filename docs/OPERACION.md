@@ -85,6 +85,7 @@ evento.
 | Rollback documentado | Sí (esta página) |
 | Auditoría de dependencias | Sí (`npm audit --audit-level=high` en CI) |
 | Logs estructurados en JSON | Sí, en `api/` (ver "Logs") |
+| Alerta si la página se cae | Sí: UptimeRobot (plan gratis) revisa `/api/health` cada 5 minutos y avisa por correo si no responde 200; como `/api/health` consulta la base, también avisa si se cae Supabase |
 | Métricas por endpoint y dashboards | No. Los logs ya traen duración y código por petición; con más tráfico se agregarían |
 | Alerta de presupuesto | No hace falta: planes gratis sin tarjeta, que se cortan en el límite en vez de cobrar (DEFENSA, "Límites y costos") |
 | Canary | No. Con un solo local y poco tráfico no hay a quién comparar; con más tráfico se agregaría junto con métricas por endpoint |

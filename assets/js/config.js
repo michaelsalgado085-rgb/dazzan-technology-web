@@ -59,6 +59,20 @@ export const CONFIG = Object.freeze({
   CATALOGO_PAGINA: Object.freeze({ CELULAR: 12, COMPUTADORA: 24, ANCHO_COMPUTADORA: '(min-width: 64rem)' }),
   // RN-40: el RTN del negocio tiene 14 digitos; se guarda sin guiones.
   RTN_DIGITOS: 14,
+  // RF-39: cotizacion para empresas. El ISV se desglosa de precios que ya lo
+  // incluyen (como en la tienda) y solo en las lineas que lo llevan.
+  COTIZACION_EMPRESA: Object.freeze({
+    ISV: 0.15,
+    VALIDEZ_DIAS: 15,
+    MAXIMO_LINEAS: 20,
+    PREFIJO: 'COT-',
+    DIGITOS_NUMERO: 4,
+    NOTAS: Object.freeze([
+      'Precios sujetos a existencias.',
+      'Productos con garantía de 3 meses.',
+      'Descuentos aplican únicamente pagando en efectivo o transferencia.'
+    ])
+  }),
   // RF-17: cuantas ofertas se muestran arriba del catalogo.
   OFERTAS_MAXIMAS: 4,
   // RF-24: cuantos productos se ofrecen a la vez al buscar en la factura.
