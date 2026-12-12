@@ -135,6 +135,9 @@ alcance la cobertura de líneas supera el 95%; contando también la capa de
 entrada, ronda el 56%. El CI falla si baja del 60% (`vitest.config.js`).
 SonarCloud usa el mismo reporte y el mismo alcance
 (`sonar-project.properties`), así que da el mismo número.
+`coverage/coverage-summary.json`, el resumen que lee el entregable 12, solo
+se actualiza a propósito con `npm run coverage:resumen`, cuando cambia el
+número: guarda las rutas de la computadora donde se genera.
 
 ## Pipeline y operación
 

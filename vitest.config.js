@@ -11,7 +11,12 @@ export default defineConfig({
       // navegador. Contando todo, la cobertura de lineas es menor: ver README.
       include: ['assets/js/**/*.js', 'api/**/*.js', 'scripts/**/*.js'],
       exclude: ['assets/js/adaptadores/entrada/**'],
-      reporter: ['text-summary', 'json-summary', 'lcov'],
+      // json-summary no va aqui: el resumen del repo guarda rutas de la
+      // computadora que lo genera, y se cambiaria cada vez que alguien corre
+      // la cobertura. Se actualiza a proposito con npm run coverage:resumen.
+      reporter: ['text-summary', 'lcov'],
+      // Sin borrar la carpeta antes de medir, para no perder ese resumen.
+      clean: false,
       // Si la cobertura baja de lo que exige el curso, el CI falla.
       thresholds: { lines: 60 }
     }
