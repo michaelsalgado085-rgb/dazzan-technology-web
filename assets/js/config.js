@@ -35,6 +35,8 @@ export const CONFIG = Object.freeze({
   // CACHE_MS (ADR-006): el resultado se reusa 10 s; mil visitas a /api/health
   // no se vuelven mil consultas a la base.
   SALUD: Object.freeze({ LIMITE_MS: 3000, CACHE_MS: 10000 }),
+  // Modulo 8: logs de api/ en JSON, una linea por peticion, nunca sin limite.
+  REGISTRO: Object.freeze({ LARGO_MAXIMO_TEXTO: 200 }),
   // RN-45 y ADR-005: aviso por correo cuando un producto se agota.
   AVISOS: Object.freeze({
     // Espera antes de cada reintento; despues del ultimo, el aviso falla (DLQ).

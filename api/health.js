@@ -1,3 +1,4 @@
+import { idDePeticion, registrar } from './_registro.js';
 import { conCache, respuestaDeSalud, revisarBaseDeDatos } from './_salud.js';
 
 // Vive mientras la instancia de Vercel siga despierta (ADR-006).
@@ -11,6 +12,7 @@ const revisarConCache = conCache(() => revisarBaseDeDatos());
  * tener que cargar y analizar el HTML. La logica vive en _salud.js.
  */
 export default async function handler(peticion, respuesta) {
+  const inicio = Date.now();
   const { codigo, cuerpo } = respuestaDeSalud(await revisarConCache(), {
     servicio: 'dazzan-technology-web',
     version: process.env.npm_package_version ?? '0.2.0',
@@ -21,4 +23,12 @@ export default async function handler(peticion, respuesta) {
   respuesta.setHeader('Content-Type', 'application/json; charset=utf-8');
   respuesta.setHeader('Cache-Control', 'no-store');
   respuesta.status(codigo).json(cuerpo);
+  registrar({
+    evento: 'salud',
+    ruta: '/api/health',
+    estado: codigo,
+    duracion_ms: Date.now() - inicio,
+    base_de_datos: cuerpo.dependencias.base_de_datos.estado,
+    id: idDePeticion(peticion)
+  });
 }
