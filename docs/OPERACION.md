@@ -13,7 +13,7 @@ abuso y caídas, `docs/adr/ADR-006-robustez.md`.
 | 3. Preview | Vercel publica el PR en una URL propia para revisarlo | Vercel |
 | 4. Merge | Solo si el CI está en verde: la regla de `main` lo exige (PR obligatorio, los dos checks requeridos, sin force push ni borrar la rama) | Yo: es el botón manual de la entrega continua |
 | 5. Deploy a producción | Vercel publica `main` solo, sin copiar archivos a mano | Vercel |
-| 6. Smoke test (`.github/workflows/smoke.yml`) | Vercel avisa a GitHub con el evento `vercel.deployment.success`. La tienda carga, `/api/health` responde `ok` con el commit recién publicado y `/admin` sin sesión manda al login. También se corre a mano: Actions → Smoke test → **Run workflow** | GitHub Actions |
+| 6. Smoke test (`.github/workflows/smoke.yml`) | Vercel avisa a GitHub con el evento `vercel.deployment.success` (en Vercel → Settings → Git, **`repository_dispatch` Events** encendido). La tienda carga, `/api/health` responde `ok` con el commit recién publicado y `/admin` sin sesión manda al login. También se corre a mano: Actions → Smoke test → **Run workflow** | GitHub Actions |
 
 Si una migración viene en el PR, se aplica en el SQL Editor de Supabase
 **antes** del merge, porque el código nuevo la necesita (ver
@@ -63,6 +63,16 @@ restaurar. Por eso:
   copia: el código anterior las ignora, así que el rollback del sitio sigue
   funcionando.
 
+## Logs
+
+Las funciones de `api/` escriben una línea JSON por petición
+(`api/_registro.js`): `momento`, `nivel` (info, aviso o error según el código
+HTTP), `evento`, `ruta`, `estado`, `duracion_ms`, el `id` que Vercel le pone a
+la petición y, en los avisos, los conteos de la corrida. Solo valores simples
+y textos recortados a 200 caracteres: nunca correos, llaves ni datos de
+clientes. Se ven en Vercel → proyecto → **Logs**, y se filtran por nivel o por
+evento.
+
 ## Qué corre y qué no (proporción para un proyecto de este tamaño)
 
 | Práctica del módulo 8 | Estado |
@@ -74,6 +84,8 @@ restaurar. Por eso:
 | Smoke test después del deploy | Sí (`smoke.yml`) |
 | Rollback documentado | Sí (esta página) |
 | Auditoría de dependencias | Sí (`npm audit --audit-level=high` en CI) |
+| Logs estructurados en JSON | Sí, en `api/` (ver "Logs") |
+| Métricas por endpoint y dashboards | No. Los logs ya traen duración y código por petición; con más tráfico se agregarían |
 | Alerta de presupuesto | No hace falta: planes gratis sin tarjeta, que se cortan en el límite en vez de cobrar (DEFENSA, "Límites y costos") |
 | Canary | No. Con un solo local y poco tráfico no hay a quién comparar; con más tráfico se agregaría junto con métricas por endpoint |
 | Staging completo | No. Cumplen ese papel el preview de cada PR y el ambiente Docker local |
