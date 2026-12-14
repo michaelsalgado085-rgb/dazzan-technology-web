@@ -13,6 +13,14 @@ select pg_temp.afirmar(
 );
 rollback;
 
+-- RN-54: Julio elige desde donde siguen, y puede bajarlo (no es documento fiscal).
+begin;
+select pg_temp.como_administrador();
+update public.configuracion set proxima_cotizacion = 50 where id = 1;
+update public.configuracion set proxima_cotizacion = 7 where id = 1;
+select pg_temp.afirmar(public.tomar_numero_cotizacion() = 7, 'el administrador elige el numero, aunque sea menor');
+rollback;
+
 begin;
 select pg_temp.como_visitante();
 select pg_temp.afirmar_error('select public.tomar_numero_cotizacion()', '42501',

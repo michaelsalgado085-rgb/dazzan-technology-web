@@ -17,10 +17,11 @@ const ACTUALES = {
   enlaceMapa: 'https://maps.app.goo.gl/gRzq7hwMTLadv3uM7',
   tiktok: '',
   facebook: '',
-  proximaFactura: 13
+  proximaFactura: 13,
+  proximaCotizacion: 5
 };
 // El formulario entrega todo como texto.
-const formulario = (cambios = {}) => ({ ...ACTUALES, proximaFactura: '13', ...cambios });
+const formulario = (cambios = {}) => ({ ...ACTUALES, proximaFactura: '13', proximaCotizacion: '5', ...cambios });
 
 function repositorioFalso() {
   const guardados = [];

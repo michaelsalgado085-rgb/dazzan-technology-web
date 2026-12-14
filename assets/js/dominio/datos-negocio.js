@@ -2,7 +2,8 @@ import { CONFIG } from '../config.js';
 import { erroresContacto, limpiarContacto } from './contacto.js';
 
 /**
- * Reglas de los datos del negocio que salen en la factura (RF-30, RN-40).
+ * Reglas de los datos del negocio que salen en la factura y en la cotizacion
+ * para empresas (RF-30, RN-40, RN-54).
  * Recibe lo que se escribio en el formulario y devuelve datos limpios o la
  * lista de errores; no sabe de pantallas ni de Supabase.
  */
@@ -32,6 +33,7 @@ export function limpiarDatosNegocio(formulario) {
   Object.assign(limpios, limpiarContacto(formulario));
   limpios.rtn = texto(formulario.rtn).replace(/\D/g, '');
   limpios.proximaFactura = Number(texto(formulario.proximaFactura));
+  limpios.proximaCotizacion = Number(texto(formulario.proximaCotizacion));
   return limpios;
 }
 
@@ -46,6 +48,12 @@ function erroresDelNumero(nuevo, actual) {
   return [];
 }
 
+// RN-54: Julio decide desde que numero siguen las cotizaciones. Puede bajarlo
+// (no son documentos fiscales y no se guardan, ADR-007); la pantalla avisa.
+function erroresDeCotizacion(numero) {
+  return Number.isInteger(numero) && numero >= 1 ? [] : ['El número de la próxima cotización debe ser un número entero de 1 o más.'];
+}
+
 /**
  * @param {object} limpios lo que devuelve limpiarDatosNegocio
  * @param {number} proximaActual el numero guardado ahora
@@ -56,7 +64,12 @@ export function erroresDatosNegocio(limpios, proximaActual, digitosRtn = CONFIG.
   if (limpios.rtn !== '' && limpios.rtn.length !== digitosRtn) {
     errores.push(`El RTN lleva ${digitosRtn} dígitos; tiene ${limpios.rtn.length}.`);
   }
-  return [...errores, ...erroresContacto(limpios), ...erroresDelNumero(limpios.proximaFactura, proximaActual)];
+  return [
+    ...errores,
+    ...erroresContacto(limpios),
+    ...erroresDelNumero(limpios.proximaFactura, proximaActual),
+    ...erroresDeCotizacion(limpios.proximaCotizacion)
+  ];
 }
 
 /**

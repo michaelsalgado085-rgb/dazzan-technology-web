@@ -111,6 +111,7 @@ principal del proyecto.
 | RN-51 | Cotización: número correlativo COT-0001, COT-0002… y fecha. El número no se reutiliza aunque la cotización no se guarde. Confirmado por Julio el 12 de diciembre de 2026. |
 | RN-52 | Cotización: válida por 15 días desde su fecha. Lleva las notas "Precios sujetos a existencias", "Productos con garantía de 3 meses" y "Descuentos aplican únicamente pagando en efectivo o transferencia". Sin firma ni sello, siempre en lempiras. Datos del emisor y del pie: los mismos de la factura. Del cliente: nombre de la empresa y RTN (opcional, 14 dígitos). Confirmado por Julio el 12 de diciembre de 2026. |
 | RN-53 | Cotización: no se guarda; se imprime o se guarda en PDF y se manda por WhatsApp o correo. Mientras se llena hay un borrador en el navegador. "Convertir en factura" abre la factura nueva con la empresa y los productos del inventario; los escritos a mano no pasan y se avisan por nombre. Confirmado por Julio el 12 de diciembre de 2026. |
+| RN-54 | El número de la próxima cotización se cambia en Datos del negocio: entero de 1 o más. A diferencia de la factura puede bajar, porque la cotización no es documento fiscal ni se guarda (ADR-007); si se baja, la pantalla avisa que se pueden repetir números ya enviados. Pedido por Michael el 14 de diciembre de 2026. |
 
 ---
 
@@ -147,7 +148,7 @@ principal del proyecto.
 | RF-27 | Al emitir la factura, descontar las existencias. Un producto sin existencias deja de ofrecerse. | Alta | 3 | Construido |
 | RF-28 | Consultar las facturas emitidas y reimprimirlas. | Media | 3 | Construido |
 | RF-29 | Anular una factura conservando su número (RN-10). | Media | 3 | Construido |
-| RF-30 | Configurar los datos del negocio que salen en la factura y el número de la próxima factura (RN-40). Pantalla `/admin/negocio`. | Alta | 3 | Construido |
+| RF-30 | Configurar los datos del negocio que salen en la factura y la cotización, el número de la próxima factura (RN-40) y el de la próxima cotización (RN-54). Pantalla `/admin/negocio`. | Alta | 3 | Construido |
 | RF-31 | Cuenta de prueba para que el profesor use el panel sin tocar las facturas ni el inventario reales. Aceptado por el cliente el 19 de noviembre de 2026. Confirmado el 29 de noviembre de 2026: modo demo con datos de ejemplo; no toca la base real ni muestra clientes reales. Construido el 8 de diciembre de 2026 como ambiente de prueba en Docker: cuenta `profesor@dazzan.local` que solo existe en la base local (README). | Alta | 3 | Construido |
 | RF-32 | Desde la tienda, un botón "Panel" visible solo con la sesión iniciada; desde el panel, un botón "Tienda". Un enlace "Acceso del personal" en el pie lleva al login. Pedido del cliente el 22 de noviembre de 2026. | Media | 3 | Construido |
 | RF-33 | Fotos de cada producto: una o varias, una marcada como portada, en carrusel al tocarla (RN-33). Pedido del cliente el 22 de noviembre de 2026. | Alta | 3 | Construido |

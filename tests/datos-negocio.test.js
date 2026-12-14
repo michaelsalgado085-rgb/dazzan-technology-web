@@ -17,7 +17,8 @@ const FORMULARIO = {
   enlaceMapa: 'https://maps.app.goo.gl/gRzq7hwMTLadv3uM7',
   tiktok: '',
   facebook: '',
-  proximaFactura: '13'
+  proximaFactura: '13',
+  proximaCotizacion: '5'
 };
 const limpios = (cambios = {}) => limpiarDatosNegocio({ ...FORMULARIO, ...cambios });
 
