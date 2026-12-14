@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { erroresDatosNegocio, limpiarDatosNegocio } from '../assets/js/dominio/datos-negocio.js';
+import { cambiosAFila, filaAEdicion } from '../assets/js/adaptadores/salida/configuracion-supabase.js';
 
 const FORMULARIO = {
   razonSocial: 'DAZZAN, S. DE R.L.', nombreComercial: 'Dazzan Technology', rtn: '', direccion: 'Barrio Guadalupe',
@@ -23,5 +24,12 @@ describe('proxima cotizacion en datos del negocio (RN-54)', () => {
     for (const malo of ['', '0', '-3', '2.5', 'abc']) {
       expect(errores({ proximaCotizacion: malo })).toEqual([ERROR]);
     }
+  });
+});
+
+describe('la proxima cotizacion en la base', () => {
+  it('se lee para editar y se guarda en su columna', () => {
+    expect(filaAEdicion({ proxima_factura: 13, proxima_cotizacion: 5 }).proximaCotizacion).toBe(5);
+    expect(cambiosAFila({ proximaCotizacion: 20 })).toEqual({ proxima_cotizacion: 20 });
   });
 });

@@ -19,7 +19,8 @@ const COLUMNAS = Object.freeze({
   enlaceMapa: 'enlace_mapa',
   tiktok: 'tiktok',
   facebook: 'facebook',
-  proximaFactura: 'proxima_factura'
+  proximaFactura: 'proxima_factura',
+  proximaCotizacion: 'proxima_cotizacion'
 });
 // Los opcionales vacios se guardan como null, igual que los dejo la migracion.
 const OPCIONALES = Object.freeze(['rtn', 'instagram', 'correo', 'tiktok', 'facebook']);
@@ -42,8 +43,12 @@ export function filaANegocio(fila) {
   };
 }
 
-// La factura no imprime el numero siguiente; solo la pantalla de RF-30 lo ve.
-export const filaAEdicion = (fila) => ({ ...filaANegocio(fila), proximaFactura: fila.proxima_factura });
+// Los numeros siguientes no se imprimen; solo la pantalla de RF-30 los ve.
+export const filaAEdicion = (fila) => ({
+  ...filaANegocio(fila),
+  proximaFactura: fila.proxima_factura,
+  proximaCotizacion: fila.proxima_cotizacion
+});
 
 export function cambiosAFila(cambios) {
   return Object.fromEntries(
