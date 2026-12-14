@@ -1,3 +1,4 @@
+import { CONFIG } from '../../config.js';
 import { saludoSegunHora } from '../../dominio/saludo.js';
 import { crearInventarioSupabase } from '../salida/inventario-supabase.js';
 import { crearFotosSupabase } from '../salida/fotos-supabase.js';
@@ -23,6 +24,8 @@ async function serviciosConSesionVigente() {
 void arrancarPaginaPrivada(async (perfil) => {
   const nombre = perfil.nombre.split(' ')[0];
   document.querySelector('#saludo-panel').textContent = `${saludoSegunHora(new Date().getHours())}, ${nombre}`;
+  // Feature flag (RF-39): el boton aparece cuando Julio apruebe la cotizacion.
+  document.querySelector('#enlace-cotizacion').hidden = !CONFIG.FUNCIONES.COTIZACION_EMPRESA;
   // RN-45: los avisos fallidos cargan aparte; si fallan, el inventario igual abre.
   void iniciarAvisos(document.querySelector('#avisos-fallidos'), async () => crearAvisosSupabase(await tokenVigente()));
   await iniciarInventario(serviciosConSesionVigente, crearBorradorNavegador());

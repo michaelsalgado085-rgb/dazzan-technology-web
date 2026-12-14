@@ -156,7 +156,7 @@ principal del proyecto.
 | RF-36 | En la computadora, el panel usa el ancho de la pantalla: inventario en cuadrícula con la portada de cada producto y, al agregar o editar, la tarjeta de la tienda en vivo al lado del formulario. Pedido de Michael el 23 de noviembre de 2026. | Media | 3 | Construido |
 | RF-37 | Julio cambia desde `/admin/negocio` el WhatsApp, la dirección, el link de "Cómo llegar" y los links de Instagram, TikTok y Facebook, y cambian en todos los botones de la tienda y de la página 404 (RN-41, ADR-004). Pedido de Michael el 30 de noviembre de 2026. | Alta | 3 | Construido |
 | RF-38 | Aviso por correo a Julio cuando un producto se agota, con cola, reintentos y avisos fallidos a la vista en el inventario (RN-45, ADR-005). | Media | 3 | Construido |
-| RF-39 | Cotización formal para empresas desde el panel: datos de la empresa cliente, hasta 20 productos del inventario o escritos a mano, descuentos, ISV desglosado, número correlativo y validez; se imprime o se guarda en PDF con el formato de Julio, y se puede convertir en factura (RN-49 a RN-53). Sale apagada con un feature flag hasta que Julio la apruebe. | Media | 3 | En construcción |
+| RF-39 | Cotización formal para empresas desde el panel: datos de la empresa cliente, hasta 20 productos del inventario o escritos a mano, descuentos, ISV desglosado, número correlativo y validez; se imprime o se guarda en PDF con el formato de Julio, y se puede convertir en factura (RN-49 a RN-53). Sale apagada con un feature flag hasta que Julio la apruebe. | Media | 3 | Construido (botón del panel apagado; la pantalla abre en `/admin/cotizacion`) |
 
 ---
 

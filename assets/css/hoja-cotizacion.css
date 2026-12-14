@@ -1,0 +1,206 @@
+/* Hoja impresa de la cotizacion para empresas (RF-39), en carta. Sigue el
+   formato de Julio: ondas azules, tabla azul y contacto al pie. Con muchos
+   productos se achica (--compacta, --minima) para que todo quepa en una
+   hoja; el corte y el resto de la pagina los pone impresion.css. */
+
+.cotizacion-hoja {
+  --cotizacion-azul: #3360c4;
+  --cotizacion-azul-claro: #c9d8f2;
+  --cotizacion-letra: 10pt;
+  --cotizacion-celda: 3.2mm;
+  --cotizacion-logo: 52mm;
+  --cotizacion-titulo: 24pt;
+
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  /* Igual que la factura: un milimetro de mas agrega una hoja en blanco. */
+  height: 278mm;
+  overflow: hidden;
+  padding: 16mm 16mm 0;
+  /* La hoja tapa el fondo del panel, que si no tambien se imprime. */
+  background: #fff;
+  color: var(--carbon);
+  font-size: var(--cotizacion-letra);
+  line-height: 1.35;
+}
+
+.cotizacion-hoja--compacta {
+  --cotizacion-letra: 9pt;
+  --cotizacion-celda: 2mm;
+  --cotizacion-logo: 44mm;
+  --cotizacion-titulo: 20pt;
+}
+
+.cotizacion-hoja--minima {
+  --cotizacion-letra: 8pt;
+  --cotizacion-celda: 0.9mm;
+  --cotizacion-logo: 36mm;
+  --cotizacion-titulo: 17pt;
+
+  padding-top: 11mm;
+  line-height: 1.2;
+}
+
+.cotizacion-hoja p,
+.cotizacion-hoja h2,
+.cotizacion-hoja h3 {
+  margin: 0;
+}
+
+.cotizacion-hoja__onda {
+  position: absolute;
+  right: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cotizacion-hoja__onda--arriba {
+  top: 0;
+  width: 62%;
+}
+
+.cotizacion-hoja__onda--abajo {
+  bottom: 0;
+  width: 55%;
+}
+
+.onda-clara {
+  fill: var(--cotizacion-azul-claro);
+}
+
+.onda-media {
+  fill: var(--cotizacion-azul);
+}
+
+.onda-oscura {
+  fill: var(--azul);
+}
+
+.cotizacion-hoja > :not(.cotizacion-hoja__onda) {
+  position: relative;
+  z-index: 1;
+}
+
+.cotizacion-hoja__logo {
+  display: block;
+  width: var(--cotizacion-logo);
+  height: auto;
+}
+
+.cotizacion-hoja__titulo {
+  max-width: 60%;
+  margin-top: 1em !important;
+  font-size: var(--cotizacion-titulo);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.cotizacion-hoja__referencia {
+  margin: 0.5em 0 1.1em !important;
+  color: var(--azul);
+  font-weight: 600;
+}
+
+.cotizacion-hoja__datos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8mm;
+  margin-bottom: 1.4em;
+}
+
+.cotizacion-hoja__datos h3 {
+  margin-bottom: 0.3em;
+  color: var(--azul);
+  font-size: 1.05em;
+}
+
+.cotizacion-hoja__tabla {
+  width: 100%;
+  border: 1.5px solid var(--cotizacion-azul);
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.cotizacion-hoja__tabla th {
+  padding: calc(var(--cotizacion-celda) + 0.6mm) var(--cotizacion-celda);
+  background: var(--cotizacion-azul);
+  color: #fff;
+  font-weight: 700;
+}
+
+.cotizacion-hoja__tabla td {
+  padding: var(--cotizacion-celda);
+  border: 1.5px solid var(--cotizacion-azul);
+}
+
+.cotizacion-hoja__tabla td:first-child {
+  width: 34%;
+}
+
+.cotizacion-hoja__totales {
+  display: grid;
+  gap: 0.35em;
+  width: 78mm;
+  margin: 1.2em 0 0 auto;
+}
+
+.cotizacion-hoja__totales div {
+  display: flex;
+  justify-content: space-between;
+  gap: 4mm;
+}
+
+.cotizacion-hoja__totales dt {
+  font-weight: 700;
+}
+
+.cotizacion-hoja__totales dd {
+  margin: 0;
+}
+
+.cotizacion-hoja__total {
+  margin-top: 0.2em;
+  color: var(--azul);
+  font-size: 1.35em;
+  font-weight: 800;
+}
+
+.cotizacion-hoja__notas {
+  margin: 1.4em 0 0;
+  padding-left: 1.1em;
+  font-size: 0.85em;
+}
+
+.cotizacion-hoja__contacto {
+  /* Al fondo de la hoja, pero siempre debajo de las notas: con 20 productos
+     no se montan. */
+  display: grid;
+  gap: 0.35em;
+  margin: auto 0 0;
+  padding: 1em 0 12mm;
+  list-style: none;
+  font-size: 0.85em;
+}
+
+.cotizacion-hoja__contacto li {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+}
+
+.cotizacion-hoja__icono {
+  display: inline-grid;
+  width: 5mm;
+  height: 5mm;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--azul);
+  color: #fff;
+}
+
+.cotizacion-hoja__icono svg {
+  width: 3mm;
+  height: 3mm;
+}
