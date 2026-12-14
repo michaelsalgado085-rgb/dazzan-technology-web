@@ -11,7 +11,8 @@ export function lineaDesdeProducto(producto) {
   return {
     id: `producto-${producto.id}`,
     productoId: producto.id,
-    nombre: `${producto.marca} ${producto.nombre}`.trim(),
+    // El nombre del inventario ya trae la marca ("Dell Latitude 5420").
+    nombre: producto.nombre,
     cantidad: 1,
     precio: producto.precio,
     descuento: 0,

@@ -9,8 +9,8 @@ import {
   quitarLinea
 } from '../assets/js/dominio/lineas-cotizacion.js';
 
-const LAPTOP = { id: 'p1', nombre: 'Latitude 5420', marca: 'Dell', condicion: 'usado', precio: 16900, stock: 0 };
-const MOUSE = { id: 'p2', nombre: 'G203', marca: 'Logitech', condicion: 'nuevo', precio: 760, stock: 10 };
+const LAPTOP = { id: 'p1', nombre: 'Dell Latitude 5420', marca: 'Dell', condicion: 'usado', precio: 16900, stock: 0 };
+const MOUSE = { id: 'p2', nombre: 'Logitech G203', marca: 'Logitech', condicion: 'nuevo', precio: 760, stock: 10 };
 
 describe('agregar productos a la cotizacion (RF-39)', () => {
   it('un producto entra con su precio, una unidad y el ISV segun su condicion (RN-50)', () => {
