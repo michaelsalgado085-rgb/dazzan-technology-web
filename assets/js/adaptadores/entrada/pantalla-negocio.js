@@ -1,6 +1,6 @@
 import { guardarDatosNegocio, leerDatosNegocio, revisarDatosNegocio } from '../../casos-de-uso/datos-negocio.js';
 import { elementosDelPanel } from './arranque-panel.js';
-import { textoAyudaProxima, textoConfirmarNegocio, valoresDelFormulario } from './vista-negocio.js';
+import { textoAyudaCotizacion, textoAyudaProxima, textoConfirmarNegocio, valoresDelFormulario } from './vista-negocio.js';
 
 /**
  * Pantalla de los datos del negocio (RF-30, RN-40): llena el formulario,
@@ -23,6 +23,7 @@ function llenar(negocio) {
   }
   el['negocio-proxima'].min = String(negocio.proximaFactura);
   mostrar(el['ayuda-proxima'], textoAyudaProxima(negocio.proximaFactura));
+  mostrar(el['ayuda-proxima-cotizacion'], textoAyudaCotizacion(negocio.proximaCotizacion));
 }
 
 function revisar(evento) {
@@ -35,7 +36,7 @@ function revisar(evento) {
   el['confirmar-negocio'].hidden = errores.length > 0;
   if (errores.length === 0) {
     const correoFinal = 'correo' in cambios ? cambios.correo : estado.actuales.correo;
-    el['texto-confirmar-negocio'].textContent = textoConfirmarNegocio(cambios, correoFinal !== '');
+    el['texto-confirmar-negocio'].textContent = textoConfirmarNegocio(cambios, correoFinal !== '', estado.actuales.proximaCotizacion);
     el['si-guardar'].focus();
   }
 }
@@ -44,7 +45,7 @@ async function guardar(obtenerRepositorio) {
   el['confirmar-negocio'].hidden = true;
   try {
     llenar(await guardarDatosNegocio(await obtenerRepositorio(), estado.cambios));
-    mostrar(el['aviso-negocio'], 'Datos guardados. Las facturas que siguen y la tienda ya los usan.');
+    mostrar(el['aviso-negocio'], 'Datos guardados. Las facturas, las cotizaciones que siguen y la tienda ya los usan.');
   } catch (error) {
     mostrar(el['errores-negocio'], error.codigo === 'regla' ? error.message : 'No se pudo guardar. Revisa tu internet e intenta de nuevo.');
   }

@@ -36,7 +36,7 @@
     <section id="contenido-panel" hidden>
       <div class="panel__portada">
         <h1 class="panel__saludo">Datos del negocio</h1>
-        <p class="panel__fecha">Lo que sale en las facturas y en los botones de la tienda.</p>
+        <p class="panel__fecha">Lo que sale en las facturas, las cotizaciones y los botones de la tienda.</p>
       </div>
 
       <form class="formulario panel__formulario" id="formulario-negocio" novalidate>
@@ -104,6 +104,12 @@
           <input class="campo__entrada" id="negocio-proxima" name="proximaFactura" type="number"
             inputmode="numeric" min="1" step="1" required aria-describedby="ayuda-proxima">
           <p class="campo__ayuda" id="ayuda-proxima"></p>
+        </div>
+        <div class="campo negocio__proxima">
+          <label class="campo__etiqueta" for="negocio-proxima-cotizacion">Número de la próxima cotización</label>
+          <input class="campo__entrada" id="negocio-proxima-cotizacion" name="proximaCotizacion" type="number"
+            inputmode="numeric" min="1" step="1" required aria-describedby="ayuda-proxima-cotizacion">
+          <p class="campo__ayuda" id="ayuda-proxima-cotizacion"></p>
         </div>
 
         <p class="formulario__error" id="errores-negocio" role="alert" hidden></p>
