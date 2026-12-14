@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#141823">
+  <title>Cotización para empresas — Dazzan Technology</title>
+  <link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/panel.css">
+  <link rel="stylesheet" href="/assets/css/panel-escritorio.css">
+  <link rel="stylesheet" href="/assets/css/factura.css">
+  <link rel="stylesheet" href="/assets/css/cotizacion.css">
+  <link rel="stylesheet" href="/assets/css/impresion.css">
+  <link rel="stylesheet" href="/assets/css/hoja-cotizacion.css">
+</head>
+<body class="panel">
+  <header class="panel__barra">
+    <div class="panel__barra-interior">
+      <span class="panel__marca">
+        <span class="panel__insignia">
+          <img src="/assets/img/logo-icono.png" alt="" width="256" height="256">
+        </span>
+        <span><span class="panel__nombre">DAZZAN</span> <span class="panel__etiqueta">Cotización</span></span>
+      </span>
+      <span class="panel__acciones">
+        <a class="panel__salir" href="/admin">Inventario</a>
+        <button class="panel__salir" id="salir" type="button">Salir</button>
+      </span>
+    </div>
+  </header>
+
+  <main class="panel__cuerpo">
+    <p id="cargando" role="status">Cargando…</p>
+    <p class="formulario__error" id="error-panel" role="alert" hidden>
+      No se pudo conectar. Revisa tu internet y recarga la página.
+    </p>
+    <section id="contenido-panel" hidden>
+      <div class="panel__portada">
+        <h1 class="panel__saludo">Cotización para empresas</h1>
+        <p class="factura__guia">Escribe la empresa, agrega los productos y guárdala en PDF para mandarla por WhatsApp o correo.</p>
+        <a class="panel__enlace-portada" href="/admin/facturar">Ir a facturar →</a>
+      </div>
+
+      <form class="formulario panel__formulario factura" id="formulario-cotizacion" novalidate>
+        <p class="panel__aviso" id="aviso-cotizacion" role="status" hidden></p>
+        <fieldset class="factura__bloque">
+          <legend class="panel__subtitulo">Empresa</legend>
+          <div class="campo">
+            <label class="campo__etiqueta" for="cotizacion-empresa">Nombre de la empresa</label>
+            <input class="campo__entrada" id="cotizacion-empresa" type="text" autocomplete="organization" required>
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta" for="cotizacion-rtn">RTN (opcional)</label>
+            <input class="campo__entrada" id="cotizacion-rtn" type="text" inputmode="numeric" autocomplete="off">
+          </div>
+        </fieldset>
+
+        <fieldset class="factura__bloque">
+          <legend class="panel__subtitulo">Productos</legend>
+          <label class="campo__etiqueta" for="buscar-cotizacion">Buscar en el inventario</label>
+          <input class="campo__entrada" id="buscar-cotizacion" type="search" autocomplete="off"
+            placeholder="Cargando inventario…" aria-describedby="ayuda-buscar-cotizacion" disabled>
+          <p class="campo__ayuda" id="ayuda-buscar-cotizacion"></p>
+          <ul class="factura__resultados" id="resultados-cotizacion" aria-label="Productos encontrados"></ul>
+          <p class="campo__ayuda" id="sin-resultados-cotizacion" role="status" hidden></p>
+          <button class="panel__secundario cotizacion__agregar" id="agregar-a-mano" type="button">+ Agregar producto escrito a mano</button>
+          <p class="panel__aviso" id="aviso-lineas-cotizacion" role="status" hidden></p>
+          <ul class="factura__lineas" id="lineas-cotizacion" aria-label="Productos en la cotización"></ul>
+        </fieldset>
+
+        <fieldset class="factura__bloque">
+          <legend class="panel__subtitulo">Resumen</legend>
+          <div class="campo">
+            <label class="campo__etiqueta" for="descuento-general">Descuento general (L, opcional)</label>
+            <input class="campo__entrada" id="descuento-general" type="text" inputmode="decimal" autocomplete="off"
+              aria-describedby="ayuda-descuento-general">
+            <p class="campo__ayuda" id="ayuda-descuento-general">Se resta antes del impuesto. Los precios se escriben con ISV, como en la tienda.</p>
+          </div>
+          <dl class="factura__totales" id="resumen-cotizacion"></dl>
+        </fieldset>
+
+        <div class="factura__avisos" id="errores-cotizacion" role="alert" hidden></div>
+        <p class="formulario__error" id="aviso-imprimir" role="alert" hidden></p>
+        <div class="formulario__acciones cotizacion__acciones">
+          <button class="acceso__boton" id="imprimir-cotizacion" type="button">Imprimir o guardar PDF</button>
+          <button class="panel__secundario" id="convertir-factura" type="button">Convertir en factura</button>
+          <button class="panel__secundario" id="descartar-cotizacion" type="button">Descartar</button>
+        </div>
+        <div class="formulario__confirmar" id="confirmar-convertir" role="alert" hidden>
+          <p id="texto-convertir"></p>
+          <div class="formulario__acciones">
+            <button class="acceso__boton" id="si-convertir" type="button">Sí, abrir la factura</button>
+            <button class="panel__secundario" id="no-convertir" type="button">No</button>
+          </div>
+        </div>
+        <div class="formulario__confirmar" id="confirmar-descartar-cotizacion" role="alert" hidden>
+          <p>¿Descartar esta cotización? Se borra lo que llevas escrito y no se puede deshacer.</p>
+          <div class="formulario__acciones">
+            <button class="acceso__boton" id="si-descartar-cotizacion" type="button">Sí, descartar</button>
+            <button class="panel__secundario" id="no-descartar-cotizacion" type="button">No</button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <div class="hoja-impresion" id="hoja-impresion" aria-hidden="true"></div>
+
+  <script type="module" src="/assets/js/adaptadores/entrada/cotizacion.js"></script>
+</body>
+</html>

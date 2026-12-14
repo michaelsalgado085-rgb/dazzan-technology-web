@@ -1,0 +1,52 @@
+/* Pantalla de la cotizacion para empresas (RF-39). Usa las piezas de la
+   factura (factura.css); aqui solo lo que es propio de la cotizacion. */
+
+.cotizacion__origen {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  /* Verde de marca como fondo de etiqueta, con texto carbon: asi se lee. */
+  background: var(--verde);
+  color: var(--carbon);
+  font-size: 0.72rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.cotizacion__nombre {
+  flex: 1;
+  margin: 0;
+}
+
+.cotizacion__campos {
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+}
+
+.cotizacion__isv {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cotizacion__isv input {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--azul);
+}
+
+.cotizacion__agregar {
+  width: 100%;
+  margin-top: 0.75rem;
+  border-style: dashed;
+}
+
+/* Tres acciones del mismo tamano, en fila en la computadora y una debajo
+   de otra en el telefono. */
+.cotizacion__acciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}
