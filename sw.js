@@ -67,6 +67,7 @@ const ARCHIVOS_BASE = [
   '/assets/js/adaptadores/entrada/emision-factura.js',
   '/assets/js/adaptadores/entrada/facturar.js',
   '/assets/js/adaptadores/entrada/historial.js',
+  '/assets/js/adaptadores/entrada/hoja-cotizacion.js',
   '/assets/js/adaptadores/entrada/impresion-factura.js',
   '/assets/js/adaptadores/entrada/formulario-producto.js',
   '/assets/js/adaptadores/entrada/contacto.js',
