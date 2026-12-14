@@ -74,7 +74,7 @@ rollback de Vercel.
 
 | Flag | Qué controla | Estado |
 |---|---|---|
-| `COTIZACION_EMPRESA` | El enlace "Cotización para empresas" en el panel (RF-39) | Apagado, esperando la aprobación de Julio |
+| `COTIZACION_EMPRESA` | El enlace "Cotización para empresas" en el panel (RF-39) | Encendido el 14 de diciembre de 2026 por decisión de Michael, sin esperar la prueba de Julio por el plazo del curso; lo que Julio pida entra como cambios normales |
 
 Un flag que ya se encendió y quedó así se borra en el siguiente cambio de esa
 pantalla: no se reciclan flags viejos (lección de Knight Capital, módulo 8).
