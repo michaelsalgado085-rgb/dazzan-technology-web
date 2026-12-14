@@ -44,6 +44,7 @@ const ARCHIVOS_BASE = [
   '/assets/js/dominio/documento-factura.js',
   '/assets/js/dominio/cotizacion.js',
   '/assets/js/dominio/cotizacion-empresa.js',
+  '/assets/js/dominio/lineas-cotizacion.js',
   '/assets/js/dominio/datos-negocio.js',
   '/assets/js/dominio/factura.js',
   '/assets/js/dominio/fotos.js',
