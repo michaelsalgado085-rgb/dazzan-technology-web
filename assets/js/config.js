@@ -59,6 +59,9 @@ export const CONFIG = Object.freeze({
   CATALOGO_PAGINA: Object.freeze({ CELULAR: 12, COMPUTADORA: 24, ANCHO_COMPUTADORA: '(min-width: 64rem)' }),
   // RN-40: el RTN del negocio tiene 14 digitos; se guarda sin guiones.
   RTN_DIGITOS: 14,
+  // Modulo 8: desplegar no es liberar. Apagado, el boton del panel no se ve;
+  // la pantalla igual abre por su direccion para que Julio la pruebe.
+  FUNCIONES: Object.freeze({ COTIZACION_EMPRESA: false }),
   // RF-39: cotizacion para empresas. El ISV se desglosa de precios que ya lo
   // incluyen (como en la tienda) y solo en las lineas que lo llevan.
   COTIZACION_EMPRESA: Object.freeze({
@@ -66,6 +69,10 @@ export const CONFIG = Object.freeze({
     VALIDEZ_DIAS: 15,
     MAXIMO_LINEAS: 20,
     PREFIJO: 'COT-',
+    // La hoja se achica para que todo quepa en una carta: hasta tantas
+    // lineas, letra normal; hasta tantas, compacta; despues, minima.
+    LINEAS_HOJA_NORMAL: 6,
+    LINEAS_HOJA_COMPACTA: 12,
     DIGITOS_NUMERO: 4,
     NOTAS: Object.freeze([
       'Precios sujetos a existencias.',
@@ -100,7 +107,7 @@ export const CONFIG = Object.freeze({
   SALUDO: Object.freeze({ INICIO_MANANA: 5, INICIO_TARDE: 12, INICIO_NOCHE: 19 }),
   // RN-35: donde el navegador guarda el borrador del formulario de producto.
   // RN-35 y RN-44: un borrador por formulario, cada uno con su llave.
-  BORRADOR: Object.freeze({ BASE_DATOS: 'dazzan', ALMACEN: 'borradores', CLAVE: 'producto', CLAVE_FACTURA: 'factura' }),
+  BORRADOR: Object.freeze({ BASE_DATOS: 'dazzan', ALMACEN: 'borradores', CLAVE: 'producto', CLAVE_FACTURA: 'factura', CLAVE_COTIZACION: 'cotizacion' }),
   // RN-36: al buscar no cuentan estas palabras de relleno ("16 GB de RAM"
   // busca 16gb y ram), y un numero se une a su unidad ("16 GB" = "16gb").
   BUSQUEDA: Object.freeze({
