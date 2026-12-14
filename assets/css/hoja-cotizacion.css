@@ -19,6 +19,8 @@
   height: 278mm;
   overflow: hidden;
   padding: 16mm 16mm 0;
+  /* La hoja tapa el fondo del panel, que si no tambien se imprime. */
+  background: #fff;
   color: var(--carbon);
   font-size: var(--cotizacion-letra);
   line-height: 1.35;
