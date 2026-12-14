@@ -63,6 +63,22 @@ restaurar. Por eso:
   copia: el código anterior las ignora, así que el rollback del sitio sigue
   funcionando.
 
+## Feature flags: desplegar no es liberar
+
+`CONFIG.FUNCIONES` en `assets/js/config.js` decide qué funciones nuevas ve
+Julio en el panel. Una función entra a producción **apagada**: el código está
+publicado y probado, pero el botón no aparece. Para que Julio la pruebe antes,
+se abre por su dirección (por ejemplo `/admin/cotizacion`). Cuando la aprueba,
+un PR de una línea la cambia a `true`; para apagarla de nuevo, otro PR o el
+rollback de Vercel.
+
+| Flag | Qué controla | Estado |
+|---|---|---|
+| `COTIZACION_EMPRESA` | El enlace "Cotización para empresas" en el panel (RF-39) | Apagado, esperando la aprobación de Julio |
+
+Un flag que ya se encendió y quedó así se borra en el siguiente cambio de esa
+pantalla: no se reciclan flags viejos (lección de Knight Capital, módulo 8).
+
 ## Logs
 
 Las funciones de `api/` escriben una línea JSON por petición
@@ -84,6 +100,7 @@ evento.
 | Smoke test después del deploy | Sí (`smoke.yml`) |
 | Rollback documentado | Sí (esta página) |
 | Auditoría de dependencias | Sí (`npm audit --audit-level=high` en CI) |
+| Feature flag | Sí, para la cotización para empresas (ver "Feature flags") |
 | Logs estructurados en JSON | Sí, en `api/` (ver "Logs") |
 | Alerta si la página se cae | Sí: UptimeRobot (plan gratis) revisa `/api/health` cada 5 minutos y avisa por correo si no responde 200; como `/api/health` consulta la base, también avisa si se cae Supabase |
 | Métricas por endpoint y dashboards | No. Los logs ya traen duración y código por petición; con más tráfico se agregarían |
