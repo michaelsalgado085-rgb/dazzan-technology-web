@@ -61,7 +61,7 @@ export const CONFIG = Object.freeze({
   RTN_DIGITOS: 14,
   // Modulo 8: desplegar no es liberar. Apagado, el boton del panel no se ve;
   // la pantalla igual abre por su direccion para que Julio la pruebe.
-  FUNCIONES: Object.freeze({ COTIZACION_EMPRESA: false }),
+  FUNCIONES: Object.freeze({ COTIZACION_EMPRESA: true }),
   // RF-39: cotizacion para empresas. El ISV se desglosa de precios que ya lo
   // incluyen (como en la tienda) y solo en las lineas que lo llevan.
   COTIZACION_EMPRESA: Object.freeze({
