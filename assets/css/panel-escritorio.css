@@ -45,6 +45,18 @@
     margin-top: 0;
   }
 
+  /* Los accesos van juntos en la columna del saludo, uno debajo del otro;
+     sueltos, el grid mandaba el tercero a la columna del resumen. */
+  .panel__accesos {
+    display: grid;
+    justify-items: start;
+    gap: 0.6rem;
+  }
+
+  .panel__accesos .panel__enlace-portada {
+    margin-top: 0;
+  }
+
   .panel__saludo {
     font-size: 2.1rem;
   }
