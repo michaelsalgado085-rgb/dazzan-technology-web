@@ -27,11 +27,22 @@ export function argumentosCarga(estado) {
   return ['run', '--no-usage-report', '-e', `SUPABASE_URL=${url}`, '-e', `SUPABASE_CLAVE=${clave}`, SCRIPT_CARGA];
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const argumentos = argumentosCarga(leerEstado(readFileSync(0, 'utf8')));
-  const resultado = spawnSync('k6', argumentos, { stdio: 'inherit', shell: process.platform === 'win32' });
+/**
+ * Corre k6 y devuelve su codigo de salida: 0 si se cumplieron las metas.
+ * @param {string} texto lo que imprimio `supabase status -o json`
+ * @param {Function} ejecutar spawnSync; las pruebas pasan uno falso
+ */
+export function correrCarga(texto, ejecutar = spawnSync) {
+  const resultado = ejecutar('k6', argumentosCarga(leerEstado(texto)), {
+    stdio: 'inherit',
+    shell: process.platform === 'win32'
+  });
   if (resultado.error) {
     console.error('No se encontró k6. Instálalo con: winget install k6 --source winget');
   }
-  process.exitCode = resultado.status ?? 1;
+  return resultado.status ?? 1;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  process.exitCode = correrCarga(readFileSync(0, 'utf8'));
 }

@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest';
-import { argumentosCarga, SCRIPT_CARGA } from '../scripts/carga.js';
+import { describe, it, expect, vi } from 'vitest';
+import { argumentosCarga, correrCarga, SCRIPT_CARGA } from '../scripts/carga.js';
 
 const ESTADO = { API_URL: 'http://127.0.0.1:44321', PUBLISHABLE_KEY: 'sb_publishable_local' };
 
@@ -25,5 +25,26 @@ describe('argumentosCarga', () => {
 
   it('se niega si no hay clave', () => {
     expect(() => argumentosCarga({ API_URL: 'http://127.0.0.1:44321' })).toThrow(/clave pública/);
+  });
+});
+
+describe('correrCarga', () => {
+  const ESTADO_TEXTO = JSON.stringify(ESTADO);
+
+  it('devuelve el codigo de k6: 0 cuando se cumplen las metas', () => {
+    const ejecutar = vi.fn(() => ({ status: 0 }));
+    expect(correrCarga(ESTADO_TEXTO, ejecutar)).toBe(0);
+    expect(ejecutar).toHaveBeenCalledWith('k6', argumentosCarga(ESTADO), expect.objectContaining({ stdio: 'inherit' }));
+  });
+
+  it('devuelve el codigo de k6 cuando una meta falla', () => {
+    expect(correrCarga(ESTADO_TEXTO, () => ({ status: 99 }))).toBe(99);
+  });
+
+  it('sin k6 instalado explica como instalarlo y termina en error', () => {
+    const consola = vi.spyOn(console, 'error').mockImplementation(() => {});
+    expect(correrCarga(ESTADO_TEXTO, () => ({ status: null, error: new Error('ENOENT') }))).toBe(1);
+    expect(consola).toHaveBeenCalledWith(expect.stringContaining('winget install k6'));
+    consola.mockRestore();
   });
 });
