@@ -317,7 +317,21 @@ de clientes reales y cambiar el inventario de Julio. Lo que no se delega es
 definir qué es correcto: por eso las pruebas son del ingeniero y la IA solo
 implementa hasta que pasen.
 
-**Estado:** en curso (rama `feat/cuenta-demo`).
+**Cómo quedó el historial:** las reglas y las pruebas entraron primero, en el
+commit `0e75c4a`, y fallaban porque el rol `demo` no existía. La IA redactó el
+SQL de esas pruebas a partir de las reglas que definió el ingeniero, y se
+declara así en el encabezado del archivo. Después vino la implementación
+(migración 016 y panel) sin cambiar ninguna afirmación.
+
+**Lo que la IA tuvo que pedir:** la prueba 5 seguía en rojo con la
+implementación lista. La causa era que la prueba `013` vuelve a correr la
+migración 015, que deja `tomar_numero_cotizacion()` sin la rama de la demo. La
+IA propuso agregar al inicio del archivo del ingeniero una línea que vuelve a
+correr la 016, como ya hacen las pruebas 012 y 013. No cambia ninguna
+afirmación; va en un commit aparte para que el ingeniero la apruebe o la
+rechace en el PR (`CLAUDE.md`: las pruebas no se tocan sin permiso).
+
+**Estado:** implementado en la rama `feat/cuenta-demo`.
 
 ---
 
@@ -331,4 +345,5 @@ Se necesitan dos SHAs verificables.
 | R-10 — el buscador primero, las ofertas debajo | `5da080d` | en `main` |
 | R-11 — la factura de prueba no decía PRUEBA | `996ad81` | en `main` |
 | R-12 — quitar el ejemplo de especificaciones | `ecb00fe` | en `main` |
+| R-14 — pruebas de la cuenta demo antes de la implementación | `0e75c4a` | en `feat/cuenta-demo` |
 | R-02 — partir `base.css` | pendiente | sin ejecutar |
