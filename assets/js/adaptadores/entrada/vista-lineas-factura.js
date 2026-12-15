@@ -1,5 +1,6 @@
 import { escaparHtml, formatearMoneda } from '../../utils.js';
 import { importeLineaFactura } from '../../dominio/factura.js';
+import { NOMBRE_CATEGORIA } from './vista-inventario.js';
 
 /**
  * Plantillas de las lineas de la factura (RF-24, RN-56): las del inventario y
@@ -18,7 +19,7 @@ function importeVisible(linea) {
   return Number.isFinite(importe) ? formatearMoneda(importe) : '—';
 }
 
-const CAMPOS_DE_TEXTO = new Set(['numeroSerie', 'marca', 'descripcion', 'detalle']);
+const CAMPOS_DE_TEXTO = new Set(['numeroSerie', 'marca', 'descripcion']);
 
 function campoLinea(linea, { campo, etiqueta, atributos }) {
   const id = `${campo}-${escaparHtml(linea.productoId)}`;
@@ -31,6 +32,30 @@ function campoLinea(linea, { campo, etiqueta, atributos }) {
 }
 
 const TEXTO_LIBRE = 'type="text" autocomplete="off"';
+
+// RN-57: la categoria solo arma el campo de especificaciones (plantilla de RN-46).
+function categoriaAMano(linea) {
+  const id = escaparHtml(linea.productoId);
+  const opciones = Object.entries(NOMBRE_CATEGORIA)
+    .map(([valor, nombre]) => `<option value="${valor}"${valor === linea.categoria ? ' selected' : ''}>${nombre}</option>`)
+    .join('');
+  return `<div class="campo">
+        <label class="campo__etiqueta" for="categoria-${id}">Categoría</label>
+        <select class="campo__entrada" id="categoria-${id}" data-id="${id}" data-campo="categoria">
+          <option value="">Elige una categoría</option>${opciones}
+        </select>
+      </div>`;
+}
+
+function especificacionesAMano(linea) {
+  const id = escaparHtml(linea.productoId);
+  return `<div class="campo">
+      <label class="campo__etiqueta" for="detalle-${id}">Especificaciones</label>
+      <textarea class="campo__entrada campo__entrada--texto" id="detalle-${id}" data-id="${id}" data-campo="detalle"
+        rows="5" aria-describedby="ayuda-detalle-${id}">${escaparHtml(linea.detalle)}</textarea>
+      <p class="campo__ayuda" id="ayuda-detalle-${id}">Una por línea, con dos puntos, por ejemplo "RAM: 16 GB".</p>
+    </div>`;
+}
 
 // RN-56: lo que en una linea del inventario sale del producto, aqui lo escribe Julio.
 function lineaAMano(linea) {
@@ -45,7 +70,8 @@ function lineaAMano(linea) {
       ${campoLinea(linea, { campo: 'marca', etiqueta: 'Marca', atributos: TEXTO_LIBRE })}
       ${campoLinea(linea, { campo: 'descripcion', etiqueta: 'Modelo', atributos: TEXTO_LIBRE })}
     </div>
-    ${campoLinea(linea, { campo: 'detalle', etiqueta: 'Especificaciones', atributos: `${TEXTO_LIBRE} placeholder="Procesador · memoria · disco"` })}
+    ${categoriaAMano(linea)}
+    ${especificacionesAMano(linea)}
     <div class="factura__campos">
       ${campoLinea(linea, { campo: 'precio', etiqueta: 'Precio (L)', atributos: 'type="text" inputmode="decimal"' })}
       ${campoLinea(linea, { campo: 'cantidad', etiqueta: 'Cantidad', atributos: 'type="number" inputmode="numeric" min="1" step="1"' })}
