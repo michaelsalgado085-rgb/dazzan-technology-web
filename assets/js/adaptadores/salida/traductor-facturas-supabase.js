@@ -1,4 +1,5 @@
 import { filaANegocio } from './configuracion-supabase.js';
+import { detalleDeEspecificaciones } from '../../dominio/inventario.js';
 
 /**
  * Adapter (GoF) entre la factura del dominio y las filas de Supabase:
@@ -14,7 +15,7 @@ function lineaADatos(linea) {
   }
   return {
     producto_id: null, ...comun, marca: linea.marca.trim(), descripcion: linea.descripcion.trim(),
-    detalle: linea.detalle.trim(), precio_unitario: linea.precio
+    detalle: detalleDeEspecificaciones(linea.detalle), precio_unitario: linea.precio
   };
 }
 
