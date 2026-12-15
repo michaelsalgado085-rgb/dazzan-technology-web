@@ -39,7 +39,7 @@
       <div class="panel__portada">
         <h1 class="panel__saludo">Nueva factura</h1>
         <p class="factura__guia">Busca el producto, escribe el cliente y elige cómo pagó.</p>
-        <a class="panel__enlace-portada" href="/admin/facturas">Ver facturas emitidas →</a>
+        <a class="panel__enlace-portada" href="/admin/facturas" data-solo-administrador>Ver facturas emitidas →</a>
       </div>
 
       <form class="formulario panel__formulario factura" id="formulario-factura" novalidate>
@@ -79,7 +79,7 @@
 
         <div class="factura__avisos" id="errores-factura" role="alert" hidden></div>
         <div class="formulario__acciones">
-          <button class="acceso__boton" id="emitir-factura" type="submit">Emitir factura</button>
+          <button class="acceso__boton" id="emitir-factura" type="submit" data-solo-administrador>Emitir factura</button>
           <button class="panel__secundario" id="descartar-factura" type="button">Descartar factura</button>
         </div>
         <div class="formulario__confirmar" id="confirmar-descartar-factura" role="alert" hidden>

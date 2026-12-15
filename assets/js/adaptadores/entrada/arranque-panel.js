@@ -1,5 +1,5 @@
 import { CONFIG } from '../../config.js';
-import { puedeUsarPanel } from '../../dominio/sesion.js';
+import { esCuentaDemo, puedeUsarPanel } from '../../dominio/sesion.js';
 import { cerrarSesion, sesionActiva } from '../../casos-de-uso/gestionar-sesion.js';
 import { ahoraEnSegundos, dependenciasSesion } from './dependencias-sesion.js';
 
@@ -27,6 +27,18 @@ export async function tokenVigente() {
     throw new Error('Sin sesion');
   }
   return sesion.token;
+}
+
+const TEXTO_CUENTA_DEMO = 'Cuenta de demostración: puedes recorrer el panel y hacer cotizaciones, pero no se guarda ningún cambio y las facturas de los clientes no se muestran.';
+
+// RN-55: sin botones que la base rechazaria; el CSS los esconde por el atributo.
+function marcarCuentaDemo() {
+  document.body.dataset.cuenta = 'demo';
+  const aviso = document.createElement('p');
+  aviso.className = 'panel__aviso panel__aviso--demo';
+  aviso.setAttribute('role', 'note');
+  aviso.textContent = TEXTO_CUENTA_DEMO;
+  document.querySelector('#contenido-panel').prepend(aviso);
 }
 
 async function salir() {
@@ -65,6 +77,9 @@ export async function arrancarPaginaPrivada(alEntrar) {
     if (!puedeUsarPanel(perfil)) {
       await salir();
       return;
+    }
+    if (esCuentaDemo(perfil)) {
+      marcarCuentaDemo();
     }
     document.querySelector('#contenido-panel').hidden = false;
     await alEntrar(perfil);

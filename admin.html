@@ -39,7 +39,7 @@
         <p class="panel__fecha">Inventario del local</p>
         <h1 class="panel__saludo" id="saludo-panel">Hola</h1>
         <nav class="panel__accesos" aria-label="Otras pantallas del panel">
-          <a class="panel__enlace-portada" href="/admin/facturas">Ver facturas emitidas →</a>
+          <a class="panel__enlace-portada" href="/admin/facturas" data-solo-administrador>Ver facturas emitidas →</a>
           <a class="panel__enlace-portada" id="enlace-cotizacion" href="/admin/cotizacion" hidden>Cotización para empresas →</a>
           <a class="panel__enlace-portada" href="/admin/negocio">Datos del negocio →</a>
         </nav>
@@ -51,8 +51,8 @@
           <label class="visualmente-oculto" for="buscar-inventario">Buscar producto</label>
           <input class="campo__entrada" id="buscar-inventario" type="search"
             placeholder="Buscar por nombre o marca" autocomplete="off">
-          <a class="panel__secundario panel__facturar" href="/admin/facturar">Nueva factura</a>
-          <button class="acceso__boton panel__agregar" id="agregar-producto" type="button">
+          <a class="panel__secundario panel__facturar" href="/admin/facturar" data-solo-administrador>Nueva factura</a>
+          <button class="acceso__boton panel__agregar" id="agregar-producto" type="button" data-solo-administrador>
             <span aria-hidden="true">+</span> Agregar producto
           </button>
         </div>
@@ -136,7 +136,7 @@
           <button class="panel__secundario" id="abrir-duplicado" type="button">Abrir ese producto</button>
         </div>
         <div class="formulario__acciones">
-          <button class="acceso__boton" type="submit">Guardar</button>
+          <button class="acceso__boton" type="submit" data-solo-administrador>Guardar</button>
           <button class="panel__secundario" id="cancelar-producto" type="button">Cancelar</button>
         </div>
         <div class="formulario__confirmar" id="confirmar-descartar" role="alert" hidden>
@@ -147,9 +147,9 @@
           </div>
         </div>
 
-        <a class="panel__secundario panel__facturar" id="facturar-producto" hidden>Facturar este producto</a>
+        <a class="panel__secundario panel__facturar" id="facturar-producto" data-solo-administrador hidden>Facturar este producto</a>
         <div class="formulario__peligro" id="zona-eliminar" hidden>
-          <button class="panel__eliminar" id="eliminar-producto" type="button">Eliminar producto</button>
+          <button class="panel__eliminar" id="eliminar-producto" type="button" data-solo-administrador>Eliminar producto</button>
           <div class="formulario__confirmar" id="confirmar-eliminar" role="alert" hidden>
             <p id="texto-confirmar"></p>
             <div class="formulario__acciones">
