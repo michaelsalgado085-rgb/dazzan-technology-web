@@ -13,7 +13,8 @@ import { lineaFactura } from '../assets/js/adaptadores/entrada/vista-factura.js'
  */
 
 const MONITOR = {
-  productoId: 'a-mano-1', aMano: true, marca: 'Acer', descripcion: 'Monitor 24"', detalle: 'Full HD · HDMI',
+  // RN-57: las especificaciones se escriben "Nombre: valor", como al agregar un producto.
+  productoId: 'a-mano-1', aMano: true, categoria: '', marca: 'Acer', descripcion: 'Monitor 24"', detalle: 'Resolución: Full HD\nEntrada: HDMI',
   precio: 2990, cantidad: 2, descuento: 100, numeroSerie: ''
 };
 const LATITUDE = { productoId: 'p1', descripcion: 'Latitude 7420', marca: 'Dell', precio: 10500, cantidad: 1, descuento: 0, numeroSerie: '', existencias: 2 };
@@ -23,7 +24,7 @@ describe('agregarAMano (RN-56)', () => {
   it('agrega una linea vacia marcada como escrita a mano', () => {
     const [linea] = agregarAMano([]);
     expect(linea).toEqual({
-      productoId: 'a-mano-1', aMano: true, marca: '', descripcion: '', detalle: '',
+      productoId: 'a-mano-1', aMano: true, categoria: '', marca: '', descripcion: '', detalle: '',
       precio: Number.NaN, cantidad: 1, descuento: 0, numeroSerie: ''
     });
   });
@@ -89,7 +90,7 @@ describe('convertir una cotizacion con lineas a mano (RN-53 y RN-56)', () => {
     const cotizacion = { lineas: [{ id: 'mano-1', productoId: null, nombre: 'Monitor ACER', cantidad: 3, precio: 2990, descuento: 50 }] };
     const { borrador, fuera } = convertirEnFactura(cotizacion, 'c');
     expect(borrador.lineas).toEqual([{
-      productoId: 'a-mano-1', aMano: true, marca: '', descripcion: 'Monitor ACER', detalle: '',
+      productoId: 'a-mano-1', aMano: true, categoria: '', marca: '', descripcion: 'Monitor ACER', detalle: '',
       precio: 2990, cantidad: 3, descuento: 50, numeroSerie: ''
     }]);
     expect(fuera).toEqual([]);

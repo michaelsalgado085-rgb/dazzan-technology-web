@@ -78,7 +78,7 @@ describe('convertirEnFactura (RN-53)', () => {
       lineas: [
         { productoId: 'p2', cantidad: 2, descuento: 50, descripcion: 'Logitech G203', numeroSerie: '' },
         // RN-56: desde el 15 de diciembre lo escrito a mano tambien pasa.
-        { productoId: 'a-mano-1', aMano: true, marca: '', descripcion: 'Monitor ACER', detalle: '', precio: Number.NaN, cantidad: 1, descuento: 0, numeroSerie: '' }
+        { productoId: 'a-mano-1', aMano: true, categoria: '', marca: '', descripcion: 'Monitor ACER', detalle: '', precio: Number.NaN, cantidad: 1, descuento: 0, numeroSerie: '' }
       ],
       pagos: []
     });

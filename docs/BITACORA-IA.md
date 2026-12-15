@@ -354,7 +354,14 @@ propósito, así que la prueba se actualizó en el mismo commit de las pruebas,
 con un comentario que lo explica. No es aflojar una prueba: es la regla nueva,
 confirmada antes.
 
-**Estado:** implementado en la rama `feat/factura-a-mano`.
+**Lo que encontró el ingeniero después:** al probarlo vio que las
+especificaciones a mano eran texto libre, y que una laptop escrita a mano
+podía salir en la factura en otro orden que la misma laptop del inventario. La
+IA no lo había previsto. Se agregó RN-57: la línea a mano usa la plantilla de
+RN-46 y la misma función que ordena las especificaciones del inventario, con
+sus pruebas primero (`755cff4`).
+
+**Estado:** RN-56 en `main` (PR #69); RN-57 en la rama `feat/plantilla-factura-a-mano`.
 
 ---
 
@@ -369,5 +376,6 @@ Se necesitan dos SHAs verificables.
 | R-11 — la factura de prueba no decía PRUEBA | `996ad81` | en `main` |
 | R-12 — quitar el ejemplo de especificaciones | `ecb00fe` | en `main` |
 | R-14 — pruebas de la cuenta demo antes de la implementación | `0e75c4a` | en `main` |
-| R-15 — pruebas del producto a mano antes de la implementación | `43b9aeb` | en `feat/factura-a-mano` |
+| R-15 — pruebas del producto a mano antes de la implementación | `43b9aeb` | en `main` |
+| R-15 — el ingeniero detectó el orden de las especificaciones a mano (RN-57) | `755cff4` | en `feat/plantilla-factura-a-mano` |
 | R-02 — partir `base.css` | pendiente | sin ejecutar |

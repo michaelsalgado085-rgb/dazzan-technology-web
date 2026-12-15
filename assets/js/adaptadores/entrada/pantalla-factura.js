@@ -1,17 +1,11 @@
 import { verInventario } from '../../casos-de-uso/gestionar-inventario.js';
-import {
-  agregarALaFactura,
-  agregarAMano,
-  cambiarLinea,
-  productosFacturables,
-  quitarDeLaFactura
-} from '../../dominio/armar-factura.js';
+import { agregarALaFactura, agregarAMano, productosFacturables, quitarDeLaFactura } from '../../dominio/armar-factura.js';
 import { totalesFactura } from '../../dominio/factura.js';
-import { aNumero } from './formulario-producto.js';
 import { elementosDelPanel } from './arranque-panel.js';
 import { crearPagosFactura } from './pagos-factura.js';
 import { conectarDescarte, crearBorradorFactura } from './borrador-factura-panel.js';
 import { conectarEmision } from './emision-factura.js';
+import { editarLineaFactura } from './edicion-linea-factura.js';
 import {
   avisosFactura,
   importeVisible,
@@ -34,11 +28,6 @@ const estado = { inventario: [], lineas: [], clave: crypto.randomUUID() };
 let el = {};
 let pagos;
 let borrador;
-
-// Vacio es cero: el descuento es opcional. Escrito, tiene que ser numero.
-function montoOpcional(texto) {
-  return texto.trim() === '' ? 0 : aNumero(texto);
-}
 
 // RN-13: el negocio solo rebaja por producto; no hay descuento sobre el total.
 function totales() {
@@ -107,18 +96,18 @@ function elegirResultado(evento) {
   }
 }
 
-// Como se lee cada campo de una linea; lo demas es texto tal cual.
-const LECTORES = { cantidad: aNumero, precio: aNumero, descuento: montoOpcional };
-
 function editarLinea(evento) {
   const { id, campo } = evento.target.dataset;
   if (!campo) {
     return;
   }
-  const texto = evento.target.value;
-  const valor = (LECTORES[campo] ?? String)(texto);
-  estado.lineas = cambiarLinea(estado.lineas, id, { [campo]: valor });
-  pintarTotales();
+  const { lineas, repintar } = editarLineaFactura(estado.lineas, { id, campo, texto: evento.target.value });
+  estado.lineas = lineas;
+  if (repintar) {
+    pintarLineas();
+  } else {
+    pintarTotales();
+  }
 }
 
 // RN-56: el producto que no esta en el inventario se escribe ahi mismo.

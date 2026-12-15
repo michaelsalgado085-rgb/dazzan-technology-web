@@ -81,7 +81,15 @@ export function especificacionesAlElegirCategoria(texto, categoria) {
   return especificacionesComoTexto(leerEspecificaciones(texto), categoria);
 }
 
-function lineasSinFormato(texto = '') {
+/**
+ * RN-57: el texto que imprime la factura, igual que detalle_de_especificaciones()
+ * de la base: los valores en el orden de RN-46, separados por " · ".
+ */
+export function detalleDeEspecificaciones(texto = '') {
+  return Object.values(leerEspecificaciones(texto)).join(' · ');
+}
+
+export function lineasSinFormato(texto = '') {
   return texto
     .split('\n')
     .map((linea) => linea.trim())

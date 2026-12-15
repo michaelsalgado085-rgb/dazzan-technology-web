@@ -1,5 +1,6 @@
 import { CONFIG } from '../config.js';
 import { formatearMoneda, redondearDosDecimales } from '../utils.js';
+import { detalleDeEspecificaciones, lineasSinFormato } from './inventario.js';
 
 /**
  * Reglas de la factura (RN-10 a RN-25). Funciones puras: reciben la factura
@@ -96,8 +97,12 @@ function erroresDeLineaAMano(linea) {
     errores.push('Escribe el modelo del producto escrito a mano.');
     return errores;
   }
-  if (sinEscribir(linea.detalle)) {
+  // RN-57: la plantilla vacia no cuenta; cada linea lleva dos puntos.
+  if (detalleDeEspecificaciones(linea.detalle) === '') {
     errores.push(`Escribe las especificaciones de ${linea.descripcion}.`);
+  }
+  for (const sinFormato of lineasSinFormato(linea.detalle)) {
+    errores.push(`La especificación "${sinFormato}" de ${linea.descripcion} necesita dos puntos, por ejemplo "RAM: 16 GB".`);
   }
   if (!(linea.precio > 0)) {
     errores.push(`Escribe el precio de ${linea.descripcion}.`);

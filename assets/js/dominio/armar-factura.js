@@ -1,5 +1,6 @@
 import { redondearDosDecimales } from '../utils.js';
 import { buscarProductos, soloConExistencias } from './catalogo.js';
+import { especificacionesAlElegirCategoria } from './inventario.js';
 
 /**
  * Armar una factura en el panel (RF-24): elegir productos y pagos. Funciones
@@ -62,10 +63,20 @@ function siguienteIdAMano(lineas) {
 /** RN-56: un producto escrito a mano, vacio, para que Julio lo llene ahi mismo. */
 export function agregarAMano(lineas) {
   const linea = {
-    productoId: siguienteIdAMano(lineas), aMano: true, marca: '', descripcion: '', detalle: '',
+    productoId: siguienteIdAMano(lineas), aMano: true, categoria: '', marca: '', descripcion: '', detalle: '',
     precio: Number.NaN, cantidad: 1, descuento: 0, numeroSerie: ''
   };
   return [...lineas, linea];
+}
+
+/**
+ * RN-57: la categoria arma el campo de especificaciones como en el formulario
+ * de producto (RN-46): Laptops trae la plantilla y lo escrito se conserva.
+ */
+export function elegirCategoriaAMano(lineas, productoId, categoria) {
+  const linea = lineas.find((actual) => actual.productoId === productoId);
+  const detalle = especificacionesAlElegirCategoria(linea?.detalle ?? '', categoria);
+  return cambiarLinea(lineas, productoId, { categoria, detalle });
 }
 
 export function cambiarLinea(lineas, productoId, cambios) {
