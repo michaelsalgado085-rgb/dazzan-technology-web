@@ -18,7 +18,7 @@
   ],
   "headers": [
     {
-      "source": "/(.*)",
+      "source": "/((?!presentacion$).*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
@@ -36,6 +36,22 @@
         },
         { "key": "X-Frame-Options", "value": "DENY" },
         { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" }
+      ]
+    },
+    {
+      "source": "/presentacion",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+        },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        { "key": "X-Frame-Options", "value": "DENY" }
       ]
     },
     {
