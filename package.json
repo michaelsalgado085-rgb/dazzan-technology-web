@@ -14,7 +14,8 @@
     "db:instalacion": "node scripts/armar-instalacion.js",
     "docker:subir": "supabase start && supabase status -o json | node scripts/entorno-docker.js && docker compose up -d",
     "docker:bajar": "docker compose down && supabase stop",
-    "docker:reiniciar-datos": "supabase db reset"
+    "docker:reiniciar-datos": "supabase db reset",
+    "carga": "supabase status -o json | node scripts/carga.js"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "^5.1.0",

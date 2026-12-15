@@ -117,6 +117,24 @@ Resend; el aviso sí se crea y se ve en el panel), `/api/health` (función de
 Vercel) y el modo sin conexión de la tienda (el service worker solo guarda el
 catálogo de la base real).
 
+### Prueba de carga (k6)
+
+Con el ambiente de Docker encendido, estresa la tienda y la base local, nunca
+la de Julio: `scripts/carga.js` se niega a correr si la base no es `localhost`.
+Requiere [k6](https://grafana.com/docs/k6/latest/set-up/install-k6/)
+(en Windows: `winget install k6 --source winget`).
+
+```bash
+npm run carga
+```
+
+Dos escenarios a la vez durante 2 minutos (`pruebas-carga/tienda.js`): hasta
+100 visitantes que abren la tienda y piden el catálogo, y 10 intrusos sin
+sesión que intentan crear productos, emitir facturas y gastar números de
+cotización. Pasa si el 95 % de las respuestas de los visitantes tarda menos de
+500 ms, menos del 1 % falla y el 100 % de los intentos de los intrusos se
+rechaza. Los resultados están en `docs/adr/ADR-006-robustez.md`.
+
 ## Pruebas
 
 ```bash

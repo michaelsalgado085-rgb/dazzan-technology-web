@@ -139,14 +139,50 @@ Lo que **no** es idempotente a propósito: anular una factura (la segunda vez
 se rechaza, para que Julio sepa que ya estaba anulada) y crear un producto
 (el formulario avisa si ya hay uno igual y ofrece abrirlo, pero la decisión es de Julio).
 
+### 5. Prueba de carga (14 de diciembre de 2026)
+
+`npm run carga` (README, sección Docker) corre `pruebas-carga/tienda.js` con
+k6 contra el ambiente de Docker en la computadora de Michael, nunca contra la
+base de Julio: `scripts/carga.js` se niega si la base no es `localhost`.
+Dos escenarios a la vez durante 2 minutos:
+
+| Escenario | Carga | Meta | Resultado |
+|---|---|---|---|
+| Visitantes: abren la tienda, piden el catálogo y el contacto | De 0 a 50 usuarios simultáneos en 30 s, 1 min con 50, pico de 100 | 95 % de respuestas en menos de 500 ms | **4.39 ms** (p95); promedio 2.65 ms, máximo 40 ms |
+| | | Menos de 1 % de errores | **0 %** (0 de 8,820 peticiones) |
+| Intrusos sin sesión: crear productos, emitir facturas, gastar números de cotización | 10 usuarios todo el tiempo | 100 % rechazadas (401 o 403) | **100 %** (3,579 de 3,579) |
+
+En total: 12,399 peticiones, unas 101 por segundo, con todos los chequeos en
+verde.
+
+**Lo que encontró la primera corrida:** el chequeo de la cotización falló las
+1,200 veces. La base de Docker se había creado antes de la migración 015, así
+que la función no existía y Supabase respondía "no existe" en vez de "no
+autorizado". La prueba exige un rechazo de seguridad, no cualquier error, y
+por eso lo detectó. Con `npm run docker:reiniciar-datos` la base quedó al día y
+la segunda corrida pasó completa. Lección: después de una migración, reiniciar
+los datos de Docker antes de probar.
+
+**Qué mide y qué no:** mide la arquitectura (nginx sirviendo el sitio,
+PostgREST, RLS y Postgres) en una sola computadora, sin la red de internet de
+por medio. No mide la latencia real de Vercel y Supabase desde Honduras ni los
+límites del plan gratis; esos los vigilan UptimeRobot y `/api/health` en
+producción.
+
+**Decisión sobre el limitador de peticiones:** no se agrega (YAGNI). Con 100
+visitantes simultáneos, muchísimo más que el tráfico real de una tienda local,
+el p95 quedó 100 veces por debajo de la meta, y lo que importa en seguridad
+(rechazar escrituras sin sesión) se cumplió el 100 % bajo carga. Se vuelve a
+evaluar si el monitoreo muestra tráfico anormal o si se abren cuentas a más
+personas.
+
 ## Consecuencias
 
 - Una regla nueva se escribe dos veces (dominio y base). Es el costo de no
   confiar en el navegador; las pruebas de las dos capas lo vigilan.
 - No hay limitador de peticiones propio: si alguien abusa de la lectura
   pública del catálogo, lo frena el límite del plan de Supabase y no una regla
-  nuestra. La prueba de carga (siguiente paso del módulo 7) mide cuánto
-  aguanta antes de decidir si hace falta uno.
+  nuestra. La prueba de carga (sección 5) mostró que hoy no hace falta.
 - Los textos no tienen largo máximo en la base (nombre de producto, cliente).
   Con un solo administrador el riesgo es bajo; si se abren cuentas a más
   personas, se agrega una restricción de largo.
