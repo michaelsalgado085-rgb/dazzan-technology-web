@@ -85,6 +85,31 @@ function validarLineas(factura) {
   return factura.lineas.flatMap(erroresDeLinea);
 }
 
+const sinEscribir = (texto) => String(texto ?? '').trim() === '';
+
+function erroresDeLineaAMano(linea) {
+  const errores = [];
+  if (sinEscribir(linea.marca)) {
+    errores.push('Escribe la marca del producto escrito a mano.');
+  }
+  if (sinEscribir(linea.descripcion)) {
+    errores.push('Escribe el modelo del producto escrito a mano.');
+    return errores;
+  }
+  if (sinEscribir(linea.detalle)) {
+    errores.push(`Escribe las especificaciones de ${linea.descripcion}.`);
+  }
+  if (!(linea.precio > 0)) {
+    errores.push(`Escribe el precio de ${linea.descripcion}.`);
+  }
+  return errores;
+}
+
+// RN-56: lo que el inventario no le da a una linea escrita a mano.
+function validarLineasAMano(factura) {
+  return (factura.lineas ?? []).filter((linea) => linea.aMano).flatMap(erroresDeLineaAMano);
+}
+
 function validarDescuentoAdicional(factura) {
   const { subtotal, descuentoAdicional } = totalesFactura(factura);
   if (!Number.isFinite(descuentoAdicional) || descuentoAdicional < 0 || descuentoAdicional > subtotal) {
@@ -132,7 +157,7 @@ function validarPagos(factura) {
 // Cada regla es una funcion independiente. Una regla nueva es una funcion mas
 // en esta lista; las demas no se tocan (abierto a extension, cerrado a
 // modificacion).
-const VALIDACIONES = [validarCliente, validarLineas, validarDescuentoAdicional, validarPagos];
+const VALIDACIONES = [validarCliente, validarLineas, validarLineasAMano, validarDescuentoAdicional, validarPagos];
 
 /**
  * Todo lo que impide emitir la factura, en palabras para quien factura.

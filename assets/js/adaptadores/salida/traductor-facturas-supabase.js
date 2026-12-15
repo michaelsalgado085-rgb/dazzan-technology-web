@@ -6,6 +6,18 @@ import { filaANegocio } from './configuracion-supabase.js';
  * texto). El repositorio de facturas lo usa en las dos direcciones.
  */
 
+// RN-56: la linea a mano manda lo que en las demas pone la base.
+function lineaADatos(linea) {
+  const comun = { cantidad: linea.cantidad, descuento: linea.descuento ?? 0, numero_serie: (linea.numeroSerie ?? '').trim() };
+  if (!linea.aMano) {
+    return { producto_id: linea.productoId, ...comun };
+  }
+  return {
+    producto_id: null, ...comun, marca: linea.marca.trim(), descripcion: linea.descripcion.trim(),
+    detalle: linea.detalle.trim(), precio_unitario: linea.precio
+  };
+}
+
 /**
  * Del dominio al formato que espera emitir_factura. Solo viaja lo que la
  * base no sabe: que producto, cuantos, descuentos y pagos. El precio no se
@@ -16,12 +28,7 @@ export function facturaADatos(factura) {
     cliente_nombre: factura.cliente.nombre.trim(),
     cliente_identificacion: (factura.cliente.identificacion ?? '').trim(),
     descuento_adicional: factura.descuentoAdicional ?? 0,
-    lineas: factura.lineas.map((linea) => ({
-      producto_id: linea.productoId,
-      cantidad: linea.cantidad,
-      descuento: linea.descuento ?? 0,
-      numero_serie: (linea.numeroSerie ?? '').trim()
-    })),
+    lineas: factura.lineas.map(lineaADatos),
     pagos: (factura.pagos ?? []).map(({ metodo, monto }) => ({ metodo, monto })),
     // RN-43: la misma clave en un reintento devuelve la factura ya emitida.
     ...(factura.clave ? { clave_idempotencia: factura.clave } : {})

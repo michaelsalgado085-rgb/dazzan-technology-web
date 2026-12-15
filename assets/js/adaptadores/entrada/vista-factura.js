@@ -1,6 +1,6 @@
 import { CONFIG } from '../../config.js';
 import { escaparHtml, formatearMoneda } from '../../utils.js';
-import { formatearNumeroFactura, importeLineaFactura } from '../../dominio/factura.js';
+import { formatearNumeroFactura } from '../../dominio/factura.js';
 import { saldoPorPagar } from '../../dominio/armar-factura.js';
 import { miniaturaInventario } from './vista-inventario.js';
 
@@ -34,52 +34,8 @@ export function resultadosFactura(productos, maximo = CONFIG.FACTURA_RESULTADOS_
     .join('');
 }
 
-// Un numero a medio escribir (NaN) se muestra vacio, no como "NaN".
-function valorDeCampo(numero) {
-  return Number.isFinite(numero) ? numero : '';
-}
+export { importeVisible, lineaFactura, lineasFactura } from './vista-lineas-factura.js';
 
-function importeVisible(linea) {
-  const importe = importeLineaFactura(linea);
-  return Number.isFinite(importe) ? formatearMoneda(importe) : '—';
-}
-
-function campoLinea(linea, { campo, etiqueta, atributos }) {
-  const id = `${campo}-${escaparHtml(linea.productoId)}`;
-  const valor = campo === 'numeroSerie' ? escaparHtml(linea.numeroSerie) : valorDeCampo(linea[campo]);
-  return `<div class="campo">
-        <label class="campo__etiqueta" for="${id}">${etiqueta}</label>
-        <input class="campo__entrada" id="${id}" data-id="${escaparHtml(linea.productoId)}"
-          data-campo="${campo}" value="${valor}" ${atributos}>
-      </div>`;
-}
-
-export function lineaFactura(linea) {
-  const nombre = escaparHtml(linea.descripcion);
-  return `<li class="factura__linea">
-    <div class="factura__linea-cabeza">
-      <span><strong>${nombre}</strong> <span class="factura__marca">${escaparHtml(linea.marca)}</span></span>
-      <button class="factura__quitar" type="button" data-quitar="${escaparHtml(linea.productoId)}"
-        aria-label="Quitar ${nombre}">✕</button>
-    </div>
-    <p class="factura__precio">${formatearMoneda(linea.precio)} c/u · hay ${linea.existencias}</p>
-    <div class="factura__campos">
-      ${campoLinea(linea, { campo: 'cantidad', etiqueta: 'Cantidad', atributos: `type="number" inputmode="numeric" min="1" max="${linea.existencias}" step="1"` })}
-      ${campoLinea(linea, { campo: 'descuento', etiqueta: 'Descuento (L)', atributos: 'type="text" inputmode="decimal"' })}
-    </div>
-    ${campoLinea(linea, { campo: 'numeroSerie', etiqueta: 'Número de serie (opcional)', atributos: 'type="text" autocomplete="off"' })}
-    <p class="factura__importe">Importe <strong data-importe="${escaparHtml(linea.productoId)}">${importeVisible(linea)}</strong></p>
-  </li>`;
-}
-
-export function lineasFactura(lineas) {
-  if (lineas.length === 0) {
-    return '<li class="factura__vacia">Busca un producto arriba para agregarlo.</li>';
-  }
-  return lineas.map(lineaFactura).join('');
-}
-
-export { importeVisible };
 
 /**
  * Un cuadro por metodo de pago (RN-14), con su monto escondido: solo hace

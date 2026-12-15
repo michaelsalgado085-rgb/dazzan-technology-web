@@ -331,7 +331,30 @@ correr la 016, como ya hacen las pruebas 012 y 013. No cambia ninguna
 afirmación; va en un commit aparte para que el ingeniero la apruebe o la
 rechace en el PR (`CLAUDE.md`: las pruebas no se tocan sin permiso).
 
-**Estado:** implementado en la rama `feat/cuenta-demo`.
+**Estado:** en `main` (PR #66).
+
+---
+
+### R-15 — Producto escrito a mano en la factura: pruebas primero
+
+**Qué pidió el cliente:** poder escribir en la factura un producto que no
+está en el inventario, con todos sus datos, sin tener que darlo de alta.
+
+**Qué hizo la IA:** antes de escribir código avisó que la base exigía que
+toda línea viniera del inventario (`producto_id` obligatorio, existencias y
+precio de la base) y presentó ocho reglas. El ingeniero las confirmó (RN-56).
+
+**Cómo quedó el historial:** las pruebas entraron primero, en `43b9aeb`, con 11
+en rojo. Cada commit de la implementación fue bajando los rojos (11, 5, 2, 1)
+hasta quedar todo en verde, sin tocar ninguna afirmación nueva.
+
+**Una prueba existente sí cambió:** la de `convertirEnFactura` decía que lo
+escrito a mano en una cotización "queda fuera". La regla 7 de RN-56 lo cambió a
+propósito, así que la prueba se actualizó en el mismo commit de las pruebas,
+con un comentario que lo explica. No es aflojar una prueba: es la regla nueva,
+confirmada antes.
+
+**Estado:** implementado en la rama `feat/factura-a-mano`.
 
 ---
 
@@ -345,5 +368,6 @@ Se necesitan dos SHAs verificables.
 | R-10 — el buscador primero, las ofertas debajo | `5da080d` | en `main` |
 | R-11 — la factura de prueba no decía PRUEBA | `996ad81` | en `main` |
 | R-12 — quitar el ejemplo de especificaciones | `ecb00fe` | en `main` |
-| R-14 — pruebas de la cuenta demo antes de la implementación | `0e75c4a` | en `feat/cuenta-demo` |
+| R-14 — pruebas de la cuenta demo antes de la implementación | `0e75c4a` | en `main` |
+| R-15 — pruebas del producto a mano antes de la implementación | `43b9aeb` | en `feat/factura-a-mano` |
 | R-02 — partir `base.css` | pendiente | sin ejecutar |

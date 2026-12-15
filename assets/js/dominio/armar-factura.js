@@ -48,6 +48,26 @@ export function agregarALaFactura(lineas, producto) {
   return { lineas: cambiarLinea(lineas, producto.id, { cantidad: existente.cantidad + 1 }), aviso: '' };
 }
 
+// RN-56: una linea a mano no tiene producto; su id la distingue en pantalla
+// y nunca choca con un id del inventario.
+const PREFIJO_A_MANO = 'a-mano-';
+
+function siguienteIdAMano(lineas) {
+  const usados = lineas
+    .filter((linea) => linea.aMano)
+    .map((linea) => Number(String(linea.productoId).slice(PREFIJO_A_MANO.length)));
+  return `${PREFIJO_A_MANO}${Math.max(0, ...usados) + 1}`;
+}
+
+/** RN-56: un producto escrito a mano, vacio, para que Julio lo llene ahi mismo. */
+export function agregarAMano(lineas) {
+  const linea = {
+    productoId: siguienteIdAMano(lineas), aMano: true, marca: '', descripcion: '', detalle: '',
+    precio: Number.NaN, cantidad: 1, descuento: 0, numeroSerie: ''
+  };
+  return [...lineas, linea];
+}
+
 export function cambiarLinea(lineas, productoId, cambios) {
   return lineas.map((linea) => (linea.productoId === productoId ? { ...linea, ...cambios } : linea));
 }

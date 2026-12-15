@@ -1,5 +1,5 @@
 {
-  "generado_at": "2026-12-15T04:54:20Z",
+  "generado_at": "2026-12-15T07:11:23Z",
   "motor": "postgres",
   "tablas": [
     {
@@ -227,7 +227,7 @@
         {
           "nombre": "producto_id",
           "tipo": "uuid",
-          "nulo": false
+          "nulo": true
         },
         {
           "nombre": "cantidad",
@@ -423,7 +423,7 @@
     },
     {
       "nombre": "perfiles",
-      "filas": 2,
+      "filas": 3,
       "columnas": [
         {
           "nombre": "id",

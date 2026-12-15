@@ -75,13 +75,17 @@ describe('convertirEnFactura (RN-53)', () => {
     expect(convertirEnFactura(cotizacion, 'clave-1').borrador).toEqual({
       clave: 'clave-1',
       cliente: { nombre: 'INDISA', identificacion: '05019025261504' },
-      lineas: [{ productoId: 'p2', cantidad: 2, descuento: 50, descripcion: 'Logitech G203', numeroSerie: '' }],
+      lineas: [
+        { productoId: 'p2', cantidad: 2, descuento: 50, descripcion: 'Logitech G203', numeroSerie: '' },
+        // RN-56: desde el 15 de diciembre lo escrito a mano tambien pasa.
+        { productoId: 'a-mano-1', aMano: true, marca: '', descripcion: 'Monitor ACER', detalle: '', precio: Number.NaN, cantidad: 1, descuento: 0, numeroSerie: '' }
+      ],
       pagos: []
     });
   });
 
-  it('avisa lo escrito a mano y el descuento general, que no pasan', () => {
-    expect(convertirEnFactura(cotizacion, 'c').fuera).toEqual(['Monitor ACER']);
+  it('avisa el descuento general, que no pasa; lo escrito a mano ya no queda fuera (RN-56)', () => {
+    expect(convertirEnFactura(cotizacion, 'c').fuera).toEqual([]);
     expect(convertirEnFactura(cotizacion, 'c').sinDescuentoGeneral).toBe(false);
     expect(convertirEnFactura({ ...cotizacion, descuentoGeneral: 100 }, 'c').sinDescuentoGeneral).toBe(true);
   });

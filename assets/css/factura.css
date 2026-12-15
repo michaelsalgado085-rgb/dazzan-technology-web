@@ -25,6 +25,16 @@
   list-style: none;
 }
 
+/* RN-56: el producto escrito a mano se distingue del que viene del inventario. */
+.factura__linea.factura__linea--a-mano {
+  border-left-color: var(--azul);
+}
+
+.factura__agregar-a-mano {
+  justify-self: start;
+  margin-top: 0.5rem;
+}
+
 .factura__resultado {
   display: flex;
   align-items: center;

@@ -60,23 +60,33 @@ export function cotizacionConAlgoEscrito(borrador) {
   return escrito(borrador.cliente?.empresa) || escrito(borrador.cliente?.rtn) || (borrador.lineas?.length ?? 0) > 0;
 }
 
+// RN-56: la escrita a mano pasa con lo que tiene; marca y especificaciones
+// las completa Julio en la factura.
+function aLineaAMano(linea, posicion) {
+  return {
+    productoId: `a-mano-${posicion + 1}`, aMano: true, marca: '', descripcion: linea.nombre ?? '', detalle: '',
+    precio: linea.precio ?? Number.NaN, cantidad: linea.cantidad ?? 1, descuento: linea.descuento ?? 0, numeroSerie: ''
+  };
+}
+
 /**
  * RN-53: "Convertir en factura" deja un borrador de factura (RN-44) con la
- * empresa y los productos del inventario. La pantalla de factura lo recupera
- * con el precio y las existencias de hoy. Lo que no pasa se avisa: los
- * escritos a mano y el descuento general (la factura no tiene, RN-13).
+ * empresa, los productos del inventario y, desde RN-56, los escritos a mano.
+ * La pantalla de factura lo recupera con el precio y las existencias de hoy.
+ * El descuento general no pasa (la factura no tiene, RN-13) y se avisa.
  */
 export function convertirEnFactura({ cliente = {}, lineas = [], descuentoGeneral = 0 }, clave) {
-  const { aFactura, fuera } = lineasParaFactura(lineas);
+  const { aFactura } = lineasParaFactura(lineas);
   const nombres = new Map(lineas.map((linea) => [linea.productoId, linea.nombre]));
+  const delInventario = aFactura.map((linea) => ({ ...linea, descripcion: nombres.get(linea.productoId), numeroSerie: '' }));
   return {
     borrador: {
       clave,
       cliente: { nombre: cliente.empresa ?? '', identificacion: cliente.rtn ?? '' },
-      lineas: aFactura.map((linea) => ({ ...linea, descripcion: nombres.get(linea.productoId), numeroSerie: '' })),
+      lineas: [...delInventario, ...lineas.filter((linea) => !linea.productoId).map((linea, posicion) => aLineaAMano(linea, posicion))],
       pagos: []
     },
-    fuera,
+    fuera: [],
     sinDescuentoGeneral: descuentoGeneral > 0
   };
 }
