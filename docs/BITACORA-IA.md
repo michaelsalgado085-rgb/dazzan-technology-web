@@ -4,19 +4,29 @@ Registro de dónde se usó inteligencia artificial en este proyecto y, sobre
 todo, dónde el criterio del ingeniero corrigió o rechazó lo que la herramienta
 propuso. Principio 12 de `PRINCIPIOS.md`: la IA propone, el ingeniero dispone.
 
-Este archivo alimenta el entregable 12 del proyecto final, que exige señalar
-dos commits reales con su SHA verificable.
+Este archivo alimenta el entregable 16 del proyecto final (bitácora de IA con
+commits verificados), que exige señalar dos commits reales con su SHA. Las
+reglas que sigue la herramienta están en `CLAUDE.md`.
 
 ---
 
 ## Herramienta usada
 
-**Claude, de Anthropic**, a través de la aplicación de Claude conectada a la
-carpeta del repositorio: modelo Opus 5 hasta el 11 de noviembre de 2026 y
-Fable 5.2 desde el 12. Lee y escribe archivos en disco, pero no ejecuta
-comandos. Los `git add`, `git commit`, `git push`, `npm test` y
-`npm run lint` los ejecuta el ingeniero en su terminal, y las pruebas corren
-antes de cada push.
+**Claude, de Anthropic**, desde la aplicación de Claude con un proyecto que
+guarda las instrucciones del repositorio. Modelos: Opus 5 hasta el 11 de
+noviembre de 2026, Fable 5.2 desde el 12 y Opus 5.5 al cierre del proyecto
+(diciembre).
+
+**Cómo cambió el flujo.** Al principio la herramienta solo leía y escribía
+archivos en la carpeta, y el ingeniero corría todo en su terminal. Desde
+diciembre trabaja en un espacio propio en la nube: clona el repositorio, corre
+`npm test`, `npm run lint`, las pruebas SQL en un Postgres local y revisa las
+pantallas en un navegador automatizado (Playwright) antes de entregar. Entrega
+los commits en un archivo *bundle* de Git dentro de la carpeta del proyecto.
+El ingeniero los trae a su rama, corre las pruebas otra vez, hace el `push`,
+abre el Pull Request, lee el diff, escribe la autorrevisión y hace el merge con
+su nombre. La herramienta no tiene permiso de escribir en GitHub ni acceso a
+las llaves secretas.
 
 **Para qué se usó:** andamiaje de módulos, redacción de documentación,
 escritura de código y de casos de prueba, y revisión cruzada de consistencia
@@ -34,10 +44,10 @@ el código como sus pruebas. Eso es una especificación circular: las pruebas
 describen lo que el código hace, no necesariamente lo que el negocio pidió.
 Desde el 12 de noviembre rige R-09.
 
-**Convención de autoría:** todo commit cuyo contenido haya sido escrito por la
-herramienta lleva el trailer `Co-Authored-By` en el cuerpo. Los que escribe el
-ingeniero no lo llevan. No se distingue por tamaño ni por dificultad: se
-distingue por quién lo escribió.
+**Convención de autoría:** hasta diciembre, los commits escritos por la
+herramienta llevaban el trailer `Co-Authored-By`. Desde R-13 la autoría se
+declara en cada Pull Request, con una línea que dice qué escribió la IA, y en
+esta bitácora. Los commits no llevan pie automático.
 
 ---
 
@@ -76,6 +86,8 @@ conveniencia de no interrumpir una entrega no es razón suficiente para
 contradecir un estándar propio.
 
 **Estado:** pendiente de ejecutar. Registrado como DT-P1 en `PENDIENTES.md`.
+Al 14 de diciembre `base.css` creció a 926 líneas: la deuda empeoró y se
+declara así en la defensa, no se esconde.
 
 ---
 
@@ -94,8 +106,10 @@ dos entregables a la vez. Además, los precios inventados por un modelo no
 reflejan el mercado de equipo usado en San Pedro Sula, así que ni siquiera
 sirven como dato de prueba realista.
 
-**Estado:** pendiente de ejecutar. El cliente decidió cargar él mismo su
-inventario desde el panel; los datos inventados se reemplazan entonces.
+**Estado:** ejecutado. Desde el 22 de noviembre Julio carga su inventario real
+desde el panel (RF-23) y la tienda lo lee de Supabase. Los 13 productos de
+ejemplo quedaron solo en la base de prueba de Docker, donde no los ve ningún
+cliente.
 
 ---
 
@@ -217,13 +231,104 @@ código no es evidencia de que el negocio quedó cubierto.
 
 ---
 
-## Commits a declarar en el entregable 12
+### R-10 — El buscador va primero, no las ofertas
+
+**Qué propuso la IA:** abrir la tienda con la franja de ofertas arriba y el
+buscador debajo.
+
+**Qué decidió el ingeniero:** el buscador siempre primero; las ofertas debajo,
+en una franja con el degradado de la marca, y escondidas mientras el cliente
+filtra (RN-48).
+
+**Razón:** el cliente que entra a la tienda casi siempre busca algo concreto
+("RAM", "Dell"). Poner la publicidad antes de lo que vino a hacer es diseñar
+para el negocio y no para el usuario. Principio 1: se escribe para humanos, y
+eso incluye la pantalla.
+
+**Estado:** aplicado en el commit `5da080d`.
+
+---
+
+### R-11 — La factura de prueba no decía "PRUEBA"
+
+**Qué afirmó la IA:** que en el ambiente de Docker las facturas iban a salir
+marcadas como de prueba, porque la semilla cambiaba el nombre del negocio.
+
+**Qué hizo el ingeniero:** no se quedó con la afirmación. Emitió una factura
+real en Docker (a "Doña Olga") y vio que no decía PRUEBA.
+
+**Causa:** la factura imprime la **razón social**, y la semilla solo cambiaba
+el nombre comercial. La IA dio por hecho un comportamiento sin comprobarlo en la
+pantalla.
+
+**Razón:** principio 12, la IA propone y el ingeniero verifica; y principio 6:
+la evidencia es lo que se ve funcionando, no lo que el asistente dice que hizo.
+Una factura de prueba que parece real es justo el riesgo que la marca evitaba.
+
+**Estado:** corregido en el commit `996ad81`.
+
+---
+
+### R-12 — Quitar el ejemplo "CPU: Intel" del campo de especificaciones
+
+**Qué propuso la IA:** dejar un texto de ejemplo dentro del campo de
+especificaciones ("CPU: Intel…") como guía para llenarlo.
+
+**Qué decidió el ingeniero:** quitarlo. La plantilla que aparece al elegir
+"Laptops" ya trae los nombres en orden, y el ejemplo solo estorbaba.
+
+**Razón:** principio 5 (KISS): una ayuda que repite lo que la pantalla ya
+muestra no ayuda. Julio llena ese campo desde el celular, donde cada línea de
+más cuesta.
+
+**Estado:** aplicado en el commit `ecb00fe`.
+
+---
+
+### R-13 — Sin pie automático de atribución en commits y PRs
+
+**Qué hizo la IA:** agregar un pie de atribución automático al final de los
+mensajes de commit, después de que el ingeniero había pedido que no lo hiciera.
+
+**Qué decidió el ingeniero:** rehacer esos commits sin el pie y declarar la
+autoría en un solo lugar verificable: la línea "Aviso: el código … lo escribí
+yo (Claude)" en cada Pull Request, más esta bitácora.
+
+**Razón:** principio 12: una instrucción explícita del ingeniero no se
+reemplaza por la costumbre de la herramienta. Y R-04 ya había mostrado que un
+pie automático puede declarar algo inexacto.
+
+**Estado:** vigente. Los commits se rehicieron antes del push, por eso no hay
+SHA con el pie.
+
+---
+
+### R-14 — Cuenta demo: solo lectura, con pruebas escritas por el ingeniero
+
+**Qué propuso la IA:** dos opciones para la cuenta del profesor (entregable
+15): un administrador normal, sin trabajo extra, o un rol `demo` de solo
+lectura.
+
+**Qué decidió el ingeniero:** solo lectura, y escribir él mismo las pruebas
+del contrato antes de pedir la implementación (módulo 9).
+
+**Razón:** un administrador normal habría dejado ver facturas con nombres y RTN
+de clientes reales y cambiar el inventario de Julio. Lo que no se delega es
+definir qué es correcto: por eso las pruebas son del ingeniero y la IA solo
+implementa hasta que pasen.
+
+**Estado:** en curso (rama `feat/cuenta-demo`).
+
+---
+
+## Commits a declarar en el entregable 16
 
 Se necesitan dos SHAs verificables.
 
 | Decisión | SHA | Estado |
 |---|---|---|
 | R-05 — el ISV que la IA sumó a todo, corregido con la regla del cliente | `1d85d01` | en `main` |
-| R-05 — eliminar el cálculo de ISV al confirmarse que el precio lo incluye | pendiente | sin ejecutar |
+| R-10 — el buscador primero, las ofertas debajo | `5da080d` | en `main` |
+| R-11 — la factura de prueba no decía PRUEBA | `996ad81` | en `main` |
+| R-12 — quitar el ejemplo de especificaciones | `ecb00fe` | en `main` |
 | R-02 — partir `base.css` | pendiente | sin ejecutar |
-| R-03 — reemplazar el catálogo inventado | pendiente | sin ejecutar |
