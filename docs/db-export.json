@@ -1,5 +1,5 @@
 {
-  "generado_at": "2026-12-12T08:06:49Z",
+  "generado_at": "2026-12-15T04:54:20Z",
   "motor": "postgres",
   "tablas": [
     {
@@ -205,7 +205,8 @@
       "relaciones": [],
       "politicas_rls": [
         "configuracion_edicion_administrador",
-        "configuracion_lectura_administrador"
+        "configuracion_lectura_administrador",
+        "configuracion_lectura_demo"
       ]
     },
     {
@@ -541,6 +542,7 @@
         "productos_borrado_administrador",
         "productos_edicion_administrador",
         "productos_lectura_administrador",
+        "productos_lectura_demo",
         "productos_lectura_publica"
       ]
     }
