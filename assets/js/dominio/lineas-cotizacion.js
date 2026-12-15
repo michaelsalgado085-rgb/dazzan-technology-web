@@ -83,7 +83,7 @@ export function convertirEnFactura({ cliente = {}, lineas = [], descuentoGeneral
     borrador: {
       clave,
       cliente: { nombre: cliente.empresa ?? '', identificacion: cliente.rtn ?? '' },
-      lineas: [...delInventario, ...lineas.filter((linea) => !linea.productoId).map(aLineaAMano)],
+      lineas: [...delInventario, ...lineas.filter((linea) => !linea.productoId).map((linea, posicion) => aLineaAMano(linea, posicion))],
       pagos: []
     },
     fuera: [],
