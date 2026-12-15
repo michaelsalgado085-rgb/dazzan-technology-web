@@ -34,6 +34,11 @@ export function lineasVigentes(lineas, inventario) {
   const vigentes = [];
   const quitados = [];
   for (const linea of lineas) {
+    // RN-56: no viene del inventario, no hay nada que poner al dia.
+    if (linea.aMano) {
+      vigentes.push(linea);
+      continue;
+    }
     const producto = inventario.find((item) => String(item.id) === String(linea.productoId));
     if (!producto || producto.stock <= 0) {
       quitados.push(linea.descripcion);
