@@ -69,16 +69,28 @@ en Vercel (aplico M7: llaves de APIs externas solo en el servidor).
 
 ## Herramientas que provoquen estrés a la plataforma
 
-Pendiente: prueba de carga contra una copia de la base en Docker, no contra la
-de Julio. Los resultados se agregan al ADR-006.
+**k6**, con `npm run carga`, contra la copia de la base en Docker, nunca contra
+la de Julio (el script se niega si la base no es `localhost`). Durante 2
+minutos hay dos escenarios a la vez:
+
+- hasta **100 visitantes simultáneos** que abren la tienda y piden el catálogo;
+- **10 intrusos** sin sesión que intentan crear productos, emitir facturas y
+  gastar números de cotización.
+
+Resultado del 14 de diciembre: el 95 % de las respuestas tardó **4.39 ms** (la
+meta era menos de 500), **0 %** de errores en 8,820 peticiones de visitantes y
+**100 %** de los intentos de los intrusos rechazados. La primera corrida falló
+porque la base de Docker no tenía la migración 015: la prueba distinguía "no
+autorizado" de "no existe". Detalle en ADR-006, sección 5.
 
 ## ¿Qué pasaría si me hace un ataque de denegación de servicios?
 
 Defensa en capas (ADR-006, sección 2): Vercel sirve el sitio desde su red con
 mitigación de DDoS incluida; el service worker hace que la tienda casi no
 consulte la base; todo tiene tiempo límite; `/api/health` reusa su revisión
-10 segundos; escribir exige sesión o secreto. Lo que no hay es un limitador de
-peticiones propio: la prueba de carga dirá si hace falta.
+10 segundos; escribir exige sesión o secreto. No hay limitador de peticiones
+propio: la prueba de carga con 100 visitantes dio 4.39 ms en el p95 y rechazó
+el 100 % de las escrituras sin sesión, así que hoy no hace falta (YAGNI).
 
 ## ¿Cómo administra mi proyecto una petición válida o no válida?
 
