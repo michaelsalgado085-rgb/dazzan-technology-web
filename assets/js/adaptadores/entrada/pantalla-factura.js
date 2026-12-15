@@ -1,6 +1,7 @@
 import { verInventario } from '../../casos-de-uso/gestionar-inventario.js';
 import {
   agregarALaFactura,
+  agregarAMano,
   cambiarLinea,
   productosFacturables,
   quitarDeLaFactura
@@ -106,15 +107,25 @@ function elegirResultado(evento) {
   }
 }
 
+// Como se lee cada campo de una linea; lo demas es texto tal cual.
+const LECTORES = { cantidad: aNumero, precio: aNumero, descuento: montoOpcional };
+
 function editarLinea(evento) {
   const { id, campo } = evento.target.dataset;
   if (!campo) {
     return;
   }
   const texto = evento.target.value;
-  const valor = { cantidad: aNumero(texto), descuento: montoOpcional(texto), numeroSerie: texto }[campo];
+  const valor = (LECTORES[campo] ?? String)(texto);
   estado.lineas = cambiarLinea(estado.lineas, id, { [campo]: valor });
   pintarTotales();
+}
+
+// RN-56: el producto que no esta en el inventario se escribe ahi mismo.
+function agregarEscrito() {
+  estado.lineas = agregarAMano(estado.lineas);
+  pintarLineas();
+  el['lineas-factura'].querySelector('.factura__linea--a-mano:last-child [data-campo="marca"]')?.focus();
 }
 
 function quitarLinea(evento) {
@@ -157,6 +168,7 @@ function conectar(obtenerServicios) {
   el['resultados-factura'].addEventListener('click', elegirResultado);
   el['lineas-factura'].addEventListener('input', editarLinea);
   el['lineas-factura'].addEventListener('click', quitarLinea);
+  el['agregar-a-mano'].addEventListener('click', agregarEscrito);
   el['pagos-factura'].addEventListener('input', pintarTotales);
   el['pagos-factura'].addEventListener('change', pintarTotales);
   // Lo que se avisa al intentar emitir se va al corregir.
