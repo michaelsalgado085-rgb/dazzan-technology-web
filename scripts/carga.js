@@ -33,10 +33,8 @@ export function argumentosCarga(estado) {
  * @param {Function} ejecutar spawnSync; las pruebas pasan uno falso
  */
 export function correrCarga(texto, ejecutar = spawnSync) {
-  const resultado = ejecutar('k6', argumentosCarga(leerEstado(texto)), {
-    stdio: 'inherit',
-    shell: process.platform === 'win32'
-  });
+  // Sin shell: k6 es un .exe, y con shell Node no escapa los argumentos (DEP0190).
+  const resultado = ejecutar('k6', argumentosCarga(leerEstado(texto)), { stdio: 'inherit' });
   if (resultado.error) {
     console.error('No se encontró k6. Instálalo con: winget install k6 --source winget');
   }
