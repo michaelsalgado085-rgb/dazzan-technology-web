@@ -2,6 +2,11 @@
 -- redacto el SQL y se subieron ANTES de pedir la implementacion: definen que
 -- es "solo lectura".
 
+-- Como en 012 y 013: se vuelve a correr la migracion para probar que es
+-- idempotente. Ademas hace falta: 013 corre otra vez la 015, que deja la
+-- version de tomar_numero_cotizacion() sin la rama de la demo.
+\ir ../migraciones/016_cuenta_demo.sql
+
 insert into auth.users (id) values ('00000000-0000-0000-0000-00000000000d');
 insert into public.perfiles (id, nombre, rol)
   values ('00000000-0000-0000-0000-00000000000d', 'Profesor', 'demo');
