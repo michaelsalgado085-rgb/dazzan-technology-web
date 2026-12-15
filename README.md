@@ -220,6 +220,7 @@ MCP no se justifican para un proyecto de este tamaño.
 
 ## Documentación
 
+- [Presentación del producto](https://dazzan-technology-web.vercel.app/presentacion) (`presentacion.html`, un solo archivo autocontenido)
 - [Requisitos](docs/REQUISITOS.md) — alcance, reglas de negocio y modelo de datos
 - [Estándares de código](docs/ESTANDARES.md)
 - [Decisiones técnicas](docs/DECISIONES.md)

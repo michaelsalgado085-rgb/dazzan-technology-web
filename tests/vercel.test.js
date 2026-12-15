@@ -29,3 +29,29 @@ describe('vercel.json', () => {
     expect(csp).toContain(`connect-src 'self' ${CONFIG.SUPABASE.URL};`);
   });
 });
+
+describe('vercel.json: la presentacion del entregable 14', () => {
+  const reglaDe = (fuente) => vercel.headers.find((regla) => regla.source === fuente);
+  const cspDe = (fuente) => reglaDe(fuente).headers.find((h) => h.key === 'Content-Security-Policy').value;
+
+  it('la CSP general no se aplica a /presentacion: dos CSP se sumarian y bloquearian su CSS', () => {
+    const general = new RegExp(`^${vercel.headers[0].source.replace('/(', '/(?:')}$`);
+    expect(general.test('/presentacion')).toBe(false);
+    expect(general.test('/')).toBe(true);
+    expect(general.test('/admin')).toBe(true);
+    expect(general.test('/presentaciones')).toBe(true);
+  });
+
+  it('la presentacion solo permite su propio CSS e imagenes data:, sin scripts', () => {
+    const csp = cspDe('/presentacion');
+    expect(csp).toContain("default-src 'none'");
+    expect(csp).toContain("style-src 'unsafe-inline'");
+    expect(csp).toContain('img-src data:');
+    expect(csp).not.toContain('script-src');
+  });
+
+  it('la presentacion conserva las demas cabeceras de seguridad', () => {
+    const claves = reglaDe('/presentacion').headers.map((h) => h.key);
+    expect(claves).toEqual(expect.arrayContaining(['X-Content-Type-Options', 'Strict-Transport-Security', 'X-Frame-Options']));
+  });
+});
