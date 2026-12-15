@@ -64,7 +64,7 @@ export function cotizacionConAlgoEscrito(borrador) {
 // las completa Julio en la factura.
 function aLineaAMano(linea, posicion) {
   return {
-    productoId: `a-mano-${posicion + 1}`, aMano: true, marca: '', descripcion: linea.nombre ?? '', detalle: '',
+    productoId: `a-mano-${posicion + 1}`, aMano: true, categoria: '', marca: '', descripcion: linea.nombre ?? '', detalle: '',
     precio: linea.precio ?? Number.NaN, cantidad: linea.cantidad ?? 1, descuento: linea.descuento ?? 0, numeroSerie: ''
   };
 }
