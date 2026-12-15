@@ -45,26 +45,31 @@ ejecutar pruebas y análisis estático en desarrollo.
 
 ## Estructura
 
+Arquitectura hexagonal (ADR-003): las reglas del negocio no saben que existe
+el navegador ni Supabase.
+
 ```
 dazzan-technology-web/
-├─ index.html
+├─ index.html, login.html, admin.html, admin/   Tienda y panel
 ├─ assets/
-│  ├─ css/base.css          Tokens de marca y estilos base
-│  ├─ js/
-│  │  ├─ config.js          Constantes del sistema
-│  │  ├─ utils.js           Moneda, redondeo, escapado, normalización
-│  │  ├─ producto.js        Stock, garantía, descuentos
-│  │  ├─ catalogo.js        Filtrado, búsqueda, ordenamiento
-│  │  ├─ cotizacion.js      Lista de cotización y enlace de WhatsApp
-│  │  └─ main.js            Punto de entrada
-│  └─ img/
-├─ data/productos.json      Fuente única del catálogo
-├─ tests/                   Pruebas unitarias
-├─ docs/                    Requisitos, estándares y decisiones
-└─ .github/workflows/ci.yml Integración continua
+│  ├─ css/                     Estilos por pantalla
+│  └─ js/
+│     ├─ config.js             Constantes del sistema
+│     ├─ dominio/              Reglas puras: inventario, factura, cotización
+│     ├─ casos-de-uso/         Orquestan el dominio con los puertos
+│     └─ adaptadores/
+│        ├─ entrada/           Pantallas (DOM)
+│        └─ salida/            Supabase, navegador y WhatsApp
+├─ api/                        Funciones de Vercel: health y avisos
+├─ supabase/                   Migraciones, pruebas SQL y semillas
+├─ pruebas-carga/              Prueba de carga con k6
+├─ scripts/                    Utilidades de Node
+├─ tests/                      Pruebas unitarias (Vitest)
+├─ docs/                       Requisitos, ADR, operación y bitácora de IA
+├─ sw.js, manifest.webmanifest PWA
+├─ CLAUDE.md                   Reglas para asistentes de IA
+└─ .github/                    CI, smoke test y plantilla de PR
 ```
-
----
 
 ## Ejecución local
 
@@ -193,6 +198,26 @@ sobre fondo claro.
 
 ---
 
+## Uso de IA en el proyecto
+
+Se usó **Claude, de Anthropic**, para escribir buena parte del código, las
+pruebas y la documentación. Está declarado así:
+
+- `CLAUDE.md`: las reglas que cualquier asistente sigue en este repositorio
+  (qué no toca, cómo hace commits, qué no agrega sin preguntar).
+- Cada Pull Request dice qué escribió la IA y pasa por el checklist de
+  `.github/pull_request_template.md` antes del merge.
+- `docs/BITACORA-IA.md`: cada vez que corregí o rechacé lo que propuso la IA,
+  con el commit y el principio que lo justifica.
+- Los secretos nunca pasaron por la IA: viven solo en Vercel y GitHub.
+
+El producto no llama a ningún modelo de IA, así que no aplican evals ni
+control de costo de tokens. Si algún día se agrega (por ejemplo, un asistente
+que redacte la descripción de un producto a partir de sus especificaciones),
+usaría un modelo pequeño con 10 a 15 casos de prueba de entrada y salida
+esperada y un límite de gasto mensual. Subagentes, skills propios y servidores
+MCP no se justifican para un proyecto de este tamaño.
+
 ## Documentación
 
 - [Requisitos](docs/REQUISITOS.md) — alcance, reglas de negocio y modelo de datos
@@ -200,6 +225,7 @@ sobre fondo claro.
 - [Decisiones técnicas](docs/DECISIONES.md)
 - [Operación: deploy, smoke test y rollback](docs/OPERACION.md)
 - [Guía de contribución](CONTRIBUTING.md)
+- [Reglas para asistentes de IA](CLAUDE.md) y [bitácora de IA](docs/BITACORA-IA.md)
 
 ## Cliente
 
