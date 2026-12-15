@@ -3,7 +3,8 @@ import {
   ESTADO_SESION,
   erroresDeAcceso,
   estadoSesion,
-  puedeUsarPanel
+  puedeUsarPanel,
+  esCuentaDemo
 } from '../assets/js/dominio/sesion.js';
 
 // La hora llega por parametro: ninguna prueba depende del reloj.
@@ -56,5 +57,17 @@ describe('puedeUsarPanel', () => {
     expect(puedeUsarPanel({ rol: 'administrador' })).toBe(true);
     expect(puedeUsarPanel({ rol: 'vendedor' })).toBe(false);
     expect(puedeUsarPanel(null)).toBe(false);
+  });
+});
+
+describe('cuenta demo (RN-55)', () => {
+  it('la cuenta demo tambien entra al panel', () => {
+    expect(puedeUsarPanel({ rol: 'demo' })).toBe(true);
+  });
+
+  it('esCuentaDemo distingue la demo del administrador', () => {
+    expect(esCuentaDemo({ rol: 'demo' })).toBe(true);
+    expect(esCuentaDemo({ rol: 'administrador' })).toBe(false);
+    expect(esCuentaDemo(null)).toBe(false);
   });
 });

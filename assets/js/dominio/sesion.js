@@ -37,9 +37,17 @@ export function erroresDeAcceso({ correo = '', clave = '' }) {
   return errores;
 }
 
+// RN-55: la cuenta demo tambien entra, pero la base le niega todo cambio.
+const ROLES_DEL_PANEL = Object.freeze(['administrador', 'demo']);
+
 /**
  * RLS ya protege los datos; esta regla decide quien ve la pantalla del panel.
  */
 export function puedeUsarPanel(perfil) {
-  return perfil?.rol === 'administrador';
+  return ROLES_DEL_PANEL.includes(perfil?.rol);
+}
+
+/** La cuenta del profesor: el panel esconde lo que la base le rechazaria. */
+export function esCuentaDemo(perfil) {
+  return perfil?.rol === 'demo';
 }
