@@ -41,7 +41,7 @@
       <div class="panel__portada">
         <h1 class="panel__saludo">Cotización para empresas</h1>
         <p class="factura__guia">Escribe la empresa, agrega los productos y guárdala en PDF para mandarla por WhatsApp o correo.</p>
-        <a class="panel__enlace-portada" href="/admin/facturar">Ir a facturar →</a>
+        <a class="panel__enlace-portada" href="/admin/facturar" data-solo-administrador>Ir a facturar →</a>
       </div>
 
       <form class="formulario panel__formulario factura" id="formulario-cotizacion" novalidate>
@@ -86,7 +86,7 @@
         <p class="formulario__error" id="aviso-imprimir" role="alert" hidden></p>
         <div class="formulario__acciones cotizacion__acciones">
           <button class="acceso__boton" id="imprimir-cotizacion" type="button">Imprimir o guardar PDF</button>
-          <button class="panel__secundario" id="convertir-factura" type="button">Convertir en factura</button>
+          <button class="panel__secundario" id="convertir-factura" type="button" data-solo-administrador>Convertir en factura</button>
           <button class="panel__secundario" id="descartar-cotizacion" type="button">Descartar</button>
         </div>
         <div class="formulario__confirmar" id="confirmar-convertir" role="alert" hidden>

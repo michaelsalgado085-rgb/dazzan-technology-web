@@ -381,6 +381,16 @@ a.panel__salir {
   box-shadow: var(--sombra);
 }
 
+/* RN-55: la cuenta demo no ve los botones que la base le rechazaria. */
+[data-cuenta="demo"] [data-solo-administrador] {
+  display: none !important;
+}
+
+.panel__aviso--demo {
+  margin: 0 0 1rem;
+  border-left-color: var(--azul);
+}
+
 .inventario {
   display: grid;
   gap: 0.6rem;

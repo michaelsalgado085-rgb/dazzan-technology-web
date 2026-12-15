@@ -48,7 +48,7 @@
           <input class="campo__entrada" id="termino-factura" type="search" autocomplete="off"
             placeholder="Número de factura o nombre del cliente">
           <button class="panel__secundario" type="submit">Buscar</button>
-          <a class="panel__facturar" href="/admin/facturar">Nueva factura</a>
+          <a class="panel__facturar" href="/admin/facturar" data-solo-administrador>Nueva factura</a>
         </form>
         <p class="formulario__error" id="aviso-historial" role="alert" hidden></p>
         <ul class="historial__lista" id="lista-facturas" aria-label="Facturas"></ul>
@@ -65,7 +65,7 @@
         <p class="formulario__error" id="aviso-impresion" role="alert" hidden></p>
         <p class="panel__aviso" id="aviso-detalle" role="status" hidden></p>
         <div class="formulario__peligro">
-          <button class="panel__eliminar" id="anular-factura" type="button">Anular factura</button>
+          <button class="panel__eliminar" id="anular-factura" type="button" data-solo-administrador>Anular factura</button>
           <div class="formulario__confirmar" id="confirmar-anular" role="alert" hidden>
             <p id="texto-confirmar-anular"></p>
             <div class="formulario__acciones">
