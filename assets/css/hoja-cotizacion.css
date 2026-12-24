@@ -15,9 +15,9 @@
   display: flex;
   box-sizing: border-box;
   flex-direction: column;
-  /* Igual que la factura: un milimetro de mas agrega una hoja en blanco. */
-  height: 278mm;
-  overflow: hidden;
+  /* Igual que la factura (impresion.css): cabe con el margen que agrega el
+     iPhone al imprimir, y si no cabe sigue en otra pagina en vez de cortarse. */
+  min-height: 264mm;
   padding: 16mm 16mm 0;
   /* La hoja tapa el fondo del panel, que si no tambien se imprime. */
   background: #fff;
