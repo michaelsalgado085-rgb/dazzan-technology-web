@@ -18,9 +18,15 @@
     display: none !important;
   }
 
-  body {
+  /* El blanco del papel no se imprime. Hace falta nombrar .panel: el body
+     del panel tiene esa clase con fondo gris, y una clase le gana a "body".
+     Con print-color-adjust: exact ese gris salia en toda la hoja y gastaba
+     tinta de mas. */
+  html,
+  body,
+  body.panel {
     margin: 0;
-    background: #fff;
+    background: #fff !important;
   }
 
   .hoja-impresion {
@@ -41,6 +47,7 @@
   /* Alto de una carta (279.4 mm) menos un margen para redondeos: si se pasa
      un milimetro, el navegador agrega una segunda pagina en blanco. */
   height: 278mm;
+  background: #fff;
   overflow: hidden;
   padding: 12mm 12mm 0;
 }
